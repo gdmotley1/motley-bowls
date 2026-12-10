@@ -1,0 +1,453 @@
+/* Slate.
+   Cool blue-grey chrome, white cards, one confident blue. Chosen by Grant on 2026-09-04
+   from a board of ten, for "a little sharper and looking polished". Replaces the warm
+   "Saturday broadcast" palette: deep field green, cream page, amber accent, Bitter.
+
+   Two things carried over from that pass and still hold. Mobile only, 375-430px. And
+   depth comes from layered surfaces and a hairline, never from drawn-on texture: v1
+   painted yard lines behind the sign-in and they read as wireframe banding on a phone.
+
+   ---------------------------------------------------------------------------
+   THE CONTRACT
+
+   Everything below the palette is named for the JOB it does, and app.css uses only
+   those names. It used to reach into the ramp directly, 97 times, so every component
+   had "the chrome is green" and "the page is warm" baked into it and a new palette
+   could not be dropped in. Changing the theme now means changing the palette block and
+   the semantic block that reads from it; no component needs to know.
+
+   Two pairs are deliberately kept apart, because they were the same colour under the
+   old palette and only diverged here:
+
+     --pick*   the selection state. This is the one you chose. Blue.
+     --good*   the result. This one was right. Green.
+
+     --on-field    text sitting on the dark chrome
+     --surface     a raised white surface
+
+   Splitting those is what makes a dark theme possible later without touching app.css.
+   ------------------------------------------------------------------------- */
+
+:root {
+  /* --- slate scale, the chrome ------------------------------------------ */
+  --s-900: #10151c;
+  --s-800: #1a212a;
+  --s-700: #28313d;
+  --s-600: #38434f;
+  --s-500: #55616d;
+
+  /* --- cool neutrals, the page ------------------------------------------ */
+  --c-000: #ffffff;
+  --c-050: #f8fafb; /* raised, just off white */
+  --c-100: #f3f6f8; /* page */
+  --c-150: #eef2f6; /* recessed tiles inside a card */
+  --c-200: #e7ecf1; /* wells, tracks, chips */
+  --c-300: #c9d2dc; /* the stronger border */
+  --c-500: #5c6873; /* 4.8:1 on a well at 9.5px; #77848f was 3.2 */
+  --c-700: #48535e;
+  --c-900: #131a22;
+
+  /* --- blue, the selection ----------------------------------------------- */
+  --b-700: #1f56c4;
+  --b-600: #2f6fed;
+  --b-400: #6a9bf5;
+  --b-100: #eaf1fe;
+
+  /* --- green, the correct answer ----------------------------------------- */
+  --gr-600: #177541; /* 5.0:1 on --good-wash; #1f9254 was 3.5 */
+  --gr-100: #e4f3ea;
+
+  /* --- red, for live, locked and a missed pick --------------------------- */
+  --rd-600: #c33c2c;
+  --rd-100: #fbeae7;
+
+  /* --- chrome ------------------------------------------------------------ */
+  --field: var(--s-700);
+  --field-deep: var(--s-900);
+  --field-press: var(--s-800);
+  --on-field: #f2f6fa;
+  --on-field-2: #97a5b3;
+
+  /* --- surfaces ---------------------------------------------------------- */
+  --page: var(--c-100);
+  --card: var(--c-050);
+  --surface: var(--c-000);
+  --sunk: var(--c-150);
+  --well: var(--c-200);
+  --line: #dde4eb;
+  --line-strong: var(--c-300);
+
+  /* Translucent twins for the sticky bars, which blur the page behind them. Keep the
+     alpha: opaque bars make the scroll underneath look like a seam. */
+  --page-a: rgba(243, 246, 248, 0.94);
+  --card-a: rgba(248, 250, 251, 0.92);
+
+  /* --- ink --------------------------------------------------------------- */
+  --ink: var(--c-900);
+  --ink-2: var(--c-700);
+  --ink-3: var(--c-500);
+
+  /* --- accent: the line, the eyebrow, the one warm-adjacent highlight ----- */
+  --accent: var(--b-600);
+  --accent-deep: var(--b-700);
+  --accent-bright: var(--b-400); /* accent that has to read on the dark chrome */
+  --accent-wash: var(--b-100);
+
+  /* --- the selection state ----------------------------------------------- */
+  --pick: var(--b-600);
+  --pick-edge: var(--b-600);
+  --pick-soft: var(--b-400);
+  --pick-wash: var(--b-100);
+
+  /* --- the scorebug's leader ---------------------------------------------
+     Gold, and deliberately not --accent. Blue means "this is the one you chose"
+     everywhere else in the app, so on the bug's dark chrome it would read as a
+     selection rather than as first place. Only ever used on --field-deep, where it
+     measures 10.8:1. Ties stand, so more than one row can carry it. */
+  --lead: #ffd25a;
+
+  /* --- results ----------------------------------------------------------- */
+  --good: var(--gr-600);
+  --good-wash: var(--gr-100);
+  --bad: var(--rd-600);
+  --bad-wash: var(--rd-100);
+
+  /* --- overlays ---------------------------------------------------------- */
+  --scrim: rgba(13, 20, 28, 0.6);
+  --glow: rgba(47, 111, 237, 0.22);
+  --glow-out: rgba(16, 21, 28, 0);
+  --shadow-tint: rgba(19, 26, 34, 0.35);
+
+  /* --- type -------------------------------------------------------------- */
+  --display: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+
+  /* --- radii: tighter than the warm pass, which is most of "sharper" ------ */
+  --r-xs: 4px;
+  --r-sm: 7px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 14px;
+  --r-pill: 999px;
+
+  /* --- elevation, cool rather than warm, and shallower ------------------- */
+  --sh-1: 0 1px 1px rgba(19, 26, 34, 0.04), 0 1px 3px rgba(19, 26, 34, 0.05);
+  --sh-2: 0 2px 4px rgba(19, 26, 34, 0.05), 0 6px 16px rgba(19, 26, 34, 0.07);
+  --sh-3: 0 6px 12px rgba(19, 26, 34, 0.08), 0 18px 40px rgba(19, 26, 34, 0.12);
+  --sh-4: 0 10px 20px rgba(19, 26, 34, 0.12), 0 32px 64px rgba(19, 26, 34, 0.2);
+
+  --tap: 44px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   BOOK MODE  ·  navy wool
+   ==========================================================================
+   Was wood and brass, chosen 2026-09-11 and killed the same day: "the gold and brown
+   really don't look good together." The gold was never the problem, the brown was. Gold
+   on near-black or on navy is a century of trophy cabinets; gold on mid-brown is a picture
+   frame from a hotel corridor.
+
+   So the case is navy wool now, off a letterman jacket, and brass survives as the accent
+   only. The record badges carry their own chrome and gold, which is where all the metal
+   went; see .medal in app.css and scripts/build_badges.py.
+
+   ONE THING GOT SIMPLER AND IT IS WORTH SAYING WHY.
+
+   Brass mode broke Slate's contract: it assumed --ink reads on both --page and --card,
+   and brass made the card LIGHT while the page stayed dark, so ink had to fork into --ink
+   and --on-wood. Wool makes both surfaces dark again, so the fork closes and one light ink
+   serves everything. The --on-wood tokens are kept, pointing at the same values, because
+   app.css names them in a handful of rules and because the fork would have to come back
+   the day anyone tries a light plate again.
+
+   Scoped to `[data-mode="book"]`, which App.jsx puts on `.app` while the Season tab is
+   open. That is why the header and tab bar change with the screen. The pick-making screens
+   deliberately stay Slate: Picks and the Board carry twenty games of red-and-green results
+   and those two colours are the entire readout. */
+[data-mode='book'] {
+  /* --- the wool ---------------------------------------------------------- */
+  --wool-900: #070E1A;
+  --wool-800: #0A1120;
+  --wool-700: #101A2B;
+  --wool-600: #17253C;
+  --wool-500: #1C2C46;
+  --stitch: #2A3B57;
+
+  /* --- brass, the accent and nothing else --------------------------------- */
+  --brass-100: #F6E4B4;
+  --brass-300: #E0AC4B;
+  --brass-500: #C08F32;
+  --brass-700: #8A6118;
+  --brass-900: #5E4210;
+
+  --cream: #F2F5F9;
+  --cream-2: #A6B6CB;
+  /* #71849C measured 3.66:1 against --surface, the lightest wool. Muted ink still has
+     to be readable, so it clears 5.1:1 on every surface in the mode rather than only on
+     the page it was eyeballed against. */
+  --cream-3: #8A9EB8;
+
+  /* --- chrome: the header and tab bar, the case's own frame -------------- */
+  --field: var(--wool-800);
+  --field-deep: #050A13;
+  --field-press: var(--wool-700);
+  --on-field: var(--cream);
+  --on-field-2: var(--cream-3);
+
+  /* --- surfaces. All dark now, which is what closes the ink fork. -------- */
+  --page: var(--wool-700);
+  --card: var(--wool-600);
+  --surface: var(--wool-500);
+  --sunk: var(--wool-800);
+  --well: var(--wool-900);
+  --line: var(--stitch);
+  --line-strong: #3A5075;
+
+  --page-a: rgba(16, 26, 43, 0.94);
+  --card-a: rgba(23, 37, 60, 0.93);
+
+  /* --- ink. One set, because every surface is dark. ---------------------- */
+  --ink: var(--cream);
+  --ink-2: var(--cream-2);
+  --ink-3: var(--cream-3);
+  --on-wood: var(--cream);
+  --on-wood-2: var(--cream-2);
+  --on-wood-3: var(--cream-3);
+
+  /* --- accent ------------------------------------------------------------
+     Deep brass, not polished. Both had to exist and be told apart, because the accent is
+     on every heading while --lead means first place: one brass doing both jobs makes the
+     leader look like a section title. Polished against deep measures 2.3:1, which is the
+     difference between a plate you rub and one you do not. */
+  --accent: var(--brass-500);
+  --accent-deep: var(--brass-700);
+  --accent-bright: var(--brass-100);
+  --accent-wash: rgba(224, 172, 75, 0.14);
+
+  --pick: var(--brass-300);
+  --pick-edge: var(--brass-500);
+  --pick-soft: var(--brass-500);
+  --pick-wash: rgba(224, 172, 75, 0.14);
+
+  /* First place: polished brass, the brightest thing in the case. Gold works here and
+     died on brown for one reason, and it was never the gold. */
+  --lead: var(--brass-100);
+
+  --good: #3FCB83;
+  --good-wash: rgba(63, 203, 131, 0.16);
+  --bad: #FF6A5E;
+  --bad-wash: rgba(255, 106, 94, 0.16);
+
+  --scrim: rgba(5, 10, 19, 0.68);
+  --glow: rgba(224, 172, 75, 0.24);
+  --glow-out: rgba(7, 14, 26, 0);
+  --shadow-tint: rgba(3, 7, 14, 0.55);
+
+  --sh-1: 0 1px 2px rgba(3, 7, 14, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --sh-2: 0 2px 6px rgba(3, 7, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --sh-3: 0 6px 16px rgba(3, 7, 14, 0.6);
+  --sh-4: 0 12px 32px rgba(3, 7, 14, 0.68);
+}
+
+/* ---------------------------------------------------------------------------
+   THE JUMBOTRON, AS TOKENS
+
+   The Board, Picks, the matchup sheet and a finished Week were built on the stadium's LED
+   wall with their colors named in their own rules. On 2026-09-13 Grant asked for the rest to
+   follow ("fix the setup tab ... and anywhere else that still shows the old theme"), so the
+   wall's colors are a token set too, the way book mode is: anything written against the
+   job names above re-skins wherever this applies.
+
+   It applies to every tab but Season (data-skin on .app), and to what lives outside .app or
+   before it: every sheet, the sign-in screen, the toast and the splash. Gold is the
+   selection, the same as the lamp on a Picks panel; amber is the accent, the same as the
+   tab bar and the kickoff pills.
+   ------------------------------------------------------------------------ */
+[data-skin='jumbo'],
+.sheet,
+.signin,
+.toast,
+.splash {
+  --field: #1a1e25;
+  --field-deep: #030406;
+  --field-press: #232833;
+  --on-field: #f4f7fb;
+  --on-field-2: #aab3bf;
+
+  --page: #07080b;
+  --card: #101318;
+  --surface: #161a21;
+  --sunk: #0b0d11;
+  --well: #1c212a;
+  --line: #262c36;
+  --line-strong: #3a4250;
+
+  --page-a: rgba(7, 8, 11, 0.94);
+  --card-a: rgba(3, 4, 6, 0.94);
+
+  --ink: #f4f7fb;
+  --ink-2: #c9d1dc;
+  /* 6.3:1 on --card. */
+  --ink-3: #8f98a5;
+
+  --accent: #ffb020;
+  --accent-deep: #e89b12;
+  --accent-bright: #ffd65a;
+  --accent-wash: rgba(255, 176, 32, 0.14);
+
+  --pick: #ffd65a;
+  --pick-edge: #ffd65a;
+  --pick-soft: #d9a21e;
+  --pick-wash: rgba(255, 214, 90, 0.12);
+
+  --lead: #ffe08a;
+
+  --good: #3dff8f;
+  --good-wash: rgba(61, 255, 143, 0.14);
+  --bad: #ff5a4f;
+  --bad-wash: rgba(255, 59, 48, 0.16);
+
+  --scrim: rgba(0, 0, 0, 0.7);
+  --glow: rgba(255, 214, 90, 0.2);
+  --glow-out: rgba(7, 8, 11, 0);
+  --shadow-tint: rgba(0, 0, 0, 0.6);
+
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --sh-2: 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --sh-3: 0 6px 16px rgba(0, 0, 0, 0.6);
+  --sh-4: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Kills the double-tap-to-zoom delay on anything tappable, without taking pinch zoom
+   away from the page the way `maximum-scale=1` in the viewport meta used to. Scoped to
+   controls on purpose: double-tapping ordinary content should still zoom, which is what
+   a reader expects. Every tappable thing here is a real <button> and there are no drag
+   surfaces, so nothing needs a narrower touch-action. */
+button,
+a,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--page);
+}
+
+body {
+  font-family: var(--ui);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.45;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* h4 belongs here as much as the rest, and its absence was a real bug. The app's only
+   <h4> is the matchup sheet's section heading, which therefore kept the browser's
+   default 1.33em top margin: 15.3px of dead space above every section, on top of the
+   section's own padding. The sheet read as empty and spaced out for it.
+   h5 and h6 are unused today and listed so the next one added cannot repeat this. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--display);
+  font-weight: 700;
+  /* Archivo is a grotesk, not a slab. It carries less negative tracking than Bitter did
+     before the counters start closing up at display sizes. */
+  letter-spacing: -0.012em;
+  margin: 0;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  min-height: var(--tap);
+  padding: 0;
+}
+
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Keyboard focus stays visible; pointer focus does not draw a ring. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+/* Scores, spreads and point values use lining tabular figures so columns of numbers
+   never jitter as they update. */
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

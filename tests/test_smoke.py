@@ -1,10 +1,216 @@
-'''Smoke tests. The gate for this project.
+"""The gate for Motley Bowl Pick'em. Run: python -m pytest tests/ -q
 
-Add a test alongside every behaviour worth keeping. If a test is in the way, fix the
-code or change the test deliberately. Never delete one to make the suite green.
-'''
+Covers the three things that would hurt most:
+  * the SQL Grant pastes parses, stays out of the family pool's tables, and keeps the
+    kickoff lock and the pick-visibility rule in Postgres
+  * the bowl card really is the bowls (no Playoff game on it, every logo present)
+  * the app cannot step on Motley Pick'em, which shares its origin and its database
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+pglast = pytest.importorskip("pglast", reason="pip install pglast")
 
 
-def test_placeholder():
-    # TODO: replace with a real assertion about this project.
-    assert True
+def read(*parts: str) -> str:
+    with open(os.path.join(ROOT, *parts), encoding="utf-8") as f:
+        return f.read()
+
+
+MIGRATIONS = sorted(glob.glob(os.path.join(ROOT, "migrations", "*.sql")))
+INIT = read("migrations", "001_bowl_init.sql")
+FUNC_RE = re.compile(r"create or replace function (\w+)\s*\((.*?)\)\s*returns.*?\$\$;", re.S | re.I)
+
+
+def functions() -> dict[str, str]:
+    return {m.group(1): m.group(0) for m in FUNC_RE.finditer(INIT)}
+
+
+# ------------------------------------------------------------------ SQL
+
+
+@pytest.mark.parametrize("path", MIGRATIONS, ids=os.path.basename)
+def test_migration_parses(path):
+    sql = open(path, encoding="utf-8").read()
+    assert pglast.parse_sql(sql)
+    for body in FUNC_RE.finditer(sql):
+        if "language plpgsql" in body.group(0):
+            pglast.parse_plpgsql(body.group(0))
+
+
+def test_every_object_is_prefixed_so_the_family_pool_is_untouched():
+    for path in MIGRATIONS:
+        sql = open(path, encoding="utf-8").read().lower()
+        for kind, name in re.findall(r"create (table|unique index|index|function|or replace function)"
+                                     r"(?: if not exists)? (\w+)", sql):
+            assert name.startswith(("bowl_", "_bowl_")), f"{os.path.basename(path)}: {kind} {name}"
+        # Never write to, alter or drop the family app's tables.
+        for t in ("players", "sessions", "weeks", "games", "picks"):
+            assert not re.search(rf"(insert into|update|delete from|alter table|drop table|truncate)\s+{t}\b", sql), t
+
+
+def test_tables_are_locked_to_the_anon_key():
+    tables = re.findall(r"create table if not exists (\w+)", INIT)
+    assert set(tables) == {"bowl_entries", "bowl_sessions", "bowl_games", "bowl_picks"}
+    for t in tables:
+        assert f"alter table {t}" in INIT and "enable row level security" in INIT
+        assert re.search(rf"revoke all on [^;]*\b{t}\b[^;]*from anon, authenticated", INIT), t
+    assert "create policy" not in INIT.lower()
+
+
+def test_others_picks_are_revealed_only_after_kickoff():
+    body = functions()["bowl_get_board"]
+    assert "g.kickoff <= now()" in body
+
+
+def test_open_bowls_only_and_locked_picks_cannot_change():
+    body = functions()["bowl_save_picks"]
+    assert "A game that kicked off cannot be changed" in body
+    assert "That game already kicked off" in body  # no new pick on a locked bowl
+    # the completeness check, the delete and the insert all touch only open bowls
+    assert body.count("g.kickoff > now()") >= 3
+    assert "Pick every game that has not kicked off" in body
+
+
+def test_the_playoff_is_never_on_the_card():
+    f = functions()
+    assert "not g.playoff" in f["bowl_get_slate"]
+    assert "not g.playoff" in f["bowl_get_board"]
+    assert "where not playoff" in f["_bowl_card_size"]
+
+
+def test_no_auto_picks_in_the_bowl_pool():
+    assert "apply_auto_picks" not in INIT and "cron" not in INIT.lower()
+
+
+def test_admin_rpcs_check_is_admin():
+    f = functions()
+    for name in ("bowl_delete_entry", "bowl_reset_pin"):
+        assert "not me.is_admin" in f[name], name
+
+
+def test_pin_hashes_never_leave_the_database():
+    for name, body in functions().items():
+        if name.startswith("_"):
+            continue
+        signature = body.split("$$")[0]
+        assert "pin_hash" not in signature, name
+    assert "pin_hash" not in functions()["bowl_list_entries"]
+
+
+def test_grants_cover_every_public_rpc_and_hide_helpers():
+    for name in functions():
+        if name.startswith("_"):
+            assert re.search(rf"revoke all on function {name}\(", INIT), name
+            assert not re.search(rf"grant execute on function {name}\(", INIT), name
+        else:
+            assert re.search(rf"grant execute on function {name}\(", INIT), name
+
+
+# ------------------------------------------------------------------ the card
+
+GAMES = json.loads(read("tests", "fixtures", "bowls_2026.json"))
+BOWLS = [g for g in GAMES if not g["playoff"]]
+
+
+def test_thirty_six_bowls_and_the_playoff_kept_apart():
+    assert len(BOWLS) == 36
+    assert all("Playoff" not in g["bowl"] for g in BOWLS)
+    assert all(g["round"] for g in GAMES if g["playoff"])
+    assert len({g["id"] for g in GAMES}) == len(GAMES)
+
+
+def test_every_bowl_has_a_logo_and_a_favourite():
+    for g in GAMES:
+        for side in ("home", "away"):
+            assert os.path.exists(os.path.join(ROOT, "static", "logos", f"{g[side + '_id']}.png")), g[side + "_abbr"]
+    assert all(g["favorite_abbr"] in (g["home_abbr"], g["away_abbr"]) for g in BOWLS)
+
+
+def test_seed_sql_matches_the_fixture():
+    sql = read("migrations", "002_bowl_games.sql")
+    for g in GAMES:
+        assert f"({g['id']}," in sql
+    assert "on conflict (id) do update" in sql
+    assert "bowl_picks" not in sql and "bowl_entries" not in sql
+
+
+def test_demo_data_is_the_fixture():
+    assert json.loads(read("static", "data", "bowls.json")) == GAMES
+
+
+# ------------------------------------------------------------------ living next door
+
+
+def test_service_worker_only_deletes_its_own_caches():
+    sw = read("static", "sw.js")
+    assert "n.startsWith('bowl-')" in sw
+    for name in re.findall(r"const (?:SHELL|ASSETS|LOGOS) = [`'](\w+-)", sw):
+        assert name.startswith("bowl-"), name
+
+
+def test_served_from_its_own_path():
+    assert "'/motley-bowls/'" in read("vite.config.js")
+    assert "motley-bowls.git" in read("deploy.sh")
+
+
+def test_own_session_key_so_family_sign_in_survives():
+    api = read("src", "lib", "api.js")
+    assert "'bowl.token'" in api and "'pickem.token'" not in api
+
+
+def test_no_animate_presence():
+    for path in glob.glob(os.path.join(ROOT, "src", "**", "*.jsx"), recursive=True):
+        text = open(path, encoding="utf-8").read()
+        assert "<AnimatePresence" not in text and "import { AnimatePresence" not in text, path
+
+
+def test_playoff_link_sits_at_the_bottom_of_the_bowl_card():
+    picks = read("src", "screens", "Picks.jsx")
+    assert picks.count("<PlayoffLink") == 2  # the card being filled and the locked-in card
+    assert "'playoff'" in read("src", "App.jsx")
+
+
+def test_no_family_pool_copy_left():
+    for path in glob.glob(os.path.join(ROOT, "src", "**", "*.jsx"), recursive=True):
+        text = open(path, encoding="utf-8").read()
+        # what a player can read, not the comments that explain the family app's history
+        text = re.sub(r"/\*.*?\*/|^\s*//.*$", "", text, flags=re.S | re.M)
+        for bad in ("twenty games", "Twenty games", "has not published this week"):
+            assert bad not in text, (path, bad)
+
+
+# ------------------------------------------------------------------ scoring
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_max_points_for_a_late_joiner():
+    """Someone who missed bowls must not be credited with values they never spent."""
+    script = """
+import { weekScore } from './src/lib/weekScore.js'
+const games = [1,2,3,4].map(i => ({ game_id: i, locked: i <= 3, winner_abbr: i <= 2 ? 'A' : null }))
+// entry 1: full card. entry 2: missed bowls 1 and 2, picked 3 with 4 points.
+const rows = [
+  { player_id: 1, game_id: 1, pick_abbr: 'A', confidence: 4 },
+  { player_id: 1, game_id: 2, pick_abbr: 'B', confidence: 3 },
+  { player_id: 1, game_id: 3, pick_abbr: 'A', confidence: 2 },
+  { player_id: 2, game_id: 3, pick_abbr: 'A', confidence: 4 },
+]
+const s = weekScore(games, rows, [{ id: 1, name: 'a' }, { id: 2, name: 'b' }])
+const by = Object.fromEntries(s.players.map(p => [p.id, p]))
+console.log(JSON.stringify({ a: by[1].max, b: by[2].max }))
+"""
+    out = subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT,
+                         capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr
+    # a: 4 banked + 2 in play + 1 left for bowl 4 = 7. b: 0 + 4 in play + 3 (best unspent) = 7.
+    assert json.loads(out.stdout) == {"a": 7, "b": 7}

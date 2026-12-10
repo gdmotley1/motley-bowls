@@ -5,7 +5,7 @@ the task. Durable truth lives in `memory/`; history lives in `docs/project-log.m
 
 | Workstream | File | State |
 |---|---|---|
-| _none yet_ | | |
+| Launch the bowl card, design the Playoff bracket | HANDOFF-launch-and-bracket.md | bowl card built, awaiting SQL paste; bracket not started |
 
 Keep a handoff to what a fresh session needs to resume: the TL;DR, current state, where each
 number comes from, the rebuild command, and an explicit "do NOT" list. Promote anything

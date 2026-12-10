@@ -1,16 +1,53 @@
 # Decision Log
 
-Permanent decisions, recorded so they are not re-litigated in a future session.
-Each entry states the decision, **Why**, and **How to apply**.
+Locked calls. Each states the decision, **Why**, and **How to apply**.
 
-Write one the first time a real call is made. A decision that lives only in a chat
-transcript is a decision that gets quietly re-made, differently, three weeks later.
+## The card is the bowls; the Playoff is a bracket on its own tab
 
-## Template, delete once there is a real entry
+One confidence card of every non-Playoff bowl (36 for 2026-27), points 1 to N each used
+once. The Playoff is a full bracket filled in before the first round, later rounds worth
+more, on the Playoff tab and linked from the bottom of the bowl card. Grant, 2026-12-10.
 
-Short statement of what was decided.
+**Why:** James (Grant's dad) asked for the family's paper bowl pick'em plus a bracket. Keeping
+Playoff games off the card means no game is ever scored twice.
 
-**Why:** the reasoning, including what the alternative cost. If this corrects an earlier
-wrong belief, say so explicitly so the wrong version does not come back.
+**How to apply:** `bowl_games.playoff` splits them. Every card RPC filters `not playoff`.
+Never put a Playoff game on the card. The bracket's layout and pick flow are designed WITH
+Grant: show options, build nothing until he picks.
 
-**How to apply:** what a future session should actually do differently.
+## Open entries: name plus 4-digit PIN, no join code
+
+Anyone with the link taps Join, types a name and a PIN. Names are unique ignoring case and
+spacing. Admins (Grant and James) can reset a PIN or remove an entry. Grant, 2026-12-10.
+
+**Why:** the extended family is an unknown number of people; fixed seats do not fit.
+
+**How to apply:** `is_admin` is set by hand in SQL after they join, never by the join flow:
+`update bowl_entries set is_admin = true where name in ('Grant', 'James');`
+
+## Picks lock per bowl at kickoff, and there are no auto-picks
+
+Enforced in Postgres (`bowl_save_picks`, `bowl_get_board`), the same rule that outranks
+everything in Motley Pick'em. A bowl you did not pick before kickoff scores 0. Grant, 2026-12-10.
+
+**Why:** people join late. Filling in picks they never made would be wrong for strangers'
+cards in a way it is not for four family seats.
+
+**How to apply:** a late joiner ranks only the open bowls and gets the highest values not
+already spent; the lowest values go unused. Never add `apply_auto_picks` here.
+
+## Same Supabase project as Motley Pick'em, everything prefixed bowl_
+
+**Why:** no new account or keys five days before the first bowl, and the family's free
+project has room. Additive only: nothing here reads or writes `players`, `picks`, etc.
+
+**How to apply:** every table, index and function starts `bowl_` or `_bowl_`; the gate
+fails otherwise. DDL is pasted by Grant in the SQL Editor (no tool reaches it). The build
+reads `VITE_` vars from `../cfb-pickem/.env` via Vite's `envDir` when this folder has none.
+
+## Served from gdmotley1.github.io/motley-bowls, same origin as the family app
+
+**Why:** separate link, as Grant asked. Same origin means a shared localStorage and
+CacheStorage, so the session key is `bowl.token` and the service worker deletes only
+`bowl-` caches. The family app's worker still deletes `bowl-` caches when it updates
+(it clears every name not its own); harmless, they refill.
