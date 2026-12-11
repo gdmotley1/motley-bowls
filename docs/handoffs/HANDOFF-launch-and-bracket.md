@@ -47,3 +47,12 @@ app and link from Motley Pick'em, copied from its framework.
 
 - Paste or run anything against `players`, `picks`, `weeks`, `games`, `sessions`.
 - Build the bracket before Grant picks a direction.
+
+## Update 2026-12-11
+
+- SQL first went into the wrong Supabase project (ihcgsmlvnjmerziwvsqo); Grant dropped it
+  there and re-ran it in lugxthfaksdjmvxepryt. Verified over REST: 36 bowls + 4 Playoff,
+  RPCs answer, anon cannot read tables. A throwaway entry joined, was refused a short card,
+  repeated points and a wrong team, saved 36 picks, saw an empty board, then was deleted.
+- Deployed to gh-pages (dist index-CFe8bQcd.js). Pages enabled on gh-pages.
+- Next: Grant and James join, then the is_admin update. Then bracket options.
