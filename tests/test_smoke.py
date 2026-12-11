@@ -305,3 +305,12 @@ def test_bracket_round_tabs_are_one_size_and_centred():
 def test_no_back_button_on_the_playoff_tab():
     # Grant, 2026-12-11: "theres literally a tab at the bottom for that"
     assert "Back to the bowls" not in read("src", "screens", "Playoff.jsx")
+
+
+def test_picking_a_school_is_part_of_signing_up():
+    # Grant, 2026-12-11: "let everyone choose a college logo like we did. make it a part of sign up"
+    app = read("src", "App.jsx")
+    picker = read("src", "components", "TeamPicker.jsx")
+    assert "if (!me || me.team_id) return" in app and "setWelcome(true)" in app
+    assert "welcome={welcome}" in app
+    assert "Pick your team" in picker and "Skip for now" in picker

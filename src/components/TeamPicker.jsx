@@ -17,7 +17,7 @@ import { friendly } from '../lib/errors.js'
  * what you get. No preview step, no confirm: tapping a row saves and closes, and picking
  * again changes it. Nothing here is destructive enough to deserve a confirmation.
  */
-export default function TeamPicker({ open, current, onClose, onPick }) {
+export default function TeamPicker({ open, current, onClose, onPick, welcome = false }) {
   const teams = useTeams()
   const [query, setQuery] = useState('')
   const [saving, setSaving] = useState(null)
@@ -48,9 +48,11 @@ export default function TeamPicker({ open, current, onClose, onPick }) {
 
   return (
     <Sheet open={open} onClose={onClose} label="Pick your team">
-      <h2 className="sheet__title">Your team</h2>
+      <h2 className="sheet__title">{welcome ? 'Pick your team' : 'Your team'}</h2>
       <p className="sheet__sub">
-        Pick a school and its logo becomes your picture everywhere in the app.
+        {welcome
+          ? 'Last step. Pick a school and its logo is your picture on the Board and in the standings.'
+          : 'Pick a school and its logo becomes your picture everywhere in the app.'}
       </p>
 
       <div className="adm__search tpick__search">
@@ -99,6 +101,14 @@ export default function TeamPicker({ open, current, onClose, onPick }) {
           ))}
           {!rows.length && <p className="tpick__none">No school matches “{query}”.</p>}
         </div>
+      )}
+
+      {/* Part of signing up (Grant, 2026-12-11), but never a wall: skip, and the account
+          menu can still pick one later. */}
+      {welcome && !current && (
+        <button className="btn btn--ghost" onClick={onClose} disabled={saving !== null}>
+          Skip for now
+        </button>
       )}
 
       {current && (

@@ -33,6 +33,7 @@ export default function App() {
   const [tab, setTab] = useState('picks')
   const [menu, setMenu] = useState(false)
   const [picker, setPicker] = useState(false)
+  const [welcome, setWelcome] = useState(false)
   const [entries, setEntries] = useState(false)
   const [cardSize, setCardSize] = useState(null)
   const [stale, setStale] = useState(false)
@@ -82,6 +83,21 @@ export default function App() {
       window.removeEventListener('pageshow', onShow)
     }
   }, [])
+
+  // Picking a school is part of signing up (Grant, 2026-12-11). Anyone without one is
+  // asked once on each phone, right after they join or sign in; skipping is remembered.
+  useEffect(() => {
+    if (!me || me.team_id) return
+    const key = `bowl.teamAsked.${me.id}`
+    try {
+      if (localStorage.getItem(key)) return
+      localStorage.setItem(key, '1')
+    } catch {
+      return
+    }
+    setWelcome(true)
+    setPicker(true)
+  }, [me])
 
   const signOut = useCallback(async () => {
     await api.signOut()
@@ -189,7 +205,16 @@ export default function App() {
         {entries && <Entries me={me} />}
       </Sheet>
 
-      <TeamPicker open={picker} current={me.team_id} onClose={() => setPicker(false)} onPick={pickTeam} />
+      <TeamPicker
+        open={picker}
+        welcome={welcome}
+        current={me.team_id}
+        onClose={() => {
+          setPicker(false)
+          setWelcome(false)
+        }}
+        onPick={pickTeam}
+      />
     </div>
   )
 }
