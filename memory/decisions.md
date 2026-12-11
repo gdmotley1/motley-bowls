@@ -52,13 +52,15 @@ CacheStorage, so the session key is `bowl.token` and the service worker deletes 
 `bowl-` caches. The family app's worker still deletes `bowl-` caches when it updates
 (it clears every name not its own); harmless, they refill.
 
-## The Playoff bracket is option 1, round by round, scored 1 / 2 / 4 / 8
+## The Playoff bracket is option 1, round by round, scored 10 / 20 / 40 / 80
 
 Picked 2026-12-11 ("okay well do 1") off four layouts
 (https://claude.ai/artifact/VdCV3N4LQi6ueGw4hNcgzH): a tab per round, four tabs one size
 and centred ("make sure those tabs ... are uniform and centered and fit"), tap the winner
-and it moves on. Scoring A was the default offered; Grant did not pick between A and B, so
-A stands until he says otherwise. Max 28.
+and it moves on. Scored March Madness style, 10 / 20 / 40 / 80 a correct pick, max 280
+("score it like march madness would", migration 004, replacing 003's 1 / 2 / 4 / 8). Bracket
+points add to the Standings total at face value, no confidence, and bracket picks join the
+record once decided ("count it towards their record too"). The Board stays bowls only.
 
 **How to apply:** the slots live in `bowl_bracket_slots` (migration 003) and in `SLOTS` in
 `src/lib/mock.js`; the gate holds them equal. A pick is right when its team won a game in

@@ -261,10 +261,14 @@ def test_demo_bracket_matches_the_sql_seed():
             "feed_a": unq(r[5]), "feed_b": unq(r[6]), "points": int(r[7]), "label": r[8]} for r in rows]
     assert len(sql) == 11
     mock = _node("import { SLOTS } from './src/lib/mock.js'; console.log(JSON.stringify(SLOTS))")
+    # 004 rescores March Madness style (Grant, 2026-12-11): 10 / 20 / 40 / 80, 280 in all
+    v004 = read("migrations", "004_bracket_points.sql")
+    per = dict(re.findall(r"when '(\w+)' then (\d+)", v004))
+    for r in sql:
+        r["points"] = int(per[r["round"]])
     keep = ("slot", "round", "ord", "team_a", "team_b", "feed_a", "feed_b", "points", "label")
     assert [{k: m[k] for k in keep} for m in mock] == sql
-    # scoring A, Grant 2026-12-11: 1 / 2 / 4 / 8, so 28 in all
-    assert sum(r["points"] for r in sql) == 28
+    assert sum(r["points"] for r in sql) == 280
 
 
 def test_changing_a_pick_clears_only_what_it_broke_and_scoring_counts_rounds():
@@ -287,9 +291,9 @@ console.log(JSON.stringify({ full, swapped: Object.keys(swapped).sort(), keep: O
     assert got["full"] == 11
     assert got["swapped"] == sorted(["R1A", "R1B", "R1C", "R1D", "QFB", "QFC", "QFD", "SFB"])
     assert got["keep"] == sorted(["R1A", "R1B", "R1C", "R1D", "QFA", "QFC", "QFD", "SFA", "SFB", "F"])
-    # R1 IU right (1), QF IU right (2), R1 TEX wrong, QFB TEX dead: 3 earned.
-    # Still live: R1C, R1D (2), QFC, QFD (4), SFA, SFB (8), F (8): max 3 + 22 = 25.
-    assert (got["points"], got["max"]) == (3, 25)
+    # R1 IU right (10), QF IU right (20), R1 TEX wrong, QFB TEX dead: 30 earned.
+    # Still live: R1C, R1D (20), QFC, QFD (40), SFA, SFB (80), F (80): max 30 + 220 = 250.
+    assert (got["points"], got["max"]) == (30, 250)
 
 
 def test_bracket_round_tabs_are_one_size_and_centred():
@@ -321,12 +325,15 @@ def test_bracket_points_count_toward_the_standings_at_face_value():
     # for each round no confidence"
     got = _node("""
 import { overallStandings } from './src/lib/bracket.js'
-const players = [{ id: 1, name: 'a', points: 100 }, { id: 2, name: 'b', points: 96 }, { id: 3, name: 'c', points: 90 }]
-const rows = overallStandings(players, [{ id: 2, points: 4 }, { id: 3, points: 12 }])
-console.log(JSON.stringify(rows.map(r => [r.id, r.rank, r.points, r.bowl, r.bracket])))
+const p = (id, name, points) => ({ id, name, points, correct: 10, played: 15 })
+const players = [p(1, 'a', 100), p(2, 'b', 60), p(3, 'c', 50)]
+const rows = overallStandings(players, [{ id: 2, points: 40, correct: 2, decided: 3 },
+                                        { id: 3, points: 70, correct: 3, decided: 4 }])
+console.log(JSON.stringify(rows.map(r => [r.id, r.rank, r.points, r.bowl, r.bracket, r.correct, r.played])))
 """)
-    # b ties a on 100 (96 + 4), c jumps to first on 102 (90 + 12)
-    assert got == [[3, 1, 102, 90, 12], [1, 2, 100, 100, 0], [2, 2, 100, 96, 4]]
+    # c jumps to first on 120 (50 + 70); b ties a on 100 (60 + 40). Bracket picks join the
+    # record once decided (Grant, 2026-12-11: "count it towards their record too").
+    assert got == [[3, 1, 120, 50, 70, 13, 19], [1, 2, 100, 100, 0, 10, 15], [2, 2, 100, 60, 40, 12, 18]]
     st = read("src", "screens", "Standings.jsx")
     assert "overallStandings(score.players, br)" in st and "usePlayoffResults" in st
     assert "usePlayoffResults" in read("src", "screens", "Playoff.jsx")

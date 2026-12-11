@@ -102,15 +102,26 @@ export function bracketStandings(slots, entries, results) {
 }
 
 /**
- * The overall standings: bowl confidence points plus bracket points, which count at face
- * value, 1 / 2 / 4 / 8 a correct pick, no confidence (Grant, 2026-12-11). players is
- * weekScore's list; bracketRows is bracketStandings' (empty before the lock, when nobody's
- * bracket can have earned anything yet). Ties share a rank: the pool has no tiebreaker.
+ * The overall standings: bowl confidence points plus bracket points, March Madness style,
+ * 10 / 20 / 40 / 80 a correct pick and no confidence (Grant, 2026-12-11). Bracket picks
+ * count in the record too, once their game is decided. players is weekScore's list;
+ * bracketRows is bracketStandings' (empty before the lock, when nobody's bracket can have
+ * earned anything yet). Ties share a rank: the pool has no tiebreaker.
  */
 export function overallStandings(players, bracketRows) {
-  const br = new Map((bracketRows || []).map((r) => [r.id, r.points]))
+  const br = new Map((bracketRows || []).map((r) => [r.id, r]))
   const rows = players
-    .map((p) => ({ ...p, bowl: p.points, bracket: br.get(p.id) || 0, points: p.points + (br.get(p.id) || 0) }))
+    .map((p) => {
+      const b = br.get(p.id)
+      return {
+        ...p,
+        bowl: p.points,
+        bracket: b?.points || 0,
+        points: p.points + (b?.points || 0),
+        correct: p.correct + (b?.correct || 0),
+        played: p.played + (b?.decided || 0),
+      }
+    })
     .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
   rows.forEach((r, i) => {
     r.rank = i > 0 && rows[i - 1].points === r.points ? rows[i - 1].rank : i + 1
