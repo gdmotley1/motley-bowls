@@ -127,7 +127,7 @@ export default function App() {
           {tab === 'picks' && <Picks me={me} weekId={0} onNavigate={setTab} />}
           {tab === 'board' && <Board me={me} onNavigate={setTab} />}
           {tab === 'standings' && <Standings me={me} />}
-          {tab === 'playoff' && <Playoff me={me} onNavigate={setTab} />}
+          {tab === 'playoff' && <Playoff me={me} />}
         </motion.div>
       </main>
 

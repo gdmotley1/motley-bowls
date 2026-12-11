@@ -24,7 +24,7 @@ import { ROUNDS, TEAMS, bracketStandings, choose, leftIn, scoreBracket, sides } 
 
 const PANEL = '#2a2f37'
 
-export default function Playoff({ me, onNavigate }) {
+export default function Playoff({ me }) {
   const [data, setData] = useState(null)
   const [picks, setPicks] = useState({})
   const [round, setRound] = useState('R1')
@@ -251,9 +251,6 @@ export default function Playoff({ me, onNavigate }) {
           </div>
         )}
 
-        <button className="br-back" onClick={() => onNavigate?.('picks')}>
-          Back to the bowls
-        </button>
       </div>
     </div>
   )

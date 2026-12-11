@@ -299,3 +299,8 @@ def test_bracket_round_tabs_are_one_size_and_centred():
     assert "white-space: nowrap" in re.search(r"\.br-tab__name \{(.*?)\}", css, re.S).group(1)
     src = read("src", "lib", "bracket.js")
     assert all(len(w) <= 7 for w in re.findall(r"(?:top|bottom): '([^']+)'", src))
+
+
+def test_no_back_button_on_the_playoff_tab():
+    # Grant, 2026-12-11: "theres literally a tab at the bottom for that"
+    assert "Back to the bowls" not in read("src", "screens", "Playoff.jsx")
