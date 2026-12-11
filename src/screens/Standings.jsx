@@ -8,6 +8,8 @@ import { useLiveScores } from '../lib/useLiveScores.js'
 import { weekScore } from '../lib/weekScore.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
+import { bracketStandings, overallStandings } from '../lib/bracket.js'
+import { usePlayoffResults } from '../lib/usePlayoffResults.js'
 
 /**
  * The bowl standings. First built as Motley Pick'em's trading cards (Grant, 2026-12-11:
@@ -22,18 +24,20 @@ export default function Standings({ me }) {
   const [slate, setSlate] = useState(null)
   const [rows, setRows] = useState(null)
   const [roster, setRoster] = useState(null)
+  const [bracket, setBracket] = useState(null)
   const [error, setError] = useState(null)
   const teams = useTeams()
   const teamOf = useCallback((id) => teams?.find((t) => t.id === id), [teams])
 
   useEffect(() => {
     let alive = true
-    Promise.all([api.getSlate(), api.getBoard(), api.listEntries()])
-      .then(([s, b, e]) => {
+    Promise.all([api.getSlate(), api.getBoard(), api.listEntries(), api.getBracket().catch(() => null)])
+      .then(([s, b, e, br]) => {
         if (!alive) return
         setSlate(s)
         setRows(b)
         setRoster(e)
+        setBracket(br)
       })
       .catch((e) => alive && setError(friendly(e)))
     return () => {
@@ -48,11 +52,19 @@ export default function Standings({ me }) {
     [games, rows, roster],
   )
 
-  if (error) return <p className="err">{error}</p>
-  if (!score) return <Spinner />
+  const playoff = usePlayoffResults(bracket)
+  const players = useMemo(() => {
+    if (!score) return null
+    const br = bracket?.locked ? bracketStandings(bracket.slots, bracket.entries, playoff) : []
+    return overallStandings(score.players, br)
+  }, [score, bracket, playoff])
 
-  const lead = score.best
-  const started = score.graded > 0
+  if (error) return <p className="err">{error}</p>
+  if (!score || !players) return <Spinner />
+
+  const lead = players[0]?.points ?? 0
+  const started = score.graded > 0 || playoff.length > 0
+  const bracketOn = playoff.length > 0
 
   return (
     <div className="jb standings">
@@ -74,7 +86,7 @@ export default function Standings({ me }) {
           rows are the Board's leaderboard rows, with the record and how far behind under
           the name. */}
       <section className="jb-panel jb-panel--crowd st-list" aria-label="Standings">
-        {score.players.map((p) => (
+        {players.map((p) => (
           <div
             key={p.id}
             className={`jb-row st-row${started && p.points === lead ? ' is-lead' : ''}${p.id === me?.id ? ' is-me' : ''}`}
@@ -90,8 +102,14 @@ export default function Standings({ me }) {
               <span className="num">
                 {p.correct}-{p.played - p.correct}
                 {' · '}
-                {/* "Leader" for first, never "0 behind". */}
-                {p.points === lead ? 'Leader' : `${lead - p.points} behind`}
+                {/* Once the Playoff is being played the line carries the bracket points
+                    instead of the gap, which the rank and the LED already show; both would
+                    run under the number on a phone. "Leader", never "0 behind". */}
+                {bracketOn
+                  ? `+${p.bracket} bracket`
+                  : p.points === lead
+                    ? 'Leader'
+                    : `${lead - p.points} behind`}
               </span>
             </span>
             <Led className="jb-pts">{p.points}</Led>

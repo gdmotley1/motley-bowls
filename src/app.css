@@ -6258,3 +6258,5 @@ button.jb-row.br-row {
 .st-row { min-height: 64px; }
 .st-row.is-me:not(.is-lead) { box-shadow: inset 0 0 0 2px rgba(255, 214, 90, 0.55); }
 .st-row .jb-who > span { white-space: nowrap; }
+.st-row .jb-who { min-width: 0; }
+.st-row .jb-who > span { overflow: hidden; text-overflow: ellipsis; }

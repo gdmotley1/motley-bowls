@@ -100,3 +100,20 @@ export function bracketStandings(slots, entries, results) {
   })
   return rows
 }
+
+/**
+ * The overall standings: bowl confidence points plus bracket points, which count at face
+ * value, 1 / 2 / 4 / 8 a correct pick, no confidence (Grant, 2026-12-11). players is
+ * weekScore's list; bracketRows is bracketStandings' (empty before the lock, when nobody's
+ * bracket can have earned anything yet). Ties share a rank: the pool has no tiebreaker.
+ */
+export function overallStandings(players, bracketRows) {
+  const br = new Map((bracketRows || []).map((r) => [r.id, r.points]))
+  const rows = players
+    .map((p) => ({ ...p, bowl: p.points, bracket: br.get(p.id) || 0, points: p.points + (br.get(p.id) || 0) }))
+    .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name))
+  rows.forEach((r, i) => {
+    r.rank = i > 0 && rows[i - 1].points === r.points ? rows[i - 1].rank : i + 1
+  })
+  return rows
+}

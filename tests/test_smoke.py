@@ -314,3 +314,19 @@ def test_picking_a_school_is_part_of_signing_up():
     assert "if (!me || me.team_id) return" in app and "setWelcome(true)" in app
     assert "welcome={welcome}" in app
     assert "Pick your team" in picker and "Skip for now" in picker
+
+
+def test_bracket_points_count_toward_the_standings_at_face_value():
+    # Grant, 2026-12-11: "the bracket should count towards the standings, just raw points
+    # for each round no confidence"
+    got = _node("""
+import { overallStandings } from './src/lib/bracket.js'
+const players = [{ id: 1, name: 'a', points: 100 }, { id: 2, name: 'b', points: 96 }, { id: 3, name: 'c', points: 90 }]
+const rows = overallStandings(players, [{ id: 2, points: 4 }, { id: 3, points: 12 }])
+console.log(JSON.stringify(rows.map(r => [r.id, r.rank, r.points, r.bowl, r.bracket])))
+""")
+    # b ties a on 100 (96 + 4), c jumps to first on 102 (90 + 12)
+    assert got == [[3, 1, 102, 90, 12], [1, 2, 100, 100, 0], [2, 2, 100, 96, 4]]
+    st = read("src", "screens", "Standings.jsx")
+    assert "overallStandings(score.players, br)" in st and "usePlayoffResults" in st
+    assert "usePlayoffResults" in read("src", "screens", "Playoff.jsx")

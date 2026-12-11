@@ -7,7 +7,7 @@ import Mark from '../components/Mark.jsx'
 import { kickoffLabel } from '../lib/format.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
-import { fetchPlayoffResults, playoffResults } from '../lib/espn.js'
+import { usePlayoffResults } from '../lib/usePlayoffResults.js'
 import { ROUNDS, TEAMS, bracketStandings, choose, leftIn, scoreBracket, sides } from '../lib/bracket.js'
 
 /**
@@ -31,7 +31,6 @@ export default function Playoff({ me }) {
   const [viewing, setViewing] = useState(null) // an entry id, once locked
   const [status, setStatus] = useState(null) // 'saving' | 'saved' | error text
   const [error, setError] = useState(null)
-  const [espn, setEspn] = useState(null)
   const [allRows, setAllRows] = useState(false)
   const timer = useRef(null)
   const teams = useTeams()
@@ -57,29 +56,7 @@ export default function Playoff({ me }) {
     }
   }, [])
 
-  // Finals straight from ESPN once the lock has passed, every five minutes while open.
-  useEffect(() => {
-    if (!data?.locked) return undefined
-    let alive = true
-    let known = new Map()
-    let t = null
-    const tick = async () => {
-      try {
-        known = await fetchPlayoffResults(known)
-        if (alive) setEspn(known)
-      } catch {
-        /* the database's results stand */
-      }
-      if (alive) t = setTimeout(tick, 300000)
-    }
-    tick()
-    return () => {
-      alive = false
-      clearTimeout(t)
-    }
-  }, [data?.locked])
-
-  const results = useMemo(() => playoffResults(data?.results || [], espn), [data, espn])
+  const results = usePlayoffResults(data)
   const standings = useMemo(
     () => (data?.locked ? bracketStandings(data.slots, data.entries, results) : null),
     [data, results],
