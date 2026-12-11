@@ -224,3 +224,78 @@ def test_standings_are_the_family_trading_cards_scored_like_the_board():
     assert "weekScore(games, rows, roster)" in st and "weekScore(games, rows, roster)" in board
     assert "withLive" in st
     assert "'standings'" in read("src", "App.jsx")
+
+
+# ------------------------------------------------------------------ the Playoff bracket
+
+BRACKET = read("migrations", "003_bowl_bracket.sql")
+
+
+def _node(script: str):
+    out = subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT,
+                         capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr
+    return json.loads(out.stdout)
+
+
+def test_bracket_is_locked_and_hidden_in_postgres():
+    get = re.search(r"function bowl_get_bracket.*?end \$\$;", BRACKET, re.S).group(0)
+    save = re.search(r"function bowl_save_bracket.*?end \$\$;", BRACKET, re.S).group(0)
+    # nobody else's bracket before the lock, and no writes after it
+    assert "case when not is_locked then '[]'::jsonb" in get
+    assert "now() >= _bowl_bracket_lock()" in save
+    # a pick must be one of the two teams that slot can hold
+    assert "pick not in (a, b)" in save
+    assert "where playoff and round = 'R1'" in BRACKET
+    assert "create policy" not in BRACKET.lower()
+    assert "revoke all on bowl_bracket_slots, bowl_bracket_picks from anon, authenticated" in BRACKET
+    assert "revoke all on function _bowl_bracket_lock()" in BRACKET
+
+
+def test_demo_bracket_matches_the_sql_seed():
+    rows = re.findall(r"\('(\w+)',\s*'(\w+)',\s*(\d+),\s*(null|'\w+'),\s*(null|'\w+'),\s*(null|'\w+'),\s*(null|'\w+'),\s*(\d+),\s*'([^']+)'",
+                      BRACKET)
+    unq = lambda v: None if v == "null" else v.strip("'")
+    sql = [{"slot": r[0], "round": r[1], "ord": int(r[2]), "team_a": unq(r[3]), "team_b": unq(r[4]),
+            "feed_a": unq(r[5]), "feed_b": unq(r[6]), "points": int(r[7]), "label": r[8]} for r in rows]
+    assert len(sql) == 11
+    mock = _node("import { SLOTS } from './src/lib/mock.js'; console.log(JSON.stringify(SLOTS))")
+    keep = ("slot", "round", "ord", "team_a", "team_b", "feed_a", "feed_b", "points", "label")
+    assert [{k: m[k] for k in keep} for m in mock] == sql
+    # scoring A, Grant 2026-12-11: 1 / 2 / 4 / 8, so 28 in all
+    assert sum(r["points"] for r in sql) == 28
+
+
+def test_changing_a_pick_clears_only_what_it_broke_and_scoring_counts_rounds():
+    got = _node("""
+import { SLOTS } from './src/lib/mock.js'
+import { choose, scoreBracket } from './src/lib/bracket.js'
+let p = {}
+for (const [s, t] of [['R1A','IU'],['R1B','TEX'],['R1C','MIA'],['R1D','TENN'],['QFA','IU'],['QFB','TEX'],
+                      ['QFC','UTAH'],['QFD','ND'],['SFA','IU'],['SFB','ND'],['F','IU']]) p = choose(SLOTS, p, s, t)
+const full = Object.keys(p).length
+const swapped = choose(SLOTS, p, 'R1A', 'BYU')        // Indiana gone: QFA, SFA and F clear
+const keep = choose(SLOTS, p, 'R1B', 'BOIS')          // Texas gone from QFB only
+const score = scoreBracket(SLOTS, p, [
+  { round: 'R1', winner: 'IU', loser: 'BYU' }, { round: 'QF', winner: 'IU', loser: 'UGA' },
+  { round: 'R1', winner: 'BOIS', loser: 'TEX' },
+])
+console.log(JSON.stringify({ full, swapped: Object.keys(swapped).sort(), keep: Object.keys(keep).sort(),
+  points: score.points, max: score.max }))
+""")
+    assert got["full"] == 11
+    assert got["swapped"] == sorted(["R1A", "R1B", "R1C", "R1D", "QFB", "QFC", "QFD", "SFB"])
+    assert got["keep"] == sorted(["R1A", "R1B", "R1C", "R1D", "QFA", "QFC", "QFD", "SFA", "SFB", "F"])
+    # R1 IU right (1), QF IU right (2), R1 TEX wrong, QFB TEX dead: 3 earned.
+    # Still live: R1C, R1D (2), QFC, QFD (4), SFA, SFB (8), F (8): max 3 + 22 = 25.
+    assert (got["points"], got["max"]) == (3, 25)
+
+
+def test_bracket_round_tabs_are_one_size_and_centred():
+    css = read("src", "app.css")
+    tab = re.search(r"\.br-tab \{(.*?)\}", css, re.S).group(1)
+    assert "height: 76px" in tab and "justify-content: center" in tab and "text-align: center" in tab
+    assert "repeat(4, minmax(0, 1fr))" in re.search(r"\.br-tabs \{(.*?)\}", css, re.S).group(1)
+    assert "white-space: nowrap" in re.search(r"\.br-tab__name \{(.*?)\}", css, re.S).group(1)
+    src = read("src", "lib", "bracket.js")
+    assert all(len(w) <= 7 for w in re.findall(r"(?:top|bottom): '([^']+)'", src))

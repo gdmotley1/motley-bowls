@@ -115,3 +115,62 @@ export function withLive(game, live) {
     winner_abbr: liveWinner(game, live),
   }
 }
+
+/* ------------------------------------------------------------------ the Playoff */
+
+/* The Eastern dates the 2026 Playoff is played on. Only days already reached are asked for. */
+const PLAYOFF_DAYS = ['20261218', '20261219', '20261230', '20261231', '20270101', '20270114', '20270115', '20270125']
+
+const roundOf = (headline = '') =>
+  /national championship/i.test(headline) ? 'F'
+    : /semifinal/i.test(headline) ? 'SF'
+      : /quarterfinal/i.test(headline) ? 'QF'
+        : /first round/i.test(headline) ? 'R1'
+          : null
+
+/**
+ * Every finished Playoff game straight from ESPN: [{ round, winner, loser }], by
+ * abbreviation, the same shape bowl_get_bracket returns from the database. Quarterfinals
+ * onward are not in the database at all until their teams are known, so the bracket is
+ * graded here first and the database only ever confirms it. A day with every game final
+ * is kept in `settled` and never fetched again.
+ */
+export async function fetchPlayoffResults(settled = new Map()) {
+  const today = etDate(new Date().toISOString())
+  const days = PLAYOFF_DAYS.filter((d) => d <= today && !settled.has(d))
+  const out = new Map(settled)
+  for (const day of days) {
+    const res = await fetch(`${SCOREBOARD}?seasontype=3&groups=80&dates=${day}`)
+    if (!res.ok) continue
+    const data = await res.json()
+    const finals = []
+    let open = false
+    for (const ev of data.events || []) {
+      const comp = ev.competitions?.[0]
+      const round = roundOf(comp?.notes?.[0]?.headline)
+      if (!comp || !round) continue
+      if (!comp.status?.type?.completed) {
+        open = true
+        continue
+      }
+      const [w, l] = [...(comp.competitors || [])].sort((a, b) => (b.winner ? 1 : 0) - (a.winner ? 1 : 0))
+      if (w?.winner) finals.push({ round, winner: w.team?.abbreviation, loser: l?.team?.abbreviation })
+    }
+    out.delete(`${day}:live`)
+    out.set(open ? `${day}:live` : day, finals)
+  }
+  return out
+}
+
+/** Flatten fetchPlayoffResults and the database's own results into one list, deduped. */
+export function playoffResults(fromDb = [], fromEspn) {
+  const seen = new Set()
+  const all = [...fromDb]
+  for (const list of fromEspn?.values() || []) all.push(...list)
+  return all.filter((r) => {
+    const key = `${r.round}:${r.winner}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}

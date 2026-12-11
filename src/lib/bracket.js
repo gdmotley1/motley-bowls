@@ -1,0 +1,102 @@
+/**
+ * The Playoff bracket's rules, kept out of the screen so the gate can test them.
+ *
+ * The slots themselves come from the database (bowl_bracket_slots, migration 003) so the
+ * server and the phone agree on who can play whom. This file only knows how to walk them.
+ */
+
+/* The twelve teams, as ESPN seeded them. School names come from the team library when it
+   has loaded; these are the fallback so the bracket never shows a bare abbreviation. */
+export const TEAMS = {
+  UGA: { id: 61, seed: 1, school: 'Georgia' },
+  UTAH: { id: 254, seed: 2, school: 'Utah' },
+  ND: { id: 87, seed: 3, school: 'Notre Dame' },
+  WAKE: { id: 154, seed: 4, school: 'Wake Forest' },
+  TEX: { id: 251, seed: 5, school: 'Texas' },
+  TENN: { id: 2633, seed: 6, school: 'Tennessee' },
+  MIA: { id: 2390, seed: 7, school: 'Miami' },
+  BYU: { id: 252, seed: 8, school: 'BYU' },
+  IU: { id: 84, seed: 9, school: 'Indiana' },
+  TTU: { id: 2641, seed: 10, school: 'Texas Tech' },
+  IOWA: { id: 2294, seed: 11, school: 'Iowa' },
+  BOIS: { id: 68, seed: 12, school: 'Boise State' },
+}
+
+/* Two words each, so the four tabs are one size and centred (Grant, 2026-12-11). */
+export const ROUNDS = [
+  { id: 'R1', top: 'First', bottom: 'round', title: 'First round' },
+  { id: 'QF', top: 'Quarter', bottom: 'finals', title: 'Quarterfinals' },
+  { id: 'SF', top: 'Semi', bottom: 'finals', title: 'Semifinals' },
+  { id: 'F', top: 'Title', bottom: 'game', title: 'National title' },
+]
+
+/** The two teams a slot holds given these picks, or null for a side not decided yet. */
+export function sides(slot, picks) {
+  return [
+    slot.team_a ?? picks[slot.feed_a] ?? null,
+    slot.team_b ?? picks[slot.feed_b] ?? null,
+  ]
+}
+
+/**
+ * Set one pick and drop every later pick it made impossible. Changing a first-round winner
+ * clears that team from the quarterfinal and beyond, and only where it no longer fits.
+ */
+export function choose(slots, picks, slotId, abbr) {
+  const next = { ...picks, [slotId]: abbr }
+  for (const s of [...slots].sort((x, y) => x.ord - y.ord)) {
+    const p = next[s.slot]
+    if (!p) continue
+    if (!sides(s, next).includes(p)) delete next[s.slot]
+  }
+  return next
+}
+
+/** How many of a round's games still need a pick. */
+export const leftIn = (slots, picks, round) =>
+  slots.filter((s) => s.round === round && !picks[s.slot]).length
+
+/**
+ * What a bracket has earned and could still earn.
+ *
+ * A pick in a round is right when that team won a game in that round. Every team plays at
+ * most once a round and a pick can only sit in its own half, so no game mapping is needed.
+ * A pick is dead once its team has lost anywhere. results: [{ round, winner, loser }].
+ */
+export function scoreBracket(slots, picks, results) {
+  const won = new Set(results.map((r) => `${r.round}:${r.winner}`))
+  const out = new Set(results.map((r) => r.loser))
+  let points = 0
+  let max = 0
+  let correct = 0
+  let decided = 0
+  const marks = {}
+  for (const s of slots) {
+    const p = picks?.[s.slot]
+    if (!p) continue
+    if (won.has(`${s.round}:${p}`)) {
+      points += s.points
+      max += s.points
+      correct += 1
+      decided += 1
+      marks[s.slot] = 'right'
+    } else if (out.has(p)) {
+      decided += 1
+      marks[s.slot] = 'wrong'
+    } else {
+      max += s.points
+    }
+  }
+  return { points, max, correct, decided, marks }
+}
+
+/** Everyone's brackets ranked by points, ties sharing a rank (the pool has no tiebreaker). */
+export function bracketStandings(slots, entries, results) {
+  const rows = entries
+    .map((e) => ({ ...e, ...scoreBracket(slots, e.picks || {}, results) }))
+    .sort((a, b) => b.points - a.points || b.max - a.max || a.name.localeCompare(b.name))
+  rows.forEach((r, i) => {
+    r.rank = i > 0 && rows[i - 1].points === r.points ? rows[i - 1].rank : i + 1
+  })
+  return rows
+}

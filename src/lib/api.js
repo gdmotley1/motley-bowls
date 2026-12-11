@@ -116,6 +116,13 @@ export const getBoard = () => rpc('bowl_get_board', withToken({}))
  */
 export const savePicks = (_week, picks) => rpc('bowl_save_picks', withToken({ p_picks: picks }))
 
+/* ------------------------------------------------------------------ the bracket */
+
+/** { lock_at, locked, slots, mine, entries (others, only once locked), results } */
+export const getBracket = () => rpc('bowl_get_bracket', withToken({}))
+/** picks: { R1A: 'BYU', QFA: 'UGA', ... }. Partial is fine; it replaces what was saved. */
+export const saveBracket = (picks) => rpc('bowl_save_bracket', withToken({ p_picks: picks }))
+
 /* ------------------------------------------------------------------ admin */
 
 export const deleteEntry = (entryId) => rpc('bowl_delete_entry', withToken({ p_entry: entryId }))

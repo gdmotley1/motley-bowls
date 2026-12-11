@@ -6104,3 +6104,165 @@ button.mu__card:focus-visible {
   text-overflow: ellipsis;
 }
 .jb-panel--crowd .jb-who .num { font-size: 13px; white-space: nowrap; }
+
+/* ===================================================== the Playoff bracket (option 1) */
+
+/* Four tabs, one size, everything centred (Grant, 2026-12-11). Two-word names on two
+   lines so "First round" and "Title game" take the same room. */
+.br-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0 4px;
+}
+.br-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 76px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 8px;
+  background: #11151b;
+  color: #c9d1dc;
+  text-align: center;
+  cursor: pointer;
+  font: inherit;
+}
+.br-tab.is-on {
+  background: #ffd65a;
+  color: #1a1300;
+  box-shadow: 0 0 16px rgba(255, 214, 90, 0.45);
+}
+.br-tab__name {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.br-tab__count {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.br-head {
+  padding: 12px 2px 4px;
+}
+.br-head h2 {
+  margin: 0;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #f2f4f8;
+}
+.br-head p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #c9d1dc;
+}
+.br-head .br-scoring {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffd65a;
+}
+
+.br-games {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* A side whose team is not known yet: the winner of a game you have not picked. */
+.br-tbd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 12px;
+  border: 1px dashed #3a4250;
+  border-radius: 3px;
+  color: #9aa4b2;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.br-mark {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.br-mark--right { background: #1f6f4a; color: #fff; }
+.br-mark--wrong { background: #8a1b22; color: #fff; }
+.tpick.is-wrong .tpick__lamp { background: #ff6b6b; box-shadow: 0 0 14px rgba(255, 107, 107, 0.6); }
+.tpick.is-wrong .tpick__label { text-decoration: line-through; }
+.tpick.is-right .tpick__lamp { background: #5be39a; box-shadow: 0 0 14px rgba(91, 227, 154, 0.6); }
+
+.br-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 14px;
+}
+.br-left,
+.br-done {
+  margin: 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: #1a1e25;
+  color: #c9d1dc;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+.br-done { color: #ffd65a; }
+.br-status {
+  min-height: 18px;
+  margin: 0;
+  color: #9aa4b2;
+  font-size: 13px;
+  text-align: center;
+}
+.br-back {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 14px 0 6px;
+  border: 0;
+  background: none;
+  color: #9aa4b2;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Leaderboard rows are buttons here: tap one to see that bracket. */
+button.jb-row.br-row {
+  width: 100%;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.br-row.is-viewing {
+  box-shadow: inset 0 0 0 2px #ffd65a;
+}

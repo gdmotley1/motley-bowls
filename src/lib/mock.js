@@ -27,6 +27,34 @@ function rng(seed) {
 
 let state = null
 
+/* bowl_bracket_slots exactly as migration 003 seeds it. tests/test_smoke.py holds the two equal. */
+export const SLOTS = [
+  { slot: 'R1A', round: 'R1', ord: 1, team_a: 'IU', team_b: 'BYU', feed_a: null, feed_b: null, points: 1, label: 'At BYU', kickoff: '2026-12-19T01:00:00Z' },
+  { slot: 'R1B', round: 'R1', ord: 2, team_a: 'BOIS', team_b: 'TEX', feed_a: null, feed_b: null, points: 1, label: 'At Texas', kickoff: '2026-12-19T20:30:00Z' },
+  { slot: 'R1C', round: 'R1', ord: 3, team_a: 'TTU', team_b: 'MIA', feed_a: null, feed_b: null, points: 1, label: 'At Miami', kickoff: '2026-12-20T00:30:00Z' },
+  { slot: 'R1D', round: 'R1', ord: 4, team_a: 'IOWA', team_b: 'TENN', feed_a: null, feed_b: null, points: 1, label: 'At Tennessee', kickoff: '2026-12-19T17:00:00Z' },
+  { slot: 'QFA', round: 'QF', ord: 5, team_a: 'UGA', team_b: null, feed_a: null, feed_b: 'R1A', points: 2, label: 'Peach Bowl', kickoff: '2027-01-01T21:00:00Z' },
+  { slot: 'QFB', round: 'QF', ord: 6, team_a: 'WAKE', team_b: null, feed_a: null, feed_b: 'R1B', points: 2, label: 'Rose Bowl', kickoff: '2027-01-02T01:00:00Z' },
+  { slot: 'QFC', round: 'QF', ord: 7, team_a: 'UTAH', team_b: null, feed_a: null, feed_b: 'R1C', points: 2, label: 'Fiesta Bowl', kickoff: '2026-12-31T00:30:00Z' },
+  { slot: 'QFD', round: 'QF', ord: 8, team_a: 'ND', team_b: null, feed_a: null, feed_b: 'R1D', points: 2, label: 'Cotton Bowl', kickoff: '2027-01-01T17:00:00Z' },
+  { slot: 'SFA', round: 'SF', ord: 9, team_a: null, team_b: null, feed_a: 'QFA', feed_b: 'QFB', points: 4, label: 'Semifinal', kickoff: null },
+  { slot: 'SFB', round: 'SF', ord: 10, team_a: null, team_b: null, feed_a: 'QFC', feed_b: 'QFD', points: 4, label: 'Semifinal', kickoff: null },
+  { slot: 'F', round: 'F', ord: 11, team_a: null, team_b: null, feed_a: 'SFA', feed_b: 'SFB', points: 8, label: 'National Championship', kickoff: '2027-01-26T00:30:00Z' },
+]
+const SEED = { UGA: 1, UTAH: 2, ND: 3, WAKE: 4, TEX: 5, TENN: 6, MIA: 7, BYU: 8, IU: 9, TTU: 10, IOWA: 11, BOIS: 12 }
+const BRACKET_LOCK = Date.parse('2026-12-19T01:00:00Z')
+const sideOf = (s, p) => [s.team_a ?? p[s.feed_a], s.team_b ?? p[s.feed_b]]
+/* Fill a bracket slot by slot, the better seed winning about two times in three. */
+function fillBracket(r) {
+  const p = {}
+  for (const s of SLOTS) {
+    const [a, b] = sideOf(s, p)
+    const [hi, lo] = SEED[a] < SEED[b] ? [a, b] : [b, a]
+    p[s.slot] = r() < 0.66 ? hi : lo
+  }
+  return p
+}
+
 async function load() {
   if (state) return state
   const res = await fetch(`${import.meta.env.BASE_URL}data/bowls.json`)
@@ -72,7 +100,15 @@ async function load() {
     )
   })
 
-  state = { games, entries, picks, sessions: new Map() }
+  // Brackets for everyone but entry 1, and invented Playoff finals for any game ?at= passed.
+  const brackets = new Map(entries.slice(1).map((e, k) => [e.id, fillBracket(rng(300 + k))]))
+  const truth = fillBracket(rng(999))
+  const results = SLOTS.filter((x) => x.kickoff && Date.parse(x.kickoff) <= now()).map((x) => {
+    const [a, b] = sideOf(x, truth)
+    return { round: x.round, winner: truth[x.slot], loser: truth[x.slot] === a ? b : a }
+  })
+
+  state = { games, entries, picks, brackets, results, sessions: new Map() }
   return state
 }
 
@@ -112,6 +148,35 @@ function restore(s) {
 const norm = (n) => n.trim().replace(/\s+/g, ' ')
 
 const HANDLERS = {
+  bowl_get_bracket(s, { p_token }) {
+    const e = me(s, p_token)
+    const locked = now() >= BRACKET_LOCK
+    return {
+      lock_at: new Date(BRACKET_LOCK).toISOString(),
+      locked,
+      slots: SLOTS,
+      mine: s.brackets.get(e.id) || {},
+      entries: locked
+        ? s.entries
+            .filter((x) => s.brackets.has(x.id))
+            .map((x) => ({ id: x.id, name: x.name, color: x.color, team_id: x.team_id, picks: s.brackets.get(x.id) }))
+        : [],
+      results: s.results,
+    }
+  },
+  bowl_save_bracket(s, { p_token, p_picks }) {
+    const e = me(s, p_token)
+    if (now() >= BRACKET_LOCK) fail('The bracket locked when the first round kicked off')
+    for (const x of SLOTS) {
+      const pick = p_picks[x.slot]
+      if (!pick) continue
+      const [a, b] = sideOf(x, p_picks)
+      if (!a || !b) fail('Pick the earlier games first')
+      if (pick !== a && pick !== b) fail('That team cannot be in that game')
+    }
+    s.brackets.set(e.id, { ...p_picks })
+    return Object.keys(p_picks).length
+  },
   bowl_list_entries: (s) =>
     [...s.entries]
       .sort((a, b) => a.name.localeCompare(b.name))
