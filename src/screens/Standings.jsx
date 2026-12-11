@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import * as api from '../lib/api.js'
 import { friendly } from '../lib/errors.js'
 import { Avatar, Spinner } from '../components/ui.jsx'
@@ -6,20 +6,25 @@ import Led from '../components/Led.jsx'
 import { withLive } from '../lib/espn.js'
 import { useLiveScores } from '../lib/useLiveScores.js'
 import { weekScore } from '../lib/weekScore.js'
+import { schoolPanel } from '../lib/schoolField.js'
+import { useTeams } from '../lib/teams.js'
 
 /**
- * The bowl standings as trading cards, the same cards as Motley Pick'em's Season tab
- * (Grant, 2026-12-11: "make a standings tab like we had in ours").
+ * The bowl standings. First built as Motley Pick'em's trading cards (Grant, 2026-12-11:
+ * "make a standings tab like we had in ours"), then made a list the same day so it holds
+ * however many join ("can we make the standings a list? that way if more people join").
  *
  * Scored exactly as the Board's leaderboard is, by weekScore over the revealed picks with
  * ESPN's live finals laid on top, so the two tabs can never disagree on a rank. Ties share
- * a rank and a gold card: the pool has no tiebreaker.
+ * a rank and the gold row: the pool has no tiebreaker.
  */
 export default function Standings({ me }) {
   const [slate, setSlate] = useState(null)
   const [rows, setRows] = useState(null)
   const [roster, setRoster] = useState(null)
   const [error, setError] = useState(null)
+  const teams = useTeams()
+  const teamOf = useCallback((id) => teams?.find((t) => t.id === id), [teams])
 
   useEffect(() => {
     let alive = true
@@ -65,36 +70,34 @@ export default function Standings({ me }) {
         </p>
       )}
 
-      <div className="scards">
+      {/* A list, not cards, so it still reads with thirty entries (Grant, 2026-12-11). The
+          rows are the Board's leaderboard rows, with the record and how far behind under
+          the name. */}
+      <section className="jb-panel jb-panel--crowd st-list" aria-label="Standings">
         {score.players.map((p) => (
-          <div key={p.id} className={`scard${started && p.points === lead ? ' is-lead' : ''}`}>
-            <span className="scard__stage">
-              <span className="scard__rank num">{p.rank}</span>
-              <Avatar name={p.name} color={p.color} teamId={p.team_id} size={64} />
-            </span>
-            <span className="scard__name">
-              {p.name}
-              {p.id === me?.id && <i className="jb-you">You</i>}
-            </span>
-            <span className="scard__pts">
-              <Led>{p.points}</Led>
-            </span>
-            <span className="scard__foot">
-              <span>
-                <i className="scard__k">Record</i>
-                <b className="num">
-                  {p.correct}-{p.played - p.correct}
-                </b>
-              </span>
-              <span>
-                <i className="scard__k">Behind</i>
-                {/* A dash for first, never a zero: first is who everyone is measured from. */}
-                <b className="num">{p.points === lead ? '-' : lead - p.points}</b>
+          <div
+            key={p.id}
+            className={`jb-row st-row${started && p.points === lead ? ' is-lead' : ''}${p.id === me?.id ? ' is-me' : ''}`}
+            style={{ '--jb-team': schoolPanel(teamOf(p.team_id), p.color) }}
+          >
+            <span className="jb-rank num">{p.rank}</span>
+            <Avatar name={p.name} color={p.color} teamId={p.team_id} size={34} />
+            <span className="jb-who">
+              <b>
+                {p.name}
+                {p.id === me?.id && <i className="jb-you">You</i>}
+              </b>
+              <span className="num">
+                {p.correct}-{p.played - p.correct}
+                {' · '}
+                {/* "Leader" for first, never "0 behind". */}
+                {p.points === lead ? 'Leader' : `${lead - p.points} behind`}
               </span>
             </span>
+            <Led className="jb-pts">{p.points}</Led>
           </div>
         ))}
-      </div>
+      </section>
     </div>
   )
 }

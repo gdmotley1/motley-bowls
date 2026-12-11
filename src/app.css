@@ -6252,3 +6252,9 @@ button.jb-row.br-row {
 .br-row.is-viewing {
   box-shadow: inset 0 0 0 2px #ffd65a;
 }
+
+/* Standings as a list: the Board's leaderboard rows, a touch taller, you outlined. */
+.st-list { margin-top: 10px; }
+.st-row { min-height: 64px; }
+.st-row.is-me:not(.is-lead) { box-shadow: inset 0 0 0 2px rgba(255, 214, 90, 0.55); }
+.st-row .jb-who > span { white-space: nowrap; }

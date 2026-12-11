@@ -216,10 +216,11 @@ console.log(JSON.stringify({ a: by[1].max, b: by[2].max }))
     assert json.loads(out.stdout) == {"a": 7, "b": 7}
 
 
-def test_standings_are_the_family_trading_cards_scored_like_the_board():
+def test_standings_are_a_list_scored_like_the_board():
     st = read("src", "screens", "Standings.jsx")
     board = read("src", "screens", "Board.jsx")
-    assert 'className="scards"' in st and "scard__foot" in st
+    # a list so it holds however many join (Grant, 2026-12-11), not two-across cards
+    assert "jb-row st-row" in st and "scard" not in st
     # one scorer for both tabs, so a rank can never differ between them
     assert "weekScore(games, rows, roster)" in st and "weekScore(games, rows, roster)" in board
     assert "withLive" in st
