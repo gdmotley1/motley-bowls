@@ -214,3 +214,13 @@ console.log(JSON.stringify({ a: by[1].max, b: by[2].max }))
     assert out.returncode == 0, out.stderr
     # a: 4 banked + 2 in play + 1 left for bowl 4 = 7. b: 0 + 4 in play + 3 (best unspent) = 7.
     assert json.loads(out.stdout) == {"a": 7, "b": 7}
+
+
+def test_standings_are_the_family_trading_cards_scored_like_the_board():
+    st = read("src", "screens", "Standings.jsx")
+    board = read("src", "screens", "Board.jsx")
+    assert 'className="scards"' in st and "scard__foot" in st
+    # one scorer for both tabs, so a rank can never differ between them
+    assert "weekScore(games, rows, roster)" in st and "weekScore(games, rows, roster)" in board
+    assert "withLive" in st
+    assert "'standings'" in read("src", "App.jsx")

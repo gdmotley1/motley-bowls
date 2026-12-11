@@ -8,8 +8,9 @@ import SignIn from './screens/SignIn.jsx'
 import Picks from './screens/Picks.jsx'
 import Board from './screens/Board.jsx'
 import Playoff from './screens/Playoff.jsx'
+import Standings from './screens/Standings.jsx'
 import Entries from './screens/Entries.jsx'
-import { Avatar, IconBoard, IconPicks, IconTrophy, Sheet } from './components/ui.jsx'
+import { Avatar, IconBoard, IconPicks, IconSeason, IconTrophy, Sheet } from './components/ui.jsx'
 
 /**
  * Motley Bowl Pick'em: the postseason, open to the extended family.
@@ -21,6 +22,7 @@ import { Avatar, IconBoard, IconPicks, IconTrophy, Sheet } from './components/ui
 const TABS = [
   { id: 'picks', label: 'Bowls', Icon: IconPicks },
   { id: 'board', label: 'Board', Icon: IconBoard },
+  { id: 'standings', label: 'Standings', Icon: IconSeason },
   { id: 'playoff', label: 'Playoff', Icon: IconTrophy },
 ]
 
@@ -124,6 +126,7 @@ export default function App() {
         >
           {tab === 'picks' && <Picks me={me} weekId={0} onNavigate={setTab} />}
           {tab === 'board' && <Board me={me} onNavigate={setTab} />}
+          {tab === 'standings' && <Standings me={me} />}
           {tab === 'playoff' && <Playoff me={me} onNavigate={setTab} />}
         </motion.div>
       </main>
