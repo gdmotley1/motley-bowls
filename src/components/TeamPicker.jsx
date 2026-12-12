@@ -47,8 +47,8 @@ export default function TeamPicker({ open, current, onClose, onPick, welcome = f
   }
 
   return (
-    <Sheet open={open} onClose={onClose} label="Pick your team">
-      <h2 className="sheet__title">{welcome ? 'Pick your team' : 'Your team'}</h2>
+    <Sheet open={open} onClose={onClose} label="Pick your logo">
+      <h2 className="sheet__title">{welcome ? 'Pick your logo' : 'Your logo'}</h2>
       <p className="sheet__sub">
         {welcome
           ? 'Last step. Pick a school and its logo is your picture on the Board and in the standings.'

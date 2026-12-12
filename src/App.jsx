@@ -185,7 +185,7 @@ export default function App() {
             setPicker(true)
           }}
         >
-          {me.team_id ? 'Change your team' : 'Pick your team'}
+          {me.team_id ? 'Change your logo' : 'Pick your logo'}
         </button>
         {me.is_admin && (
           <button

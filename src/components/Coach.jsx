@@ -27,6 +27,12 @@ const TOURS = {
       tap: 'target',
     },
     {
+      // Points at the pill but does not open it: a sheet mid-tour would cover the next step.
+      target: '.grow:not(.is-locked) .grow__preview',
+      title: 'Not sure? Tap Matchup',
+      body: 'Every bowl has one. It shows the win odds, the spread, the all-time series, each team’s last bowl and a few fun facts.',
+    },
+    {
       // The counter, not the Rank button: that button sits at the end of a 36-game list,
       // and jumping a new player there would lose their place.
       target: '.choose__top',

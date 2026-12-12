@@ -337,7 +337,7 @@ def test_picking_a_school_is_part_of_signing_up():
     picker = read("src", "components", "TeamPicker.jsx")
     assert "if (!me || me.team_id) return" in app and "setWelcome(true)" in app
     assert "welcome={welcome}" in app
-    assert "Pick your team" in picker and "Skip for now" in picker
+    assert "Pick your logo" in picker and "your team" not in picker and "Skip for now" in picker
 
 
 def test_bracket_points_count_toward_the_standings_at_face_value():
@@ -471,6 +471,7 @@ def test_spotlight_walkthrough_runs_once_per_tab_and_always_has_a_way_out():
     # opens; "how do you close out of it?" Every step has Skip (Close on the last), steps
     # move on by doing the thing or tapping anywhere, and no fat Next button.
     c = read("src", "components", "Coach.jsx")
+    assert ".grow__preview" in c and "Tap Matchup" in c  # Grant: show the Matchup button too
     for tab in ("picks:", "board:", "standings:", "playoff:"):
         assert tab in c
     assert "coach__skip" in c and "'Close' : 'Skip'" in c
