@@ -176,11 +176,23 @@ def test_no_animate_presence():
 
 def test_playoff_link_sits_at_the_bottom_of_the_bowl_card():
     picks = read("src", "screens", "Picks.jsx")
-    # Once, on the Picks are in screen beside its two buttons, never while picking
-    # (Grant, 2026-12-12: "Don't add it before you've ranked your picks").
+    # Once, on the Picks are in screen, never while picking (Grant, 2026-12-12: "Don't
+    # add it before you've ranked your picks"), and there it is the one call to action:
+    # "Don't add the see the big board and change something. Just make it fill out your
+    # bracket and make that the feature."
     assert picks.count("<PlayoffLink") == 1
-    done = picks[picks.index('className="done__cta"'):]
+    done = picks[picks.index('className="done__cta done__cta--solo"'):]
     assert done.index("<PlayoffLink") < done.index("</section>")
+    marquee = done[: done.index("</section>")]
+    assert "See the big board" not in marquee and "Change something" not in marquee
+    assert "btn--led" not in marquee  # no rival big button beside it
+    # every screen change in the flow starts at the top and slides in
+    assert "window.scrollTo({ top: 0, left: 0, behavior: 'instant' })" in picks
+    assert picks.count("phase-in") == 2
+    # the page behind the app is the stadium's black, so a screen swap never flashes white
+    assert "background: #07080b;" in read("src", "theme.css")
+    coach = read("src", "components", "Coach.jsx")
+    assert "rank: [" in coach and '<Coach tab="rank" me={me} />' in picks
     assert "'playoff'" in read("src", "App.jsx")
 
 

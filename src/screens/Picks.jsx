@@ -16,6 +16,7 @@ import {
   Toast,
 } from '../components/ui.jsx'
 import Matchup from '../components/Matchup.jsx'
+import Coach from '../components/Coach.jsx'
 import { dayKey, kickoffLabel, timeLabel, tvLabel } from '../lib/format.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
@@ -40,6 +41,13 @@ export default function Picks({ me, weekId, onNavigate }) {
   const [games, setGames] = useState(null)
   const [error, setError] = useState(null)
   const [phase, setPhase] = useState('choose') // choose | rank | locked | done
+
+  /* Every change of screen starts at the top. Rank my picks is pressed from the bottom of
+     a 36-game list, and the screen it opens kept that scroll, so it landed on games 9 to 1
+     with the instructions out of sight (Grant, 2026-12-12). Same for Picks are in. */
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [phase])
   const [winners, setWinners] = useState({})
   const [order, setOrder] = useState([])
   const [orderTouched, setOrderTouched] = useState(false)
@@ -251,7 +259,6 @@ export default function Picks({ me, weekId, onNavigate }) {
         locked={locked}
         availableValues={availableValues}
         onEdit={reopen}
-        onSeeBoard={() => onNavigate?.('board')}
         onPlayoff={() => onNavigate?.('playoff')}
       />
     )
@@ -259,6 +266,7 @@ export default function Picks({ me, weekId, onNavigate }) {
   if (phase === 'rank')
     return (
       <RankPhase
+        me={me}
         setToast={setToast}
         editable={editable}
         locked={locked}
@@ -564,6 +572,7 @@ function TeamPick({ game, side, selected, dimmed, disabled, onClick, ranks, team
  * game that many points" rather than "move to that position". People think in points.
  */
 function RankPhase({
+  me,
   editable,
   locked,
   winners,
@@ -609,7 +618,8 @@ function RankPhase({
   }
 
   return (
-    <div className="jb picks">
+    <div className="jb picks phase-in">
+      <Coach tab="rank" me={me} />
       <div className="rank__head">
         <button className="rank__chip" onClick={onBack}>
           <Chevron />
@@ -781,7 +791,7 @@ function LockMark({ animate }) {
   )
 }
 
-function LockedIn({ me, fresh, games, winners, order, locked, availableValues, onEdit, onSeeBoard, onPlayoff }) {
+function LockedIn({ me, fresh, games, winners, order, locked, availableValues, onEdit, onPlayoff }) {
   const teamOf = useTeamOf()
   const byId = Object.fromEntries(games.map((g) => [g.game_id, g]))
   const rows = [
@@ -815,7 +825,7 @@ function LockedIn({ me, fresh, games, winners, order, locked, availableValues, o
     .join('   ◆   ')
 
   return (
-    <div className="jb picks done">
+    <div className="jb picks done phase-in">
       <section className="done__marquee" aria-label="Picks are in">
         <span className="done__bulbs" aria-hidden="true" />
         <div className="done__screen">
@@ -825,17 +835,15 @@ function LockedIn({ me, fresh, games, winners, order, locked, availableValues, o
             <Led>are in</Led>
           </h2>
           <p className="done__sub">Saved. Change any game right up until it kicks off.</p>
-          <div className="done__cta">
-            <button className="btn btn--led" onClick={onSeeBoard}>
-              See the big board
-            </button>
-            <button className="btn btn--led btn--led-ghost" onClick={onEdit}>
-              Change something
+          {/* The one call to action, and only here, once the card is ranked and submitted
+              (Grant, 2026-12-12: "just make it fill out your bracket and make that the
+              feature"). Changing a pick stays possible, as a quiet line under it. */}
+          <div className="done__cta done__cta--solo">
+            <PlayoffLink onGo={onPlayoff} />
+            <button className="done__edit" onClick={onEdit}>
+              Change a pick
             </button>
           </div>
-          {/* Only here, once the card is ranked and submitted, never while picking
-              (Grant, 2026-12-12). */}
-          <PlayoffLink onGo={onPlayoff} />
         </div>
       </section>
 

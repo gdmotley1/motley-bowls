@@ -40,6 +40,23 @@ const TOURS = {
       body: 'When this hits 36, the Rank button at the bottom lets you put your surest pick on top. It is worth 36 points, the next 35, down to 1.',
     },
   ],
+  /* The ranking screen, the first time it opens. Both steps really move the game, so the
+     player has done it once before they read anything else. */
+  rank: [
+    {
+      target: '.rank__list:not(.rank__list--locked) > :nth-child(3) .rankrow__hit',
+      title: 'Tap a game to move it',
+      body: 'Your surest pick goes on top. Tap this one to pick it up.',
+      tap: 'target',
+    },
+    {
+      target: '.rank__list:not(.rank__list--locked) > :first-child .rankrow__hit',
+      title: 'Then tap where it goes',
+      body: 'Tap any spot and it takes that many points. Do this for any game you want to move.',
+      tap: 'target',
+      hint: 'Tap here to place it',
+    },
+  ],
   board: [
     {
       target: '.jb-games > :first-child',
@@ -191,7 +208,7 @@ export default function Coach({ tab, me }) {
   const capStyle = below
     ? { top: Math.min(rect.top + rect.height + 14, window.innerHeight - 190) }
     : { bottom: Math.min(window.innerHeight - rect.top + 14, window.innerHeight - 190) }
-  const hint = s.tap === 'target' ? 'Tap it to try' : last ? 'Tap anywhere to finish' : 'Tap anywhere to continue'
+  const hint = s.hint ? s.hint : s.tap === 'target' ? 'Tap it to try' : last ? 'Tap anywhere to finish' : 'Tap anywhere to continue'
 
   return (
     <Portal>

@@ -345,7 +345,9 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--page);
+  /* The stadium's own black, not the old light theme's page grey: anything that shows
+     past the app (a screen swap while scrolled down, an iOS bounce) must not flash white. */
+  background: #07080b;
 }
 
 body {
