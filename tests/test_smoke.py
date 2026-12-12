@@ -176,7 +176,11 @@ def test_no_animate_presence():
 
 def test_playoff_link_sits_at_the_bottom_of_the_bowl_card():
     picks = read("src", "screens", "Picks.jsx")
-    assert picks.count("<PlayoffLink") == 2  # the card being filled and the locked-in card
+    # Once, on the Picks are in screen beside its two buttons, never while picking
+    # (Grant, 2026-12-12: "Don't add it before you've ranked your picks").
+    assert picks.count("<PlayoffLink") == 1
+    done = picks[picks.index('className="done__cta"'):]
+    assert done.index("<PlayoffLink") < done.index("</section>")
     assert "'playoff'" in read("src", "App.jsx")
 
 

@@ -6565,3 +6565,14 @@ button.jb-row.br-row {
   line-clamp: unset;
   overflow: visible;
 }
+
+/* Inside the Picks are in marquee the box is narrower than the old bottom-of-card spot:
+   the title steps down and the arrow keeps its own gap. */
+.done__screen .playoff-link {
+  column-gap: 12px;
+  margin: 16px 0 0;
+}
+
+.done__screen .playoff-link__t {
+  font-size: 22px;
+}

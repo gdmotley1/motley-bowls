@@ -416,7 +416,6 @@ function ChoosePhase({
             ))}
           </section>
         )}
-        <PlayoffLink onGo={onPlayoff} />
       </div>
 
       <div className="stickycta">
@@ -825,6 +824,9 @@ function LockedIn({ me, fresh, games, winners, order, locked, availableValues, o
               Change something
             </button>
           </div>
+          {/* Only here, once the card is ranked and submitted, never while picking
+              (Grant, 2026-12-12). */}
+          <PlayoffLink onGo={onPlayoff} />
         </div>
       </section>
 
@@ -867,7 +869,6 @@ function LockedIn({ me, fresh, games, winners, order, locked, availableValues, o
               )
             })}
           </ul>
-          <PlayoffLink onGo={onPlayoff} />
         </div>
       )}
 
@@ -886,7 +887,7 @@ function LockedIn({ me, fresh, games, winners, order, locked, availableValues, o
 
 /* ================================================================ playoff */
 
-/** The way to the bracket, at the bottom of the bowl card (James asked for it there). */
+/** The way to the bracket, on the Picks are in screen once the card is submitted. */
 function PlayoffLink({ onGo }) {
   return (
     <button className="playoff-link" onClick={onGo}>
