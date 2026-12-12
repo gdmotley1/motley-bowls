@@ -12,8 +12,11 @@ import { TEAMS } from '../lib/bracket.js'
  */
 
 const W = 320
-const H = 244
-const R = 12
+const H = 346
+const R = 13
+// Two teams in a game sit 38 apart: a picked team's gold ring reaches R + 4.5, so two
+// rings side by side still clear each other (Grant, 2026-12-12: Georgia cut Indiana's off).
+const GAP = 38
 const GOLD = '#ffd25e'
 const DIM = '#3a414c'
 const base = import.meta.env.BASE_URL
@@ -76,7 +79,7 @@ export default function BracketTree({ slots, world, picks }) {
           height={R * 1.56}
         />
         {seed && (
-          <text x={x + R + 4} y={y + 5} className="brt-seed">
+          <text x={x + R + 7} y={y + 5} className="brt-seed">
             {t.seed}
           </text>
         )}
@@ -88,17 +91,17 @@ export default function BracketTree({ slots, world, picks }) {
   QF.forEach((qf, i) => {
     const r1 = bySlot[qf]?.feed_b
     const [a, b] = world.teams[r1] || []
-    const ya = 38 + i * 54
-    const yb = ya + 26
+    const ya = 40 + i * 82
+    const yb = ya + GAP
     spot(16, ya, a, { ring: mine(r1, a), seed: true })
     spot(16, yb, b, { ring: mine(r1, b), seed: true })
-    const ym = join(46, ya, yb, 66, !!picks[r1])
+    const ym = join(47, ya, yb, 65, !!picks[r1])
     // the quarterfinal: the first-round winner over the team with the bye
     const w = out(r1)
     const bye = world.teams[qf]?.[0]
-    spot(80, ym - 13, w, { ring: mine(r1, w) || mine(qf, w) })
-    spot(80, ym + 13, bye, { ring: mine(qf, bye) })
-    qfMid.push(join(94, ym - 13, ym + 13, 126, !!picks[qf]))
+    spot(80, ym - GAP / 2, w, { ring: mine(r1, w) || mine(qf, w) })
+    spot(80, ym + GAP / 2, bye, { ring: mine(qf, bye) })
+    qfMid.push(join(95, ym - GAP / 2, ym + GAP / 2, 125, !!picks[qf]))
   })
   const sfMid = ['SFA', 'SFB'].map((sf, k) => {
     const y1 = qfMid[2 * k]
@@ -107,18 +110,20 @@ export default function BracketTree({ slots, world, picks }) {
     const t2 = out(QF[2 * k + 1])
     spot(140, y1, t1, { ring: mine(QF[2 * k], t1) })
     spot(140, y2, t2, { ring: mine(QF[2 * k + 1], t2) })
-    return join(154, y1, y2, 182, !!picks[sf])
+    return join(155, y1, y2, 181, !!picks[sf])
   })
   const f1 = out('SFA')
   const f2 = out('SFB')
   spot(196, sfMid[0], f1, { ring: mine('SFA', f1) })
   spot(196, sfMid[1], f2, { ring: mine('SFB', f2) })
-  const fy = join(210, sfMid[0], sfMid[1], 230, !!picks.F)
+  const fy = join(211, sfMid[0], sfMid[1], 228, !!picks.F)
 
-  const LOGO_H = 118
-  const LOGO_W = LOGO_H * (81.75 / 118.5)
+  // The football mark only, no CFP lettering (Grant, 2026-12-12), centred in its space.
+  const LOGO_H = 96
+  const LOGO_W = LOGO_H * (57 / 74)
+  const LOGO_X = (228 + W) / 2
   return (
-    <svg className="brt" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Your Playoff bracket">
+    <svg className="brt" viewBox={`-6 0 ${W + 6} ${H}`} role="img" aria-label="Your Playoff bracket">
       <defs>
         <filter id="br-glow" x="-30%" y="-30%" width="160%" height="160%">
           <feGaussianBlur stdDeviation="2" result="b" />
@@ -144,8 +149,8 @@ export default function BracketTree({ slots, world, picks }) {
       ))}
       {lines}
       {spots}
-      <circle cx={232 + LOGO_W / 2 + 4} cy={fy} r={62} fill="url(#br-halo)" />
-      <image href={`${base}cfp-logo.svg`} x={236} y={fy - LOGO_H / 2} width={LOGO_W} height={LOGO_H} />
+      <circle cx={LOGO_X} cy={fy} r={(W - 228) / 2} fill="url(#br-halo)" />
+      <image href={`${base}cfp-mark.svg`} x={LOGO_X - LOGO_W / 2} y={fy - LOGO_H / 2} width={LOGO_W} height={LOGO_H} />
     </svg>
   )
 }

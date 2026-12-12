@@ -508,5 +508,5 @@ def test_playoff_tab_is_option_b_with_the_cfp_logo_and_matchups():
     assert "<Matchup" in src and "usePlayoffGames" in src and "Your pick" in src
     assert "String(t.id) === String(id)" in src
     tree = read("src", "components", "BracketTree.jsx")
-    assert "cfp-logo.svg" in tree and "<path d=\"M" not in tree
-    assert os.path.exists(os.path.join(ROOT, "static", "cfp-logo.svg"))
+    assert "cfp-mark.svg" in tree and "GAP = 38" in tree and "<path d=\"M" not in tree
+    assert os.path.exists(os.path.join(ROOT, "static", "cfp-mark.svg"))
