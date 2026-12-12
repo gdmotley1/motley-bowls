@@ -13,6 +13,13 @@ export function kickoffLabel(iso) {
   return `${DAY[d.getDay()]} ${d.getMonth() + 1}/${d.getDate()} ${time}`
 }
 
+/** "5:30 PM" alone, for a card already under its day's heading. */
+export function timeLabel(iso) {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?([AP])M/i, ' $1M')
+}
+
 /**
  * "Saturday, Sep 5" — the heading over a day's games on the Setup screen.
  *

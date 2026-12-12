@@ -2132,6 +2132,9 @@
 
 .jb-games {
   display: grid;
+  /* minmax(0, 1fr), not the default auto: a bowl's long kickoff chip ("Tue 12/15 5:30 PM")
+     beside its line made every tile wider than the wall and pushed it off the right edge. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-top: 8px;
 }
@@ -2149,9 +2152,10 @@
 
 .jb-game__hd {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 8px;
   margin-bottom: 8px;
 }
 
@@ -2235,6 +2239,15 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.jb-school.is-long {
+  font-size: 23px;
+}
+
+.jb-school.is-longer {
+  font-size: 20px;
+  letter-spacing: 0.01em;
 }
 
 .jb-team .aprank {
@@ -4070,11 +4083,12 @@ button.mu__card:focus-visible {
 /* The score in one column down both teams. */
 .mu__game {
   display: grid;
-  grid-template-columns: 26px 48px minmax(0, 1fr);
+  /* auto, not 48px: a two-digit loss ("38-35") wrapped onto two lines in 48px. */
+  grid-template-columns: 26px auto minmax(0, 1fr);
   align-items: center;
-  column-gap: 7px;
+  column-gap: 5px;
   min-height: 38px;
-  padding: 0 8px 0 6px;
+  padding: 0 6px 0 5px;
   border-radius: 3px;
   background: #101318;
   box-shadow: inset 0 0 0 1px #20262f;
@@ -4105,6 +4119,7 @@ button.mu__card:focus-visible {
 }
 
 .mu__score {
+  white-space: nowrap;
   font-family: 'Big Shoulders Display', var(--display);
   font-size: 20px;
   font-weight: 800;
@@ -4115,6 +4130,7 @@ button.mu__card:focus-visible {
 
 .mu__opp {
   min-width: 0;
+  letter-spacing: -0.01em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -6379,4 +6395,13 @@ button.jb-row.br-row {
 @media (prefers-reduced-motion: reduce) {
   .champ__confetti i, .champ__rays { animation: none; }
   .champ__confetti { display: none; }
+}
+
+/* A bowl's kickoff is a date and a time, much longer than the family app's "Sat 3:30 PM",
+   and on one line it squeezed "over Army" down to "over ARM". Stacked, the row keeps both. */
+.done__date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
 }

@@ -10,6 +10,9 @@
  * Nothing here is ever written anywhere but this tab's memory.
  */
 
+/* Schools for the demo players, as real players pick one at sign-up: the standings and the
+   Board show logos, not initials. One is left without, as someone who skipped would be. */
+const DEMO_TEAMS = ['164', '61', '333', '57', '2', '245', '228', '99', '251', '194', '30', null]
 const FAKE = ['Grant', 'James', 'Parker', 'Nicole', 'Aunt Sue', 'Uncle Rick', 'Cousin Jake',
   'Mamaw', 'Tyler M', 'Brooke', 'Dale', 'Kaylee']
 const COLORS = ['#B85C1F', '#1F6F4A', '#2E5C8A', '#8A2E4F', '#6B4FA0', '#A07A1F',
@@ -78,7 +81,7 @@ async function load() {
   }
 
   const entries = FAKE.map((name, i) => ({
-    id: i + 1, name, pin: '1234', is_admin: i < 2, color: COLORS[i % COLORS.length], team_id: null,
+    id: i + 1, name, pin: '1234', is_admin: i < 2, color: COLORS[i % COLORS.length], team_id: DEMO_TEAMS[i] ?? null,
   }))
 
   // Everyone but entry 1 has a full card: favourites mostly, sorted by spread with noise.

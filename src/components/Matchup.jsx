@@ -322,7 +322,7 @@ function Form({ abbr, games }) {
             <b className={`mu__res mu__res--${g.result === 'W' ? 'w' : 'l'}`}>{g.result}</b>
             <span className="mu__score num">{g.score || ''}</span>
             <span className="mu__opp">
-              {g.away ? '@' : 'vs '}
+              {g.away ? '@' : 'vs\u00a0'}
               {g.opponent || '?'}
             </span>
           </span>

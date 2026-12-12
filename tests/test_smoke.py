@@ -361,7 +361,9 @@ def test_named_motley_posada_with_the_bracket_climb_icon():
     assert m["name"] == m["short_name"] == "Motley/Posada"
     html = read("index.html")
     assert "<title>Motley/Posada</title>" in html and 'content="Motley/Posada"' in html
-    assert "Motley/Posada" in read("src", "App.jsx") and "Motley/Posada" in read("src", "screens", "SignIn.jsx")
+    assert "Motley/Posada" in read("src", "App.jsx")
+    # two lines on sign-in, like MOTLEY / PICK'EM: on one line it ran off a 375px iPhone
+    assert re.search(r"Motley/\s*<br />\s*Posada", read("src", "screens", "SignIn.jsx"))
     for src in ("index.html", "src/App.jsx", "src/screens/SignIn.jsx", "static/manifest.webmanifest"):
         assert "Bowl Pick" not in re.sub(r"/\*.*?\*/|<!--.*?-->", "", read(*src.split("/")), flags=re.S), src
     out = subprocess.run(["python", "scripts/build_icons.py", "--check"], cwd=ROOT, capture_output=True, text=True)
@@ -379,3 +381,23 @@ def test_picking_a_champion_pops_national_champions_with_see_standings():
     css = read("src", "app.css")
     assert ".champ__confetti i" in css and "@keyframes champ-fall" in css
     assert "AnimatePresence" not in src
+
+
+def test_nothing_runs_off_a_375px_iphone():
+    # Grant, 2026-12-12: "the main screen isn't centered and it looks funny". Each of these
+    # pushed text off the right edge or cut it mid-word on a 375px iPhone.
+    css = read("src", "app.css")
+    games = re.search(r"\.jb-games \{.*?\}", css, re.S).group(0)
+    assert "grid-template-columns: minmax(0, 1fr)" in games  # Board tiles stay on screen
+    assert "flex-wrap: wrap" in re.search(r"\.jb-game__hd \{.*?\}", css, re.S).group(0)
+    assert ".jb-school.is-long" in css and ".jb-school.is-longer" in css  # "North Carolina"
+    assert ".done__date" in css  # "over ARMY" was "over ARM"
+    assert "grid-template-columns: 26px auto minmax(0, 1fr)" in css  # "38-35" wrapped
+    picks = read("src", "screens", "Picks.jsx")
+    assert "isLocked ? kickoffLabel(game.kickoff) : timeLabel(game.kickoff)" in picks  # "ESPN" was "E…"
+    assert "is-longer" in read("src", "screens", "Board.jsx")
+
+
+def test_anyone_without_a_school_is_asked_again_each_visit():
+    app = read("src", "App.jsx")
+    assert "sessionStorage.getItem(key)" in app and "localStorage.getItem(key)" not in app

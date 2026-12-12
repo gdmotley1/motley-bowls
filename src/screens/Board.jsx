@@ -227,15 +227,20 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
     const id = game[`${side}_id`]
     const t = teamOf(id)
     const lead = leader === abbr
+    const name = t?.school || game[`${side}_school`] || abbr
+    // Bowl matchups bring long names ("North Carolina", "James Madison") that the family's
+    // slate rarely did; once a score sits beside them they were cut mid-word. Step down.
+    const len = name.length + (rankOf(ranks, id) ? 4 : 0)
+    const fit = len >= 15 ? ' is-longer' : len >= 11 ? ' is-long' : ''
     return (
       <div
         className={`jb-team${lead ? ' is-lead' : ''}${done && !lead ? ' is-loser' : ''}`}
         style={{ '--jb-team': schoolPanel(t, '#2a2f37') }}
       >
         <Mark id={id} abbr={abbr} size={38} />
-        <span className="jb-school">
+        <span className={`jb-school${fit}`}>
           <Rank n={rankOf(ranks, id)} />
-          {t?.school || game[`${side}_school`] || abbr}
+          {name}
         </span>
         <span className="jb-arrow" aria-hidden="true" />
         {scored && started ? <Led className="jb-score">{game[`${side}_score`]}</Led> : <span />}

@@ -85,13 +85,15 @@ export default function App() {
   }, [])
 
   // Picking a school is part of signing up (Grant, 2026-12-11). Anyone without one is
-  // asked once on each phone, right after they join or sign in; skipping is remembered.
+  // asked right after they join or sign in, and again each time the app opens until they pick.
   useEffect(() => {
     if (!me || me.team_id) return
     const key = `bowl.teamAsked.${me.id}`
+    // Once each time the app is opened, until they pick: a skip used to be remembered
+    // forever, and the standings filled up with initials where the family app has logos.
     try {
-      if (localStorage.getItem(key)) return
-      localStorage.setItem(key, '1')
+      if (sessionStorage.getItem(key)) return
+      sessionStorage.setItem(key, '1')
     } catch {
       return
     }

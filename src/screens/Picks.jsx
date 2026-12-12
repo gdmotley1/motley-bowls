@@ -16,7 +16,7 @@ import {
   Toast,
 } from '../components/ui.jsx'
 import Matchup from '../components/Matchup.jsx'
-import { dayKey, kickoffLabel, tvLabel } from '../lib/format.js'
+import { dayKey, kickoffLabel, timeLabel, tvLabel } from '../lib/format.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
 import { rankOf, useRanks } from '../lib/useRanks.js'
@@ -455,7 +455,9 @@ function GameRow({ game, picked, onChoose, isLocked = false, ranks, teamOf, onPr
       <div className="grow__meta">
         <span className="grow__when">
           {isLocked && <IconLock size={14} />}
-          {kickoffLabel(game.kickoff)}
+          {/* The time only: the day is the heading right above, and the full date here
+              squeezed the TV channel down to "E…". Kicked-off games sit under no day. */}
+          {isLocked ? kickoffLabel(game.kickoff) : timeLabel(game.kickoff)}
         </span>
         {game.tv && <span className="grow__tv">{tvLabel(game.tv)}</span>}
         <span className="grow__spread num">{api.spreadLabel(game)}</span>
@@ -853,7 +855,12 @@ function LockedIn({ me, fresh, games, winners, order, locked, availableValues, o
                         Locked
                       </>
                     ) : (
-                      kickoffLabel(g.kickoff)
+                      // Day over time, two short lines, so the pick and its opponent keep
+                      // the room: "Mon 12/28" / "2:00 PM".
+                      <span className="done__date">
+                        <span>{kickoffLabel(g.kickoff).split(' ').slice(0, 2).join(' ')}</span>
+                        <span>{kickoffLabel(g.kickoff).split(' ').slice(2).join(' ')}</span>
+                      </span>
                     )}
                   </span>
                 </li>
