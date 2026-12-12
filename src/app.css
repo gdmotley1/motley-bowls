@@ -6576,3 +6576,150 @@ button.jb-row.br-row {
 .done__screen .playoff-link__t {
   font-size: 22px;
 }
+
+/* ------------------------------------------------- one-line how-to (Bowls, Standings) */
+.intro {
+  padding: 14px 16px 2px;
+}
+
+.intro__h {
+  margin: 0;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f2f5f9;
+}
+
+.intro__p {
+  margin: 6px 0 0;
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #9aa5b5;
+}
+
+.st-how {
+  margin: 10px 16px 4px;
+}
+
+/* ------------------------------------------------------------ spotlight walkthrough */
+.coach {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.coach__ring {
+  position: fixed;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(3, 4, 6, 0.74), 0 0 0 2px #ffd65a, 0 0 26px 4px rgba(255, 196, 60, 0.45);
+  transition: top 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: coach-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes coach-breathe {
+  50% {
+    box-shadow: 0 0 0 9999px rgba(3, 4, 6, 0.74), 0 0 0 2px #ffd65a, 0 0 40px 10px rgba(255, 196, 60, 0.6);
+  }
+}
+
+.coach__card {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 16px 18px 14px;
+  border-radius: 18px;
+  background: rgba(22, 26, 33, 0.96);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), inset 0 0 0 1px #2c333e;
+  color: #f2f5f9;
+  pointer-events: none;
+  animation: coach-rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes coach-rise {
+  from {
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.coach__title {
+  display: block;
+  font-family: var(--ui);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.coach__body {
+  margin: 5px 0 0;
+  font-family: var(--ui);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #c3cbd6;
+}
+
+.coach__hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffd65a;
+}
+
+.coach__dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.coach__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: width 0.3s ease;
+}
+
+.coach__dots i.is-on {
+  width: 18px;
+  background: #ffd65a;
+}
+
+.coach__skip {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: 12px;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(22, 26, 33, 0.92);
+  box-shadow: inset 0 0 0 1px #2c333e;
+  color: #f2f5f9;
+  font-family: var(--ui);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coach__ring,
+  .coach__card {
+    animation: none;
+    transition: none;
+  }
+}

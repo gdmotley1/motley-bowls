@@ -452,3 +452,36 @@ def test_matchup_sheet_has_no_season_leaders_and_leads_with_win_probability():
     m = read("src", "components", "Matchup.jsx")
     assert ">Season leaders<" not in m and "p.leaders" not in m
     assert m.index("ESPN win probability") < m.index('className="mu__stats"')
+
+
+def test_bowls_says_make_your_picks_and_standings_says_how_points_add_up():
+    # Grant, 2026-12-12: no rules tab; "make your picks" and one small line on Bowls, and
+    # how the points combine on Standings.
+    picks = read("src", "screens", "Picks.jsx")
+    assert "Make your picks" in picks and 'className="intro__p"' in picks
+    st = read("src", "screens", "Standings.jsx")
+    assert "bowl points plus bracket points" in st and "10, 20, 40 or 80" in st
+    css = read("src", "app.css")
+    block = re.search(r"\n\.intro__p \{.*?\}", css, re.S).group(0)
+    assert "font-size: 13px" in block
+
+
+def test_spotlight_walkthrough_runs_once_per_tab_and_always_has_a_way_out():
+    # Grant, 2026-12-12: option 1, Spotlight, after sign-up and the first time each tab
+    # opens; "how do you close out of it?" Every step has Skip (Close on the last), steps
+    # move on by doing the thing or tapping anywhere, and no fat Next button.
+    c = read("src", "components", "Coach.jsx")
+    for tab in ("picks:", "board:", "standings:", "playoff:"):
+        assert tab in c
+    assert "coach__skip" in c and "'Close' : 'Skip'" in c
+    assert "Tap anywhere to finish" in c and "tap: 'target'" in c
+    assert ">Next<" not in c and "'Next'" not in c
+    assert "bowl.coach." in c  # remembered per entry, per tab
+    assert ".sheet__scrim" in c  # waits for the team prompt to close
+    app = read("src", "App.jsx")
+    assert "<Coach tab={tab} me={me} />" in app
+    css = read("src", "app.css")
+    skip = re.search(r"\n\.coach__skip \{.*?\}", css, re.S).group(0)
+    assert "min-height: 44px" in skip
+    for rule in re.findall(r"@keyframes coach-[a-z]+ \{.*?\n\}", css, re.S):
+        assert "opacity" not in rule  # never fade an overlay in from 0

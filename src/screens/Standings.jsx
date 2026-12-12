@@ -75,6 +75,12 @@ export default function Standings({ me }) {
         </span>
       </div>
 
+      {/* How the total is made, in one short line (Grant, 2026-12-12). */}
+      <p className="intro__p st-how">
+        Your total is bowl points plus bracket points. A right bowl pick scores its rank, 1 to{' '}
+        {score.slateSize}. A right bracket pick scores 10, 20, 40 or 80, by round.
+      </p>
+
       {!started && (
         <p className="notice">
           Points start counting when the first bowl goes final, Tuesday night. Everyone is

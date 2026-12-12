@@ -1,3 +1,4 @@
+import Coach from './components/Coach.jsx'
 import { useCallback, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import * as api from './lib/api.js'
@@ -146,6 +147,8 @@ export default function App() {
           {tab === 'board' && <Board me={me} onNavigate={setTab} />}
           {tab === 'standings' && <Standings me={me} />}
           {tab === 'playoff' && <Playoff me={me} onNavigate={setTab} />}
+          {/* The first-visit walkthrough for this tab; nothing once it has been seen. */}
+          <Coach tab={tab} me={me} />
         </motion.div>
       </main>
 

@@ -352,6 +352,15 @@ function ChoosePhase({
 
   return (
     <div className="jb picks">
+      {/* One heading and one line, no rules tab (Grant, 2026-12-12). */}
+      {!closed && (
+        <header className="intro">
+          <h2 className="intro__h">Make your picks</h2>
+          <p className="intro__p">
+            Tap who wins each bowl, then rank them {total} to 1 by how sure you are.
+          </p>
+        </header>
+      )}
       {!closed && (
         <div className="choose__top" aria-label={`${chosenCount} of ${total} picked`}>
           <span className="choose__count">
