@@ -6200,28 +6200,144 @@ button.mu__card:focus-visible {
   opacity: 0.8;
 }
 
-.br-head {
-  padding: 12px 2px 4px;
+/* Option 1's hero with option B's bracket (Grant, 2026-12-12). */
+.br-hero {
+  position: relative;
+  margin-top: 12px;
+  padding: 16px 12px 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 210, 94, 0.35);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 196, 64, 0.3), transparent 62%),
+    linear-gradient(180deg, #1a1408, #07080b);
 }
-.br-head h2 {
-  margin: 0;
+.br-hero__kick {
+  margin: 0 2px;
   font-family: 'Big Shoulders Display', var(--display);
-  font-size: 32px;
+  font-size: 14px;
   font-weight: 900;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #f2f4f8;
+  color: #ffd25e;
 }
-.br-head p {
-  margin: 6px 0 0;
+.br-hero h2 {
+  margin: 4px 2px 0;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 210, 94, 0.35);
+}
+.br-hero__sub {
+  margin: 8px 2px 0;
   font-size: 15px;
-  line-height: 1.45;
+  line-height: 1.4;
   color: #c9d1dc;
 }
-.br-head .br-scoring {
+.br-hero__pts {
+  margin: 4px 2px 0;
+  text-align: center;
   font-size: 14px;
   font-weight: 700;
   color: #ffd65a;
+}
+.brt {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+.brt-round {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: #9aa5b5;
+}
+.brt-seed {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 13px;
+  font-weight: 900;
+  fill: #9aa5b5;
+}
+.brt-q {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 13px;
+  font-weight: 900;
+  fill: #59616d;
+}
+
+/* Each game: the CFP round over its date and place, the Matchup button on the right. */
+.br-game__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 2px 8px;
+}
+.br-game__head > div {
+  flex: 1;
+  min-width: 0;
+}
+.br-game__kick {
+  margin: 0;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd25e;
+}
+.br-game__when {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #aab3c0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.br-game__head .grow__preview {
+  margin-left: 0;
+  flex: none;
+}
+
+/* Your pick in its school's color, the logo on a white disc, a gold tag on the corner. */
+.br-game .tpick.is-picked {
+  overflow: visible;
+  border-radius: 8px;
+}
+.br-disc {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+.br-disc img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.br-yours {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: #ffd65a;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #1a1300;
+}
+.br-game .tpick.is-other {
+  filter: saturate(0.5) brightness(0.62);
 }
 
 .br-games {

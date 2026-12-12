@@ -498,3 +498,15 @@ def test_spotlight_walkthrough_runs_once_per_tab_and_always_has_a_way_out():
     assert "min-height: 44px" in skip
     for rule in re.findall(r"@keyframes coach-[a-z]+ \{.*?\n\}", css, re.S):
         assert "opacity" not in rule  # never fade an overlay in from 0
+
+
+def test_playoff_tab_is_option_b_with_the_cfp_logo_and_matchups():
+    # Grant, 2026-12-12: "Definitely B", the CFP logo not a drawn trophy, a matchup on
+    # each game, "College Football Playoff" on each, and a pick in its school's color.
+    src = read("src", "screens", "Playoff.jsx")
+    assert "<BracketTree" in src and "College Football Playoff" in src and "CFP ·" in src
+    assert "<Matchup" in src and "usePlayoffGames" in src and "Your pick" in src
+    assert "String(t.id) === String(id)" in src
+    tree = read("src", "components", "BracketTree.jsx")
+    assert "cfp-logo.svg" in tree and "<path d=\"M" not in tree
+    assert os.path.exists(os.path.join(ROOT, "static", "cfp-logo.svg"))

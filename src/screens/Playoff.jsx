@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as api from '../lib/api.js'
 import { friendly } from '../lib/errors.js'
-import { Avatar, IconLock, Portal, Rank, Spinner } from '../components/ui.jsx'
+import { Avatar, IconLock, Portal, Rank, Sheet, Spinner } from '../components/ui.jsx'
+import Matchup from '../components/Matchup.jsx'
+import BracketTree from '../components/BracketTree.jsx'
 import Led from '../components/Led.jsx'
 import Mark from '../components/Mark.jsx'
 import { kickoffLabel } from '../lib/format.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
 import { usePlayoffResults } from '../lib/usePlayoffResults.js'
+import { usePlayoffGames } from '../lib/playoffGames.js'
+import { useRanks } from '../lib/useRanks.js'
 import { ROUNDS, TEAMS, bracketStandings, bracketWorld, leftIn, roundOpen, scoreBracket, slotLocked } from '../lib/bracket.js'
 
 /**
@@ -36,7 +40,11 @@ export default function Playoff({ me, onNavigate }) {
   const timer = useRef(null)
   const pending = useRef({}) // picks waiting to be sent
   const teams = useTeams()
-  const teamOf = useCallback((id) => teams?.find((t) => t.id === id), [teams])
+  // String both sides: the library's ids are strings and TEAMS' are numbers, and a strict
+  // match found nothing, so every picked panel fell back to grey (Grant, 2026-12-12).
+  const teamOf = useCallback((id) => teams?.find((t) => String(t.id) === String(id)), [teams])
+  const [preview, setPreview] = useState(null) // the slot whose matchup sheet is open
+  const ranks = useRanks()
 
   useEffect(() => {
     let alive = true
@@ -77,6 +85,7 @@ export default function Playoff({ me, onNavigate }) {
 
   // Open on the round being played now: the newest one that has opened.
   const world = useMemo(() => (data ? bracketWorld(data.slots, results) : null), [data, results])
+  const espnGames = usePlayoffGames(data?.slots, world)
   const opened = useRef(false)
   useEffect(() => {
     if (!world || opened.current) return
@@ -202,9 +211,12 @@ export default function Playoff({ me, onNavigate }) {
           })}
         </div>
 
-        <div className="br-head">
+        {/* Option 1's hero with option B's bracket, the lines your picks travel lit gold,
+            running into the Playoff's own logo (Grant, 2026-12-12: "Definitely B"). */}
+        <div className="br-hero">
+          <p className="br-hero__kick">College Football Playoff</p>
           <h2>{whose ? `${whose.name}: ${meta.title}` : meta.title}</h2>
-          <p>
+          <p className="br-hero__sub">
             {!open
               ? `Opens once every ${prevRound.title.toLowerCase()} game is final. Then you pick this round.`
               : whose
@@ -213,10 +225,11 @@ export default function Playoff({ me, onNavigate }) {
                   ? `Gold is your pick. A check is a winner, a cross is a miss.${locked ? ' Tap anyone above to see theirs.' : ''}`
                   : round === 'F'
                     ? 'Pick your national champion. It locks at kickoff.'
-                    : 'Tap the winner of each game. Each pick locks when its game kicks off.'}
+                    : 'Pick the winner of each game. Each one locks at kickoff.'}
           </p>
-          <p className="br-scoring">
-            {pts} {pts === 1 ? 'point' : 'points'} a game
+          <BracketTree slots={slots} world={world} picks={shown} />
+          <p className="br-hero__pts">
+            {pts} {pts === 1 ? 'point' : 'points'} for each {meta.title.toLowerCase().replace(/s$/, '')} pick
           </p>
         </div>
 
@@ -233,6 +246,8 @@ export default function Playoff({ me, onNavigate }) {
               locked={slotLocked(s) || !!whose}
               teamOf={teamOf}
               onPick={onPick}
+              game={espnGames[s.slot]}
+              onPreview={() => setPreview(s.slot)}
             />
           ))}
         </div>
@@ -251,11 +266,27 @@ export default function Playoff({ me, onNavigate }) {
         )}
 
       </div>
+
+      <Sheet open={!!preview} onClose={() => setPreview(null)} label="Matchup preview" flush>
+        {preview && espnGames[preview] && (
+          <Matchup
+            key={preview}
+            game={espnGames[preview]}
+            ranks={ranks}
+            picked={shown[preview]}
+            onChoose={
+              slotLocked(slots.find((x) => x.slot === preview)) || !!whose
+                ? undefined
+                : (_g, abbr) => onPick(slots.find((x) => x.slot === preview), abbr)
+            }
+          />
+        )}
+      </Sheet>
     </div>
   )
 }
 
-function SlotCard({ slot, picks, world, open, mark, locked, teamOf, onPick }) {
+function SlotCard({ slot, picks, world, open, mark, locked, teamOf, onPick, game, onPreview }) {
   const [a, b] = world.teams[slot.slot]
   const pick = picks[slot.slot]
   const name = (abbr) => teamOf(TEAMS[abbr]?.id)?.school || TEAMS[abbr]?.school || abbr
@@ -265,12 +296,28 @@ function SlotCard({ slot, picks, world, open, mark, locked, teamOf, onPick }) {
   }
   return (
     <article className={`grow br-game${pick ? ' is-done' : ''}${locked ? ' is-locked' : ''}`}>
-      <h4 className="grow__bowl">{slot.label}</h4>
-      <div className="grow__meta">
-        <span className="grow__when">
-          {slot.round === 'SF' && !(a && b) ? 'Jan 14 or 15' : kickoffLabel(slot.locks_at || slot.kickoff)}
-        </span>
+      <div className="br-game__head">
+        <div>
+          <h4 className="br-game__kick">
+            CFP · {ROUNDS.find((r) => r.id === slot.round)?.title}
+          </h4>
+          <p className="br-game__when">
+            {slot.round === 'SF' && !(a && b) ? 'Jan 14 or 15' : kickoffLabel(slot.locks_at || slot.kickoff)}
+            {slot.label ? ` · ${slot.label.replace(/^At /, 'at ')}` : ''}
+          </p>
+        </div>
         {mark && <span className={`br-mark br-mark--${mark}`}>{mark === 'right' ? 'Winner' : 'Missed'}</span>}
+        {game && (
+          <button
+            className="grow__preview"
+            onClick={onPreview}
+            aria-label={`Matchup preview: ${game.away_abbr} at ${game.home_abbr}`}
+          >
+            <span className="grow__shine" aria-hidden="true" />
+            Matchup
+            <b aria-hidden="true">&rsaquo;</b>
+          </button>
+        )}
       </div>
       <div className="grow__teams">
         {[
@@ -312,13 +359,21 @@ function TeamButton({ abbr, selected, dimmed, mark, disabled, teamOf, onClick })
       aria-pressed={selected}
       aria-label={`Pick ${school}`}
     >
-      <Mark id={t.id} abbr={abbr} size={36} />
+      {selected && <span className="br-yours">Your pick</span>}
+      {/* Picked, the school's own logo sits on a white disc so it reads on its color. */}
+      {selected && t.id ? (
+        <span className="br-disc">
+          <img src={`${import.meta.env.BASE_URL}logos/${t.id}.png`} width={30} height={30} alt="" />
+        </span>
+      ) : (
+        <Mark id={t.id} abbr={abbr} size={36} />
+      )}
       <span className="tpick__name">
         <Rank n={t.seed} />
         <span className="tpick__label">{school}</span>
       </span>
       {selected ? (
-        <span className="tpick__lamp">{mark === 'right' ? '✓' : mark === 'wrong' ? '✗' : 'Pick'}</span>
+        <span className="tpick__lamp">{mark === 'right' ? '✓' : mark === 'wrong' ? '✗' : '✓'}</span>
       ) : (
         <span className="tpick__slot" aria-hidden="true" />
       )}
