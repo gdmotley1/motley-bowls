@@ -438,5 +438,13 @@ def test_every_matchup_has_a_preview_and_every_researched_fact_is_sourced():
             assert p["tape"]["away"]["games"] and p["tape"]["home"]["games"], g["id"]
     m = read("src", "components", "Matchup.jsx")
     assert "<Preview game={game} />" in m
-    for words in ("Tale of the tape", "Season leaders", "All-time series", "Last bowl game", "Fun facts"):
+    for words in ("Tale of the tape", "All-time series", "Last bowl game", "Fun facts"):
         assert words in m
+
+
+def test_matchup_sheet_has_no_season_leaders_and_leads_with_win_probability():
+    # Grant, 2026-12-12: "cut out the season leaders ... move win probability up above
+    # where it says TV and spread".
+    m = read("src", "components", "Matchup.jsx")
+    assert ">Season leaders<" not in m and "p.leaders" not in m
+    assert m.index("ESPN win probability") < m.index('className="mu__stats"')

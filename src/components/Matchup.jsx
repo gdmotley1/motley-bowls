@@ -88,6 +88,46 @@ export default function Matchup({ game, ranks, picked, onChoose }) {
           onChoose={onChoose}
         />
 
+        {/* Win probability first, above the TV, spread and O/U tiles (Grant, 2026-12-12). */}
+        {data && (
+        <section className="mu__sec">
+          <h4 className="mu__h">ESPN win probability</h4>
+          {data.winProb ? (
+            <>
+              <div className="mu__odds">
+                {['away', 'home'].map((side) => (
+                  <div
+                    key={side}
+                    className={`mu__pct mu__pct--${side}${picked === game[`${side}_abbr`] ? ' is-mine' : ''}`}
+                  >
+                    <span className="mu__abbr">
+                      {game[`${side}_abbr`]}
+                      {picked === game[`${side}_abbr`] && <Check />}
+                    </span>
+                    <Led>{pctLabel(data.winProb[side])}</Led>
+                  </div>
+                ))}
+              </div>
+              <div className="mu__split" aria-hidden="true">
+                {['away', 'home'].map((side) => (
+                  <i
+                    key={side}
+                    style={{
+                      flexGrow: Math.max(0.5, data.winProb[side]),
+                      '--jb-team': panel(side),
+                    }}
+                  />
+                ))}
+              </div>
+            </>
+          ) : (
+            /* Not an error. ESPN stops publishing a projection once a game is final,
+               the same way it drops the odds block. */
+            <p className="mu__msg">No projection for this game.</p>
+          )}
+        </section>
+        )}
+
         {/* The three things you check before a pick, each labelled, each the same size. */}
         <div className="mu__stats">
           <div className="mu__stat">
@@ -120,42 +160,6 @@ export default function Matchup({ game, ranks, picked, onChoose }) {
 
         {data && (
           <>
-            <section className="mu__sec">
-              <h4 className="mu__h">ESPN win probability</h4>
-              {data.winProb ? (
-                <>
-                  <div className="mu__odds">
-                    {['away', 'home'].map((side) => (
-                      <div
-                        key={side}
-                        className={`mu__pct mu__pct--${side}${picked === game[`${side}_abbr`] ? ' is-mine' : ''}`}
-                      >
-                        <span className="mu__abbr">
-                          {game[`${side}_abbr`]}
-                          {picked === game[`${side}_abbr`] && <Check />}
-                        </span>
-                        <Led>{pctLabel(data.winProb[side])}</Led>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mu__split" aria-hidden="true">
-                    {['away', 'home'].map((side) => (
-                      <i
-                        key={side}
-                        style={{
-                          flexGrow: Math.max(0.5, data.winProb[side]),
-                          '--jb-team': panel(side),
-                        }}
-                      />
-                    ))}
-                  </div>
-                </>
-              ) : (
-                /* Not an error. ESPN stops publishing a projection once a game is final,
-                   the same way it drops the odds block. */
-                <p className="mu__msg">No projection for this game.</p>
-              )}
-            </section>
 
             {(data.lastFive.away.length > 0 || data.lastFive.home.length > 0) && (
               <section className="mu__sec">
@@ -392,26 +396,6 @@ function Preview({ game }) {
               ['papg', 'Allowed per game'],
             ].map(([k, label]) => (
               <Row key={k} label={label} a={tape.away[k]} h={tape.home[k]} low={k === 'papg'} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {sides.some((s) => p.leaders?.[s]?.length) && (
-        <section className="mu__sec">
-          <h4 className="mu__h">Season leaders</h4>
-          <div className="pv__leaders">
-            {sides.map((s) => (
-              <div key={s} className="pv__col">
-                <span className="pv__team">{name[s]}</span>
-                {(p.leaders[s] || []).map((l) => (
-                  <div key={l.kind} className="pv__leader">
-                    <span className="pv__kind">{l.kind}</span>
-                    <b className="pv__name">{l.name}</b>
-                    <span className="pv__line num">{l.line}</span>
-                  </div>
-                ))}
-              </div>
             ))}
           </div>
         </section>
