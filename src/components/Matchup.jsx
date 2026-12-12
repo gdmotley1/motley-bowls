@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import * as api from '../lib/api.js'
 import { fetchMatchup } from '../lib/matchup.js'
+import { fetchPreviews, lastBowl, lastMeeting, seriesLine } from '../lib/previews.js'
 import Led from './Led.jsx'
 import Mark from './Mark.jsx'
 import { Rank, Spinner } from './ui.jsx'
@@ -102,6 +103,8 @@ export default function Matchup({ game, ranks, picked, onChoose }) {
             <b className="mu__statv num">{total ? total.replace('O/U ', '') : '-'}</b>
           </div>
         </div>
+
+        <Preview game={game} />
 
         {failed && (
           <section className="mu__sec">
@@ -331,5 +334,132 @@ function Form({ abbr, games }) {
         <span className="mu__none">No games yet</span>
       )}
     </div>
+  )
+}
+
+/**
+ * The preview, from static/data/previews.json: the researched blurb, the all-time series,
+ * each team's points and season leaders from ESPN, each team's last bowl game, and fun facts. Every
+ * part hides itself when there is nothing confirmed to say. No date, time or record here:
+ * the sheet already shows them (Grant, 2026-12-12).
+ */
+function Preview({ game }) {
+  const [all, setAll] = useState(null)
+  useEffect(() => {
+    let alive = true
+    fetchPreviews().then((d) => alive && setAll(d))
+    return () => {
+      alive = false
+    }
+  }, [])
+  const p = all?.[String(game.game_id ?? game.id)]
+  if (!p) return null
+  const story = p.story || {}
+  const name = { away: game.away_school || game.away_abbr, home: game.home_school || game.home_abbr }
+  const sides = ['away', 'home']
+  const series = seriesLine(story.series, name.away, name.home)
+  const last = lastMeeting(story.series)
+  const bowls = sides.map((s) => lastBowl(story.bowls?.[s]))
+  const tape = p.tape || {}
+  const hasTape = sides.every((s) => tape[s]?.games)
+
+  return (
+    <>
+      {story.blurb && (
+        <section className="mu__sec">
+          <h4 className="mu__h">Preview</h4>
+          <p className="mu__story pv__blurb">{story.blurb}</p>
+        </section>
+      )}
+
+      {series && (
+        <section className="mu__sec">
+          <h4 className="mu__h">All-time series</h4>
+          <p className="pv__big">{series}</p>
+          {last && <p className="pv__sub">{last}</p>}
+        </section>
+      )}
+
+      {hasTape && (
+        <section className="mu__sec">
+          <h4 className="mu__h">Tale of the tape</h4>
+          <div className="pv__tape">
+            <span className="pv__team">{game.away_abbr}</span>
+            <span />
+            <span className="pv__team">{game.home_abbr}</span>
+            {[
+              ['ppg', 'Points per game'],
+              ['papg', 'Allowed per game'],
+            ].map(([k, label]) => (
+              <Row key={k} label={label} a={tape.away[k]} h={tape.home[k]} low={k === 'papg'} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {sides.some((s) => p.leaders?.[s]?.length) && (
+        <section className="mu__sec">
+          <h4 className="mu__h">Season leaders</h4>
+          <div className="pv__leaders">
+            {sides.map((s) => (
+              <div key={s} className="pv__col">
+                <span className="pv__team">{name[s]}</span>
+                {(p.leaders[s] || []).map((l) => (
+                  <div key={l.kind} className="pv__leader">
+                    <span className="pv__kind">{l.kind}</span>
+                    <b className="pv__name">{l.name}</b>
+                    <span className="pv__line num">{l.line}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {bowls.some(Boolean) && (
+        <section className="mu__sec">
+          <h4 className="mu__h">Last bowl game</h4>
+          <div className="pv__leaders">
+            {sides.map((s, i) => (
+              <div key={s} className="pv__col">
+                <span className="pv__team">{name[s]}</span>
+                {bowls[i] ? (
+                  <div className="pv__leader">
+                    <b className="pv__name">{bowls[i].title}</b>
+                    {bowls[i].result && <span className="pv__line num">{bowls[i].result}</span>}
+                  </div>
+                ) : (
+                  <span className="pv__line">-</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {story.facts?.length > 0 && (
+        <section className="mu__sec">
+          <h4 className="mu__h">Fun facts</h4>
+          <ul className="pv__facts">
+            {story.facts.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  )
+}
+
+/** One tale-of-the-tape line; the better number is lit (higher scored, lower allowed). */
+function Row({ label, a, h, low }) {
+  const best = a === h ? null : (low ? a < h : a > h) ? 'a' : 'h'
+  return (
+    <>
+      <b className={`pv__num num${best === 'a' ? ' is-best' : ''}`}>{a.toFixed(1)}</b>
+      <span className="pv__label">{label}</span>
+      <b className={`pv__num num${best === 'h' ? ' is-best' : ''}`}>{h.toFixed(1)}</b>
+    </>
   )
 }

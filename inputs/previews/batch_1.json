@@ -1,0 +1,900 @@
+[
+  {
+    "id": "401874403",
+    "away": "Kennesaw State",
+    "home": "Tulsa",
+    "blurb": "Kennesaw State and Tulsa meet for the first time. Tulsa is back in a bowl for the first time since its 2021 Myrtle Beach Bowl win, while Kennesaw State is bowling for a second straight year after losing its first FBS bowl, the 2025 Myrtle Beach Bowl.",
+    "blurb_claims": [
+      {
+        "claim": "Kennesaw State and Tulsa have never played each other",
+        "sources": [
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Tulsa",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/338/schedule?season=2025 (ESPN schedules for every Kennesaw State season 2015 to 2025 checked; no Tulsa game)"
+        ]
+      },
+      {
+        "claim": "Tulsa's last bowl was a win in the 2021 Myrtle Beach Bowl (30-17 over Old Dominion), and this is its first bowl since",
+        "sources": [
+          "https://thegamehaus.com/college-football/2026-is4s-salute-to-veterans-bowl-preview/2026/12/08/",
+          "https://en.wikipedia.org/wiki/Tulsa_Golden_Hurricane_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/202/schedule?season=2021&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Kennesaw State is in a bowl for a second straight season; its first FBS bowl was a 41-6 loss in the 2025 Myrtle Beach Bowl",
+        "sources": [
+          "https://thegamehaus.com/college-football/2026-is4s-salute-to-veterans-bowl-preview/2026/12/08/",
+          "https://en.wikipedia.org/wiki/Kennesaw_State_Owls_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/338/schedule?season=2025&seasontype=3"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Tulsa",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/338/schedule?season=2025 (Kennesaw State schedules 2015 to 2025 checked)"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Myrtle Beach Bowl",
+          "opponent": "Western Michigan",
+          "result": "L",
+          "score": "41-6"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Kennesaw_State_Owls_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/338/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 11,
+        "l": 12,
+        "t": 0,
+        "last": {
+          "season": 2021,
+          "bowl": "Myrtle Beach Bowl",
+          "opponent": "Old Dominion",
+          "result": "W",
+          "score": "30-17"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Tulsa_Golden_Hurricane_football",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Tulsa",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/202/schedule?season=2021&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Kennesaw State's FCS playoff games (5-4) are not counted as bowls. Tulsa's 11-12 matches Wikipedia (citing Tulsa's media guide) and the AHSFHS bowl list game for game; ESPN confirms no Tulsa bowl 2022 to 2025."
+  },
+  {
+    "id": "401874404",
+    "away": "Buffalo",
+    "home": "North Texas",
+    "blurb": "Buffalo carries a four-game bowl winning streak into Frisco, while North Texas returns to the Frisco Football Classic, which it lost to Miami (Ohio) in 2021, after winning last season's New Mexico Bowl 49-47.",
+    "blurb_claims": [
+      {
+        "claim": "Buffalo and North Texas have never played each other",
+        "sources": [
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=North+Texas",
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Buffalo",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2084/schedule?season=2025 (ESPN schedules 2001 to 2025 for both schools checked)"
+        ]
+      },
+      {
+        "claim": "Buffalo has won its last four bowl games (2019 Bahamas, 2020 Camellia, 2022 Camellia, 2024 Bahamas)",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2084/schedule?season=2024&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2084/schedule?season=2022&seasontype=3"
+        ]
+      },
+      {
+        "claim": "North Texas lost the 2021 Frisco Football Classic to Miami (Ohio), 27-14",
+        "sources": [
+          "https://en.wikipedia.org/wiki/North_Texas_Mean_Green_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/249/schedule?season=2021&seasontype=3"
+        ]
+      },
+      {
+        "claim": "North Texas won the 2025 New Mexico Bowl 49-47 over San Diego State",
+        "sources": [
+          "https://en.wikipedia.org/wiki/North_Texas_Mean_Green_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/249/schedule?season=2025&seasontype=3"
+        ]
+      }
+    ],
+    "series": null,
+    "bowls": {
+      "away": {
+        "w": 4,
+        "l": 3,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Bahamas Bowl",
+          "opponent": "Liberty",
+          "result": "W",
+          "score": "26-7"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Buffalo",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2084/schedule?season=2024&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 4,
+        "l": 12,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "New Mexico Bowl",
+          "opponent": "San Diego State",
+          "result": "W",
+          "score": "49-47"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/North_Texas_Mean_Green_football",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=North+Texas",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/249/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Buffalo's declined 1958 Tangerine Bowl invitation is not counted. AHSFHS lists Buffalo's 2024 Bahamas Bowl as 0-0 (a placeholder); ESPN and Wikipedia both have the 26-7 win. North Texas: AHSFHS 3-12 through 2024 plus the 2025 New Mexico Bowl win equals Wikipedia's 4-12. Review 2026-12-12 (main session): series and 'never met' cut: both AHSFHS pages are one site and ESPN only covers 2001 on."
+  },
+  {
+    "id": "401932016",
+    "away": "South Alabama",
+    "home": "Fresno State",
+    "blurb": "South Alabama and Fresno State meet for the first time in the inaugural San Juan Bowl in Puerto Rico. Fresno State is bowling for a sixth straight season after winning last year's Arizona Bowl, and South Alabama makes its sixth bowl trip, having won its last two.",
+    "blurb_claims": [
+      {
+        "claim": "South Alabama and Fresno State have never played each other",
+        "sources": [
+          "https://www.fox10tv.com/2026/12/07/south-alabama-face-fresno-state-san-juan-bowl/",
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=South+Alabama",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/6/schedule?season=2025 (South Alabama schedules 2009 to 2025 checked)"
+        ]
+      },
+      {
+        "claim": "This is the inaugural San Juan Bowl, played in Puerto Rico",
+        "sources": [
+          "https://kmph.com/sports/content/fresno-state-football-makes-bowl-season-as-last-team-in-headed-to-san-juan",
+          "https://en.wikipedia.org/wiki/San_Juan_Bowl"
+        ]
+      },
+      {
+        "claim": "Fresno State is in a bowl for a sixth straight season",
+        "sources": [
+          "https://kmph.com/sports/content/fresno-state-football-makes-bowl-season-as-last-team-in-headed-to-san-juan",
+          "https://en.wikipedia.org/wiki/List_of_Fresno_State_Bulldogs_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/278/schedule?season=2021&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Fresno State won the 2025 Arizona Bowl, 18-3 over Miami (Ohio)",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Fresno_State_Bulldogs_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/278/schedule?season=2025&seasontype=3"
+        ]
+      },
+      {
+        "claim": "This is South Alabama's sixth bowl appearance, and it won its last two bowls (2023 68 Ventures, 2024 Salute to Veterans)",
+        "sources": [
+          "https://www.fox10tv.com/2026/12/07/south-alabama-face-fresno-state-san-juan-bowl/",
+          "https://en.wikipedia.org/wiki/South_Alabama_Jaguars_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/6/schedule?season=2024&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/6/schedule?season=2023&seasontype=3"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://www.fox10tv.com/2026/12/07/south-alabama-face-fresno-state-san-juan-bowl/",
+        "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=South+Alabama",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/6/schedule?season=2025"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 2,
+        "l": 3,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Salute to Veterans Bowl",
+          "opponent": "Western Michigan",
+          "result": "W",
+          "score": "30-23"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/South_Alabama_Jaguars_football",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=South+Alabama",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/6/schedule?season=2024&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": null,
+        "l": null,
+        "t": null,
+        "last": {
+          "season": 2025,
+          "bowl": "Arizona Bowl",
+          "opponent": "Miami (Ohio)",
+          "result": "W",
+          "score": "18-3"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Fresno_State_Bulldogs_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/278/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Fresno State's all-time bowl record is left null: sources disagree on which early games count. Wikipedia lists 33 games through 2025 (18-15) including three it calls NCAA-unsanctioned (1937 Charity, 1941 Pineapple, 1971 Mercy), which would make 16-14 sanctioned only; AHSFHS lists a different set of pre-1982 games (adds 1947 Pineapple and 1968 Camellia, omits both Mercy Bowls). No Fresno State official figure was found. The last bowl (2025 Arizona Bowl, W 18-3) is confirmed by ESPN and Wikipedia."
+  },
+  {
+    "id": "401874405",
+    "away": "UConn",
+    "home": "Florida Atlantic",
+    "blurb": "UConn is 3-0 against Florida Atlantic, including a 48-45 win in Boca Raton last season. Florida Atlantic is 2-0 in the Boca Raton Bowl but is playing in its first bowl since 2020, while UConn is bowling for a third straight season.",
+    "blurb_claims": [
+      {
+        "claim": "UConn has won all three meetings with Florida Atlantic (2002, 2024, 2025)",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/41/schedule?season=2002",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/41/schedule?season=2024",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/41/schedule?season=2025",
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Connecticut"
+        ]
+      },
+      {
+        "claim": "UConn won 48-45 at Florida Atlantic in 2025",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/41/schedule?season=2025",
+          "https://en.wikipedia.org/wiki/2025_UConn_Huskies_football_team"
+        ]
+      },
+      {
+        "claim": "Florida Atlantic is 2-0 in the Boca Raton Bowl (2017, 2019)",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Florida_Atlantic_Owls_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2226/schedule?season=2017&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2226/schedule?season=2019&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Florida Atlantic's last bowl was in 2020",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Florida_Atlantic_Owls_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2226/schedule?season=2020&seasontype=3"
+        ]
+      },
+      {
+        "claim": "UConn is in a bowl for a third straight season (2024 and 2025 Fenway Bowls)",
+        "sources": [
+          "https://en.wikipedia.org/wiki/UConn_Huskies_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/41/schedule?season=2024&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/41/schedule?season=2025&seasontype=3"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 3,
+      "away_wins": 3,
+      "home_wins": 0,
+      "ties": 0,
+      "last": {
+        "season": 2025,
+        "winner": "UConn",
+        "score": "48-45",
+        "bowl": null
+      },
+      "sources": [
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/41/schedule?season=2025",
+        "https://en.wikipedia.org/wiki/2025_UConn_Huskies_football_team",
+        "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Connecticut"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 4,
+        "l": 5,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Fenway Bowl",
+          "opponent": "Army",
+          "result": "L",
+          "score": "41-16"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/UConn_Huskies_football",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Connecticut",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/41/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 4,
+        "l": 1,
+        "t": 0,
+        "last": {
+          "season": 2020,
+          "bowl": "Montgomery Bowl",
+          "opponent": "Memphis",
+          "result": "L",
+          "score": "25-10"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Florida_Atlantic_Owls_football",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Florida+Atlantic",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2226/schedule?season=2020&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "AHSFHS shows UConn 2-0 vs FAU through 2024 (61-14 in 2002, 48-14 in 2024); ESPN and Wikipedia add the 2025 48-45 game. FAU football began in 2001, so ESPN's 2001 to 2025 schedules cover the whole series. FAU's 2003 I-AA playoff game is not counted as a bowl."
+  },
+  {
+    "id": "401874406",
+    "away": "Cincinnati",
+    "home": "Alabama",
+    "blurb": "Alabama is 6-0 all-time against Cincinnati, most recently a 27-6 win in the Cotton Bowl, a Playoff semifinal, after the 2021 season. Both programs are making their first Gasparilla Bowl appearance, and Cincinnati is trying to snap a four-game bowl losing streak.",
+    "blurb_claims": [
+      {
+        "claim": "Alabama leads the series 6-0",
+        "sources": [
+          "https://abc3340.com/sports/university-of-alabama/alabama-to-face-cincinnati-in-gasparilla-bowl",
+          "https://www.fox13news.com/news/tampa-bowl-games-alabama-florida-st-petersburg-anthony-colandrea-december-college-football",
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Cincinnati"
+        ]
+      },
+      {
+        "claim": "The last meeting was Alabama's 27-6 win in the Cotton Bowl Classic, a CFP semifinal, after the 2021 season",
+        "sources": [
+          "https://www.gasparillabowl.com/2026/12/06/the-cincinnati-bearcats-and-alabama-crimson-tide-accept-invitations-to-play-in-the-2026-union-home-mortgage-gasparilla-bowl-on-friday-december-18/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/333/schedule?season=2021&seasontype=3"
+        ]
+      },
+      {
+        "claim": "This is the first Gasparilla Bowl appearance for both schools",
+        "sources": [
+          "https://www.gasparillabowl.com/2026/12/06/the-cincinnati-bearcats-and-alabama-crimson-tide-accept-invitations-to-play-in-the-2026-union-home-mortgage-gasparilla-bowl-on-friday-december-18/",
+          "https://en.wikipedia.org/wiki/Gasparilla_Bowl"
+        ]
+      },
+      {
+        "claim": "Cincinnati has lost its last four bowl games (2020 Peach, 2021 Cotton, 2022 Fenway, 2025 Liberty)",
+        "sources": [
+          "https://www.yardbarker.com/general_sports/articles/cincinnati_bearcats_football_2026_bowl_locationtime_revealed/s1_17019_44673429",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2132/schedule?season=2025&seasontype=3",
+          "https://en.wikipedia.org/wiki/Cincinnati_Bearcats_football"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 6,
+      "away_wins": 0,
+      "home_wins": 6,
+      "ties": 0,
+      "last": {
+        "season": 2021,
+        "winner": "Alabama",
+        "score": "27-6",
+        "bowl": "Cotton Bowl Classic (CFP Semifinal)"
+      },
+      "sources": [
+        "https://abc3340.com/sports/university-of-alabama/alabama-to-face-cincinnati-in-gasparilla-bowl",
+        "https://www.fox13news.com/news/tampa-bowl-games-alabama-florida-st-petersburg-anthony-colandrea-december-college-football",
+        "https://www.gasparillabowl.com/2026/12/06/the-cincinnati-bearcats-and-alabama-crimson-tide-accept-invitations-to-play-in-the-2026-union-home-mortgage-gasparilla-bowl-on-friday-december-18/",
+        "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Cincinnati",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/333/schedule?season=2021&seasontype=3"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 10,
+        "l": 13,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Liberty Bowl",
+          "opponent": "Navy",
+          "result": "L",
+          "score": "35-13"
+        },
+        "sources": [
+          "https://gobearcats.com/news/2025/12/7/cincinnati-heading-to-autozone-liberty-bowl-on-jan-2",
+          "https://en.wikipedia.org/wiki/Cincinnati_Bearcats_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2132/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": null,
+        "l": null,
+        "t": null,
+        "last": {
+          "season": 2025,
+          "bowl": "Rose Bowl (CFP Quarterfinal)",
+          "opponent": "Indiana",
+          "result": "L",
+          "score": "38-3"
+        },
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/333/schedule?season=2025&seasontype=3",
+          "https://en.wikipedia.org/wiki/List_of_Alabama_Crimson_Tide_bowl_games"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Cincinnati: the school stated 10-12 before the 2025 Liberty Bowl (gobearcats.com), plus that loss gives 10-13, matching Wikipedia; this count includes the 1949 Glass Bowl, which Cincinnati counts. Yardbarker's '8-11' and AHSFHS (no 1946 Sun or 1949 Glass Bowl, so 8-13) differ. Alabama's all-time bowl record is left null: counts disagree over vacated wins (2006 Cotton, 2007 Independence), CFP title games and the 2025 CFP first-round campus game. Wikipedia's list gives 46-30-3 excluding the first-round game and counting vacated wins and title games; published figures found ranged from 46-27-3 to 46-28-3. Dropped: a report that this is Alabama's fourth bowl in Tampa, because Wikipedia also lists the 2017 CFP title game in Tampa."
+  },
+  {
+    "id": "401874295",
+    "away": "Indiana",
+    "home": "BYU",
+    "blurb": "Indiana and BYU have met once, a 38-37 Indiana win in the 1979 Holiday Bowl. The Hoosiers, who beat Miami 27-21 for last season's CFP National Championship, start their title defense in a first-round Playoff game on BYU's campus.",
+    "blurb_claims": [
+      {
+        "claim": "The only previous meeting was Indiana's 38-37 win in the 1979 Holiday Bowl",
+        "sources": [
+          "https://iuhoosiers.com/sports/football/opponent-history/brigham-young-university/87",
+          "https://static.iuhoosiers.com/custompages/PDF/FB/2026/26-FB-Record_Book.pdf",
+          "https://en.wikipedia.org/wiki/BYU_Cougars_football",
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Indiana"
+        ]
+      },
+      {
+        "claim": "Indiana beat Miami 27-21 in the CFP National Championship after the 2025 season",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/84/schedule?season=2025&seasontype=3",
+          "https://en.wikipedia.org/wiki/Indiana_Hoosiers_football"
+        ]
+      },
+      {
+        "claim": "This is a first-round College Football Playoff game at BYU's home stadium",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295",
+          "https://en.wikipedia.org/wiki/BYU_Cougars_football"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 1,
+      "away_wins": 1,
+      "home_wins": 0,
+      "ties": 0,
+      "last": {
+        "season": 1979,
+        "winner": "Indiana",
+        "score": "38-37",
+        "bowl": "Holiday Bowl"
+      },
+      "sources": [
+        "https://iuhoosiers.com/sports/football/opponent-history/brigham-young-university/87",
+        "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Indiana",
+        "https://en.wikipedia.org/wiki/Indiana_Hoosiers_football"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 6,
+        "l": 10,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Peach Bowl (CFP Semifinal)",
+          "opponent": "Oregon",
+          "result": "W",
+          "score": "56-22"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Indiana_Hoosiers_football",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Indiana",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/84/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 19,
+        "l": 22,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Pop-Tarts Bowl",
+          "opponent": "Georgia Tech",
+          "result": "W",
+          "score": "25-21"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/BYU_Cougars_football",
+          "https://www.heraldextra.com/sports/byu/2025/dec/26/byu-has-always-made-the-most-of-post-season-opportunities/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/252/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Indiana's 6-10 excludes the 2024 CFP first-round loss at Notre Dame (campus game) and counts the 2025 Rose (QF) and Peach (SF) wins plus the CFP National Championship win. If the title game is not counted as a bowl, Indiana is 5-10 and its last bowl is the 2025 Peach Bowl, W 56-22 over Oregon. Indiana's record book does not state a total. BYU: the Herald Extra gave 18-22-1 before the 2025 Pop-Tarts Bowl win, giving 19-22-1, matching Wikipedia. AHSFHS omits BYU's 2008 Las Vegas Bowl loss, so it was not used for the total. Review 2026-12-12 (main session): away last bowl is the CFP semifinal bowl; the title game is not a bowl."
+  },
+  {
+    "id": "401874296",
+    "away": "Iowa",
+    "home": "Tennessee",
+    "blurb": "Tennessee leads the series 3-1, and all four meetings came on neutral fields, most recently a 35-0 Vols win in the Citrus Bowl after the 2023 season. This first-round Playoff game is the first meeting at Neyland Stadium.",
+    "blurb_claims": [
+      {
+        "claim": "Tennessee leads the series 3-1",
+        "sources": [
+          "https://utsports.com/sports/football/opponent-history/iowa/222",
+          "https://hawkeyesports.com/news/2023/12/19/game-preview-cheez-it-citrus-bowl-vs-tennessee",
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Iowa"
+        ]
+      },
+      {
+        "claim": "All four meetings were at neutral sites (1982 Peach Bowl in Atlanta, 1987 in East Rutherford, N.J., 2014 TaxSlayer Bowl in Jacksonville, 2023 Citrus Bowl in Orlando)",
+        "sources": [
+          "https://utsports.com/sports/football/opponent-history/iowa/222",
+          "https://hawkeyesports.com/news/2023/12/19/game-preview-cheez-it-citrus-bowl-vs-tennessee",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2633/schedule?season=2023&seasontype=3"
+        ]
+      },
+      {
+        "claim": "The last meeting was Tennessee's 35-0 win in the Citrus Bowl after the 2023 season",
+        "sources": [
+          "https://utsports.com/sports/football/opponent-history/iowa/222",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2633/schedule?season=2023&seasontype=3"
+        ]
+      },
+      {
+        "claim": "This is the first meeting at Neyland Stadium (Tennessee's record vs Iowa shows home 0-0, away 0-0)",
+        "sources": [
+          "https://utsports.com/sports/football/opponent-history/iowa/222",
+          "https://hawkeyesports.com/news/2023/12/19/game-preview-cheez-it-citrus-bowl-vs-tennessee"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 4,
+      "away_wins": 1,
+      "home_wins": 3,
+      "ties": 0,
+      "last": {
+        "season": 2023,
+        "winner": "Tennessee",
+        "score": "35-0",
+        "bowl": "Citrus Bowl"
+      },
+      "sources": [
+        "https://utsports.com/sports/football/opponent-history/iowa/222",
+        "https://hawkeyesports.com/news/2023/12/19/game-preview-cheez-it-citrus-bowl-vs-tennessee",
+        "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Iowa",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2633/schedule?season=2023&seasontype=3"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 19,
+        "l": 18,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "ReliaQuest Bowl",
+          "opponent": "Vanderbilt",
+          "result": "W",
+          "score": "34-27"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Iowa_Hawkeyes_football",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Iowa",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2294/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 30,
+        "l": 26,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Music City Bowl",
+          "opponent": "Illinois",
+          "result": "L",
+          "score": "30-28"
+        },
+        "sources": [
+          "https://www.utsports.com/news/2025/12/29/football-fb-preview-23-vols-ready-for-music-city-showdown-with-illinois",
+          "https://utsports.com/news/2025/12/30/football-postgame-notes-tennessee-28-illinois-30-music-city-bowl",
+          "https://en.wikipedia.org/wiki/List_of_Tennessee_Volunteers_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2633/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Iowa's accepted bid to the 2020 Music City Bowl was canceled and is not counted. Tennessee: 57 bowl appearances; the NCAA vacated the 2020 Gator Bowl win over Indiana, so the official count is 30-26 (31-26 on the field). Tennessee's own notes gave '30-26' entering the 2025 Music City Bowl as a combined bowl/postseason figure that includes the 2024 CFP first-round loss at Ohio State; that campus game is excluded here per the brief. AHSFHS (through 2024) matches the Wikipedia game list."
+  },
+  {
+    "id": "401874297",
+    "away": "Boise State",
+    "home": "Texas",
+    "blurb": "Boise State and Texas meet for the first time, in a first-round Playoff game in Austin. Boise State is 3-1 all-time in the Fiesta Bowl, while Texas closed last season with a 41-27 Citrus Bowl win over Michigan.",
+    "blurb_claims": [
+      {
+        "claim": "Boise State and Texas have never played each other",
+        "sources": [
+          "https://www.eastidahonews.com/2026/12/boise-state-vs-texas-broncos-relish-chance-to-face-one-of-the-best-in-playoffs/",
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Texas",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2025 (ESPN schedules 2001 to 2025 checked)"
+        ]
+      },
+      {
+        "claim": "Boise State is 3-1 in the Fiesta Bowl (wins after 2006, 2009 and 2014 seasons, loss after 2024 season)",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Boise_State_Broncos_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2006&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2009&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2014&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2024&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Texas beat Michigan 41-27 in the Citrus Bowl after the 2025 season",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/251/schedule?season=2025&seasontype=3",
+          "https://en.wikipedia.org/wiki/List_of_Texas_Longhorns_bowl_games"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://www.eastidahonews.com/2026/12/boise-state-vs-texas-broncos-relish-chance-to-face-one-of-the-best-in-playoffs/",
+        "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Texas",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2025"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 13,
+        "l": 10,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "LA Bowl",
+          "opponent": "Washington",
+          "result": "L",
+          "score": "38-10"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Boise_State_Broncos_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2025&seasontype=3",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Boise+State"
+        ]
+      },
+      "home": {
+        "w": 33,
+        "l": 27,
+        "t": 2,
+        "last": {
+          "season": 2025,
+          "bowl": "Citrus Bowl",
+          "opponent": "Michigan",
+          "result": "W",
+          "score": "41-27"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Texas_Longhorns_bowl_games",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Texas",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/251/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Boise State: the 2018 First Responder Bowl (no contest) and the canceled 2021 Arizona Bowl are not counted. Every Boise State bowl from 2002 on matches ESPN; 1999 and 2000 match AHSFHS. AHSFHS omits the 2006-season Fiesta Bowl and the 2019 Las Vegas Bowl, so Wikipedia plus ESPN carry those. Texas: 33-27-2 excludes the 2024 CFP first-round win over Clemson in Austin; Wikipedia's 34-27-2 includes it. AHSFHS lists the same games, apart from a 1915 game against Sewanee that is not a recognized bowl."
+  },
+  {
+    "id": "401874298",
+    "away": "Texas Tech",
+    "home": "Miami",
+    "blurb": "Texas Tech and Miami meet for the first time since 1990, with Miami leading the series 4-1. Miami reached last season's CFP National Championship before falling 27-21 to Indiana, and Texas Tech returns to Hard Rock Stadium, where it lost to Oregon in last season's Orange Bowl.",
+    "blurb_claims": [
+      {
+        "claim": "Miami leads the series 4-1 and the last meeting was in 1990",
+        "sources": [
+          "https://texastech.com/sports/football/opponent-history/university-of-miami/442",
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Texas+Tech"
+        ]
+      },
+      {
+        "claim": "Miami lost the CFP National Championship 27-21 to Indiana after the 2025 season",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2025&seasontype=3",
+          "https://en.wikipedia.org/wiki/List_of_Miami_Hurricanes_bowl_games"
+        ]
+      },
+      {
+        "claim": "Texas Tech lost 23-0 to Oregon in the Orange Bowl (CFP quarterfinal) after the 2025 season, at Hard Rock Stadium",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401769071",
+          "https://en.wikipedia.org/wiki/List_of_Texas_Tech_Red_Raiders_bowl_games"
+        ]
+      },
+      {
+        "claim": "This game is at Hard Rock Stadium, the Orange Bowl's site last season",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874298",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401769071",
+          "https://en.wikipedia.org/wiki/List_of_Texas_Tech_Red_Raiders_bowl_games"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 5,
+      "away_wins": 1,
+      "home_wins": 4,
+      "ties": 0,
+      "last": {
+        "season": 1990,
+        "winner": "Miami",
+        "score": "45-10",
+        "bowl": null
+      },
+      "sources": [
+        "https://texastech.com/sports/football/opponent-history/university-of-miami/442",
+        "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Texas+Tech",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2641/schedule?season=2025 (ESPN 2001 to 2025: no meetings)"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 17,
+        "l": 25,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Orange Bowl (CFP Quarterfinal)",
+          "opponent": "Oregon",
+          "result": "L",
+          "score": "23-0"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Texas_Tech_Red_Raiders_bowl_games",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Texas+Tech",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2641/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 21,
+        "l": 26,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Fiesta Bowl (CFP Semifinal)",
+          "opponent": "Ole Miss",
+          "result": "W",
+          "score": "31-27"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Miami_Hurricanes_bowl_games",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Miami",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Series: Texas Tech's site lists five games (1939, 1940, 1941, 1986, 1990), Miami winning the last three; AHSFHS totals (82-145 points) match. Miami's 21-26 excludes the 2025 CFP first-round win at Texas A&M (campus game) and counts the CFP title-game loss; without the title game Miami is 21-25 and its last bowl is the 2025 Fiesta Bowl (CFP semifinal), W 31-27 over Ole Miss. Wikipedia's Miami table total (22-26) counts the first-round game; its intro sentence (22-25, 46 games) is stale. Review 2026-12-12 (main session): home last bowl is the CFP semifinal bowl; the title game is not a bowl."
+  },
+  {
+    "id": "401874407",
+    "away": "App State",
+    "home": "Middle Tennessee",
+    "blurb": "App State and Middle Tennessee have split four meetings, the last a 45-13 App State win in the 2018 New Orleans Bowl. App State won the first Myrtle Beach Bowl in 2020, and Middle Tennessee is in a bowl for the first time since the 2022 season.",
+    "blurb_claims": [
+      {
+        "claim": "The series is tied 2-2 (1974 App State 18-7, 1989 MTSU 24-21, 1992 MTSU 35-10, 2018 App State 45-13)",
+        "sources": [
+          "https://goblueraiders.com/news/2018/12/14/football-looking-ahead-to-mt-and-app-state",
+          "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Appalachian+State",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2026/schedule?season=2018&seasontype=3"
+        ]
+      },
+      {
+        "claim": "The last meeting was App State's 45-13 win in the 2018 New Orleans Bowl",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2026/schedule?season=2018&seasontype=3",
+          "https://en.wikipedia.org/wiki/List_of_Appalachian_State_Mountaineers_bowl_games"
+        ]
+      },
+      {
+        "claim": "App State won the first Myrtle Beach Bowl in 2020, 56-28 over North Texas",
+        "sources": [
+          "https://www.wbtv.com/2026/12/07/app-state-heading-myrtle-beach-bowl-december-21st/",
+          "https://en.wikipedia.org/wiki/List_of_Appalachian_State_Mountaineers_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2026/schedule?season=2020&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Middle Tennessee's last bowl was after the 2022 season",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Middle_Tennessee_Blue_Raiders_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2393/schedule?season=2022&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2393/schedule?season=2025&seasontype=3"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 4,
+      "away_wins": 2,
+      "home_wins": 2,
+      "ties": 0,
+      "last": {
+        "season": 2018,
+        "winner": "App State",
+        "score": "45-13",
+        "bowl": "New Orleans Bowl"
+      },
+      "sources": [
+        "https://goblueraiders.com/news/2018/12/14/football-looking-ahead-to-mt-and-app-state",
+        "https://ahsfhs.org/College/teams2/opponenttotals.asp?Team=Appalachian+State",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2026/schedule?season=2018&seasontype=3"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 7,
+        "l": 2,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Birmingham Bowl",
+          "opponent": "Georgia Southern",
+          "result": "L",
+          "score": "29-10"
+        },
+        "sources": [
+          "https://www.wbtv.com/2026/12/07/app-state-heading-myrtle-beach-bowl-december-21st/",
+          "https://en.wikipedia.org/wiki/List_of_Appalachian_State_Mountaineers_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2026/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 6,
+        "l": 8,
+        "t": 0,
+        "last": {
+          "season": 2022,
+          "bowl": "Hawaii Bowl",
+          "opponent": "San Diego State",
+          "result": "W",
+          "score": "25-23"
+        },
+        "sources": [
+          "https://goblueraiders.com/news/2022/11/28/football-blue-raiders-headed-to-the-hawai-i-bowl",
+          "https://en.wikipedia.org/wiki/Middle_Tennessee_Blue_Raiders_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2393/schedule?season=2022&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Two of the four meetings (1989, 1992) were I-AA playoff games; they count as meetings but not bowls. App State's 7-2 is its FBS-era count (WBTV: 'won 7 of their 9' since moving to FBS); Wikipedia's main page lists nine earlier non-NCAA-sanctioned postseason games, which would make 10-8 overall. Middle Tennessee counts four pre-Division I bowls (1956 Refrigerator, 1959 and 1961 Tangerine, 1964 Grantland Rice) in its school history (goblueraiders 2022: Hawaii Bowl was its 14th bowl); 6-8 includes them, FBS era only is 4-4."
+  }
+]

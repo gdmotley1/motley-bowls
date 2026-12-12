@@ -401,3 +401,42 @@ def test_nothing_runs_off_a_375px_iphone():
 def test_anyone_without_a_school_is_asked_again_each_visit():
     app = read("src", "App.jsx")
     assert "sessionStorage.getItem(key)" in app and "localStorage.getItem(key)" not in app
+
+
+def test_sign_in_cards_are_centred_with_a_big_logo_and_room_for_long_names():
+    # Grant, 2026-12-12: "center name and make logo bigger and centered ... be prepared if
+    # someone has a long name". Names run to 24 letters.
+    signin = read("src", "screens", "SignIn.jsx")
+    assert "teamId={seat.team_id} size={64}" in signin
+    assert "' is-longest'" in signin and "' is-longer'" in signin and "' is-long'" in signin
+    css = read("src", "app.css")
+    seat = re.search(r"\n\.seat \{.*?\}", css, re.S).group(0)
+    assert "align-items: center" in seat and "text-align: center" in seat
+    name = re.search(r"\n\.seat__name \{.*?\}", css, re.S).group(0)
+    assert "overflow-wrap: break-word" in name and "anywhere" not in name and "min-height: 52px" in name
+    assert ".seats > .seat:last-child:nth-child(odd)" in css
+
+
+def test_every_matchup_has_a_preview_and_every_researched_fact_is_sourced():
+    # Grant, 2026-12-12: previews "need to be 100000 percent accurate". Every researched
+    # fact carries two sources in inputs/previews/; ESPN's points per game are checked
+    # against the schedule at build time. --check fails on any unsourced fact, banned
+    # wording (date, time, records, spread, injuries, coaches) or a stale build.
+    import subprocess
+    import sys as _sys
+
+    r = subprocess.run(
+        [_sys.executable, os.path.join(ROOT, "scripts", "build_previews.py"), "--check"],
+        capture_output=True, text=True,
+    )
+    assert r.returncode == 0, r.stdout + r.stderr
+    built = json.loads(read("static", "data", "previews.json"))
+    games = json.loads(read("static", "data", "bowls.json"))
+    for g in games:
+        if g["home_id"] and g["away_id"]:
+            p = built[str(g["id"])]
+            assert p["tape"]["away"]["games"] and p["tape"]["home"]["games"], g["id"]
+    m = read("src", "components", "Matchup.jsx")
+    assert "<Preview game={game} />" in m
+    for words in ("Tale of the tape", "Season leaders", "All-time series", "Last bowl game", "Fun facts"):
+        assert words in m

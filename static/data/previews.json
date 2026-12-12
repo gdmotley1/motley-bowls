@@ -1,0 +1,3211 @@
+{
+ "401874403": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Rickie Collins",
+     "line": "1,687 yds, 7 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Boogie Woods III",
+     "line": "748 yds, 11 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Dylan Gary",
+     "line": "680 yds, 7 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Baylor Hayes",
+     "line": "2,493 yds, 22 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Damari Alston",
+     "line": "689 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Oran Singleton Jr.",
+     "line": "949 yds, 10 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 26.8,
+    "papg": 25.4
+   },
+   "home": {
+    "games": 12,
+    "ppg": 33.3,
+    "papg": 22.3
+   }
+  },
+  "story": {
+   "blurb": "Kennesaw State and Tulsa meet for the first time. Tulsa is back in a bowl for the first time since its 2021 Myrtle Beach Bowl win, while Kennesaw State is bowling for a second straight year after losing its first FBS bowl, the 2025 Myrtle Beach Bowl.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Myrtle Beach Bowl",
+     "opponent": "Western Michigan",
+     "result": "L",
+     "score": "41-6"
+    },
+    "home": {
+     "season": 2021,
+     "bowl": "Myrtle Beach Bowl",
+     "opponent": "Old Dominion",
+     "result": "W",
+     "score": "30-17"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874404": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Jason Wright",
+     "line": "1,820 yds, 13 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Messiah Burch",
+     "line": "1,460 yds, 11 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Chance Morrow",
+     "line": "810 yds, 10 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Tayven Jackson",
+     "line": "3,005 yds, 23 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jahiem White",
+     "line": "1,453 yds, 16 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Justin Stevenson",
+     "line": "1,105 yds, 8 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 13,
+    "ppg": 24.3,
+    "papg": 22.2
+   },
+   "home": {
+    "games": 13,
+    "ppg": 38.7,
+    "papg": 29.8
+   }
+  },
+  "story": {
+   "blurb": "Buffalo carries a four-game bowl winning streak into Frisco, while North Texas returns to the Frisco Football Classic, which it lost to Miami (Ohio) in 2021, after winning last season's New Mexico Bowl 49-47.",
+   "series": null,
+   "bowls": {
+    "away": {
+     "season": 2024,
+     "bowl": "Bahamas Bowl",
+     "opponent": "Liberty",
+     "result": "W",
+     "score": "26-7"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "New Mexico Bowl",
+     "opponent": "San Diego State",
+     "result": "W",
+     "score": "49-47"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401932016": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Bishop Davenport",
+     "line": "1,260 yds, 6 TD, 2 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "PJ Martin",
+     "line": "797 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Anthony Eager",
+     "line": "662 yds, 8 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Jayden Mandal",
+     "line": "2,485 yds, 16 TD, 3 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Bryson Donelson",
+     "line": "668 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Josiah Freeman",
+     "line": "893 yds, 6 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 31.6,
+    "papg": 29.3
+   },
+   "home": {
+    "games": 12,
+    "ppg": 27.9,
+    "papg": 25.2
+   }
+  },
+  "story": {
+   "blurb": "South Alabama and Fresno State meet for the first time in the inaugural San Juan Bowl in Puerto Rico. Fresno State is bowling for a sixth straight season after winning last year's Arizona Bowl, and South Alabama makes its sixth bowl trip, having won its last two.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2024,
+     "bowl": "Salute to Veterans Bowl",
+     "opponent": "Western Michigan",
+     "result": "W",
+     "score": "30-23"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Arizona Bowl",
+     "opponent": "Miami (Ohio)",
+     "result": "W",
+     "score": "18-3"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874405": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Kalieb Osborne",
+     "line": "2,809 yds, 20 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Cyncir Bowers",
+     "line": "1,001 yds, 13 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Shamar Porter",
+     "line": "509 yds, 4 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Caden Veltkamp",
+     "line": "3,725 yds, 34 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Ethan Ervin",
+     "line": "599 yds, 5 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Kelby Valsin",
+     "line": "1,130 yds, 9 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 32.3,
+    "papg": 24.4
+   },
+   "home": {
+    "games": 12,
+    "ppg": 38.3,
+    "papg": 31.9
+   }
+  },
+  "story": {
+   "blurb": "UConn is 3-0 against Florida Atlantic, including a 48-45 win in Boca Raton last season. Florida Atlantic is 2-0 in the Boca Raton Bowl but is playing in its first bowl since 2020, while UConn is bowling for a third straight season.",
+   "series": {
+    "meetings": 3,
+    "away_wins": 3,
+    "home_wins": 0,
+    "ties": 0,
+    "last": {
+     "season": 2025,
+     "winner": "UConn",
+     "score": "48-45",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Fenway Bowl",
+     "opponent": "Army",
+     "result": "L",
+     "score": "41-16"
+    },
+    "home": {
+     "season": 2020,
+     "bowl": "Montgomery Bowl",
+     "opponent": "Memphis",
+     "result": "L",
+     "score": "25-10"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874406": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "JC French IV",
+     "line": "2,395 yds, 19 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Cole Tabb",
+     "line": "1,225 yds, 12 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "JV Gibson",
+     "line": "560 yds, 4 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Keelon Russell",
+     "line": "2,696 yds, 22 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Daniel Hill",
+     "line": "652 yds, 5 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Lotzeir Brooks",
+     "line": "641 yds, 4 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 29.6,
+    "papg": 31.3
+   },
+   "home": {
+    "games": 12,
+    "ppg": 35.7,
+    "papg": 18.2
+   }
+  },
+  "story": {
+   "blurb": "Alabama is 6-0 all-time against Cincinnati, most recently a 27-6 win in the Cotton Bowl, a Playoff semifinal, after the 2021 season. Both programs are making their first Gasparilla Bowl appearance, and Cincinnati is trying to snap a four-game bowl losing streak.",
+   "series": {
+    "meetings": 6,
+    "away_wins": 0,
+    "home_wins": 6,
+    "ties": 0,
+    "last": {
+     "season": 2021,
+     "winner": "Alabama",
+     "score": "27-6",
+     "bowl": "Cotton Bowl Classic (CFP Semifinal)"
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Liberty Bowl",
+     "opponent": "Navy",
+     "result": "L",
+     "score": "35-13"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Rose Bowl (CFP Quarterfinal)",
+     "opponent": "Indiana",
+     "result": "L",
+     "score": "38-3"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874295": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Josh Hoover",
+     "line": "2,380 yds, 25 TD, 2 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Lee Beebe Jr.",
+     "line": "1,012 yds, 5 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Charlie Becker",
+     "line": "1,293 yds, 14 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Bear Bachmeier",
+     "line": "2,631 yds, 17 TD, 8 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "LJ Martin",
+     "line": "655 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Legend Glasker",
+     "line": "896 yds, 7 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 13,
+    "ppg": 31.9,
+    "papg": 14.4
+   },
+   "home": {
+    "games": 12,
+    "ppg": 31.7,
+    "papg": 18.7
+   }
+  },
+  "story": {
+   "blurb": "Indiana and BYU have met once, a 38-37 Indiana win in the 1979 Holiday Bowl. The Hoosiers, who beat Miami 27-21 for last season's CFP National Championship, start their title defense in a first-round Playoff game on BYU's campus.",
+   "series": {
+    "meetings": 1,
+    "away_wins": 1,
+    "home_wins": 0,
+    "ties": 0,
+    "last": {
+     "season": 1979,
+     "winner": "Indiana",
+     "score": "38-37",
+     "bowl": "Holiday Bowl"
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Peach Bowl (CFP Semifinal)",
+     "opponent": "Oregon",
+     "result": "W",
+     "score": "56-22"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Pop-Tarts Bowl",
+     "opponent": "Georgia Tech",
+     "result": "W",
+     "score": "25-21"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874296": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Hank Brown",
+     "line": "1,815 yds, 11 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "L.J. Phillips Jr.",
+     "line": "596 yds, 1 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Tony Diaz",
+     "line": "649 yds, 3 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "George MacIntyre",
+     "line": "1,206 yds, 5 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "DeSean Bishop",
+     "line": "1,215 yds, 13 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Mike Matthews",
+     "line": "608 yds, 4 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 28.6,
+    "papg": 11.8
+   },
+   "home": {
+    "games": 12,
+    "ppg": 30.6,
+    "papg": 14.0
+   }
+  },
+  "story": {
+   "blurb": "Tennessee leads the series 3-1, and all four meetings came on neutral fields, most recently a 35-0 Vols win in the Citrus Bowl after the 2023 season. This first-round Playoff game is the first meeting at Neyland Stadium.",
+   "series": {
+    "meetings": 4,
+    "away_wins": 1,
+    "home_wins": 3,
+    "ties": 0,
+    "last": {
+     "season": 2023,
+     "winner": "Tennessee",
+     "score": "35-0",
+     "bowl": "Citrus Bowl"
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "ReliaQuest Bowl",
+     "opponent": "Vanderbilt",
+     "result": "W",
+     "score": "34-27"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Music City Bowl",
+     "opponent": "Illinois",
+     "result": "L",
+     "score": "30-28"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874297": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Maddux Madsen",
+     "line": "2,847 yds, 21 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Dylan Riley",
+     "line": "1,511 yds, 14 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Rasean Jones",
+     "line": "1,150 yds, 8 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Arch Manning",
+     "line": "2,822 yds, 23 TD, 12 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Raleek Brown",
+     "line": "614 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Ryan Wingo",
+     "line": "789 yds, 5 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 13,
+    "ppg": 38.0,
+    "papg": 25.8
+   },
+   "home": {
+    "games": 13,
+    "ppg": 29.2,
+    "papg": 17.0
+   }
+  },
+  "story": {
+   "blurb": "Boise State and Texas meet for the first time, in a first-round Playoff game in Austin. Boise State is 3-1 all-time in the Fiesta Bowl, while Texas closed last season with a 41-27 Citrus Bowl win over Michigan.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "LA Bowl",
+     "opponent": "Washington",
+     "result": "L",
+     "score": "38-10"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Citrus Bowl",
+     "opponent": "Michigan",
+     "result": "W",
+     "score": "41-27"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874298": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Will Hammond",
+     "line": "1,570 yds, 6 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "J'Koby Williams",
+     "line": "1,243 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Kenny Johnson",
+     "line": "888 yds, 7 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Darian Mensah",
+     "line": "3,970 yds, 36 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Mark Fletcher Jr.",
+     "line": "716 yds, 15 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Malachi Toney",
+     "line": "1,179 yds, 13 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 13,
+    "ppg": 37.8,
+    "papg": 24.2
+   },
+   "home": {
+    "games": 13,
+    "ppg": 41.9,
+    "papg": 20.2
+   }
+  },
+  "story": {
+   "blurb": "Texas Tech and Miami meet for the first time since 1990, with Miami leading the series 4-1. Miami reached last season's CFP National Championship before falling 27-21 to Indiana, and Texas Tech returns to Hard Rock Stadium, where it lost to Oregon in last season's Orange Bowl.",
+   "series": {
+    "meetings": 5,
+    "away_wins": 1,
+    "home_wins": 4,
+    "ties": 0,
+    "last": {
+     "season": 1990,
+     "winner": "Miami",
+     "score": "45-10",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Orange Bowl (CFP Quarterfinal)",
+     "opponent": "Oregon",
+     "result": "L",
+     "score": "23-0"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Fiesta Bowl (CFP Semifinal)",
+     "opponent": "Ole Miss",
+     "result": "W",
+     "score": "31-27"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874407": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Malachi Singleton",
+     "line": "2,715 yds, 13 TD, 9 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jaquari Lewis",
+     "line": "692 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Sam Pickett III",
+     "line": "727 yds, 4 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Roman Gagliano",
+     "line": "2,595 yds, 24 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Antonio Martin",
+     "line": "861 yds, 7 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Cam'ron Lacy",
+     "line": "877 yds, 6 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 23.9,
+    "papg": 22.7
+   },
+   "home": {
+    "games": 12,
+    "ppg": 28.8,
+    "papg": 30.8
+   }
+  },
+  "story": {
+   "blurb": "App State and Middle Tennessee have split four meetings, the last a 45-13 App State win in the 2018 New Orleans Bowl. App State won the first Myrtle Beach Bowl in 2020, and Middle Tennessee is in a bowl for the first time since the 2022 season.",
+   "series": {
+    "meetings": 4,
+    "away_wins": 2,
+    "home_wins": 2,
+    "ties": 0,
+    "last": {
+     "season": 2018,
+     "winner": "App State",
+     "score": "45-13",
+     "bowl": "New Orleans Bowl"
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Birmingham Bowl",
+     "opponent": "Georgia Southern",
+     "result": "L",
+     "score": "29-10"
+    },
+    "home": {
+     "season": 2022,
+     "bowl": "Hawaii Bowl",
+     "opponent": "San Diego State",
+     "result": "W",
+     "score": "25-23"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874408": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Broc Lowry",
+     "line": "1,766 yds, 13 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jalen Buckley",
+     "line": "1,098 yds, 14 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Aveion Chenault",
+     "line": "589 yds, 3 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Brad Jackson",
+     "line": "3,018 yds, 26 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Torrance Burgess Jr.",
+     "line": "1,428 yds, 7 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Beau Sparks",
+     "line": "714 yds, 6 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 28.0,
+    "papg": 20.2
+   },
+   "home": {
+    "games": 12,
+    "ppg": 38.1,
+    "papg": 30.2
+   }
+  },
+  "story": {
+   "blurb": "Western Michigan and Texas State meet for the first time in the 30th Famous Idaho Potato Bowl. Texas State is a perfect 3-0 in bowl games, while Western Michigan returns to Boise chasing its first win in this bowl after losses in 2014 and 2018.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Myrtle Beach Bowl",
+     "opponent": "Kennesaw State",
+     "result": "W",
+     "score": "41-6"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Armed Forces Bowl",
+     "opponent": "Rice",
+     "result": "W",
+     "score": "41-10"
+    }
+   },
+   "facts": [
+    "Texas State's three bowl wins all came in Texas: the First Responder Bowl in 2023 and 2024 and the Armed Forces Bowl in the 2025 season."
+   ]
+  }
+ },
+ "401874409": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Nick Minicucci",
+     "line": "2,795 yds, 23 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jo Silver",
+     "line": "541 yds, 3 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Sean Wilson",
+     "line": "863 yds, 5 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "David McComb",
+     "line": "1,121 yds, 7 TD, 1 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Rodney Nelson",
+     "line": "578 yds, 4 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Maleek Huggins",
+     "line": "629 yds, 2 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 29.4,
+    "papg": 28.0
+   },
+   "home": {
+    "games": 12,
+    "ppg": 27.4,
+    "papg": 23.7
+   }
+  },
+  "story": {
+   "blurb": "Delaware and Miami (Ohio) meet in the inaugural Puerto Rico Bowl. Delaware won its first FBS bowl game in 2025, beating Louisiana 20-13.",
+   "series": null,
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "68 Ventures Bowl",
+     "opponent": "Louisiana",
+     "result": "W",
+     "score": "20-13"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Arizona Bowl",
+     "opponent": "Fresno State",
+     "result": "L",
+     "score": "18-3"
+    }
+   },
+   "facts": [
+    "Miami's bowl streak began with the LendingTree Bowl after the 2019 season, followed by the 2021 Frisco Football Classic, 2022 Bahamas Bowl, 2023 Cure Bowl and the 2024 and 2025 Arizona Bowls."
+   ]
+  }
+ },
+ "401874410": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "John Alan Richter",
+     "line": "3,153 yds, 22 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "CJ Miller",
+     "line": "1,021 yds, 10 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Adjatay Dabbs",
+     "line": "923 yds, 9 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Max Johnson",
+     "line": "3,110 yds, 22 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Weston Bryan",
+     "line": "386 yds, 7 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Alex Taylor",
+     "line": "864 yds, 8 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 13,
+    "ppg": 31.8,
+    "papg": 20.5
+   },
+   "home": {
+    "games": 13,
+    "ppg": 30.8,
+    "papg": 17.0
+   }
+  },
+  "story": {
+   "blurb": "Two conference champions meet in Orlando, with MAC champion Toledo facing Sun Belt champion Georgia Southern. Toledo is bowling for a sixth straight season, and Georgia Southern for a fifth.",
+   "series": null,
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Boca Raton Bowl",
+     "opponent": "Louisville",
+     "result": "L",
+     "score": "27-22"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Birmingham Bowl",
+     "opponent": "Appalachian State",
+     "result": "W",
+     "score": "29-10"
+    }
+   },
+   "facts": [
+    "Georgia Southern has played in the Cure Bowl once before, losing 23-16 to Liberty in 2019."
+   ]
+  }
+ },
+ "401874411": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Cutter Boley",
+     "line": "1,360 yds, 13 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Cardae Mack",
+     "line": "833 yds, 8 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Reed Harris",
+     "line": "1,332 yds, 13 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Demond Williams Jr.",
+     "line": "2,452 yds, 17 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Demond Williams Jr.",
+     "line": "389 yds, 4 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Chris Lawson",
+     "line": "1,057 yds, 6 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 27.5,
+    "papg": 27.6
+   },
+   "home": {
+    "games": 12,
+    "ppg": 26.5,
+    "papg": 21.8
+   }
+  },
+  "story": {
+   "blurb": "Former Pac-12 rivals Arizona State and Washington meet for the first time since 2023 in the 50th Independence Bowl. Washington returns to Shreveport for the first time since beating Tulane 24-12 in 1987, while Arizona State plays in the game for the first time.",
+   "series": null,
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Sun Bowl",
+     "opponent": "Duke",
+     "result": "L",
+     "score": "42-39"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "LA Bowl",
+     "opponent": "Boise State",
+     "result": "W",
+     "score": "38-10"
+    }
+   },
+   "facts": [
+    "Washington beat Arizona State 15-7 in Seattle in their last meeting, in October 2023."
+   ]
+  }
+ },
+ "401874412": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Lunch Winfield",
+     "line": "2,006 yds, 13 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "JJ Garner",
+     "line": "699 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "KeDarius Wade",
+     "line": "432 yds, 3 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Caden Creel",
+     "line": "2,852 yds, 19 TD, 9 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Caden Creel",
+     "line": "1,003 yds, 11 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Deondre Johnson",
+     "line": "724 yds, 5 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 32.4,
+    "papg": 23.2
+   },
+   "home": {
+    "games": 13,
+    "ppg": 27.6,
+    "papg": 19.8
+   }
+  },
+  "story": {
+   "blurb": "It is a New Orleans Bowl rematch. Jacksonville State beat Louisiana 34-31 in overtime in the 2023 game, its first FBS bowl, and the Gamecocks have now reached a bowl in each of their first four FBS seasons. Louisiana makes its eighth postseason trip to New Orleans.",
+   "series": {
+    "meetings": 2,
+    "away_wins": 0,
+    "home_wins": 2,
+    "ties": 0,
+    "last": {
+     "season": 2023,
+     "winner": "Jacksonville State",
+     "score": "34-31",
+     "bowl": "New Orleans Bowl"
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "68 Ventures Bowl",
+     "opponent": "Delaware",
+     "result": "L",
+     "score": "20-13"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Salute to Veterans Bowl",
+     "opponent": "Troy",
+     "result": "W",
+     "score": "17-13"
+    }
+   },
+   "facts": [
+    "Jacksonville State joins Marshall as the only programs to play in a bowl in each of their first four FBS seasons.",
+    "The first meeting was in 2000, a 28-14 Jacksonville State win."
+   ]
+  }
+ },
+ "401874413": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Owen McCown",
+     "line": "2,735 yds, 18 TD, 8 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Will Henderson III",
+     "line": "975 yds, 5 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Mekhi Anderson",
+     "line": "516 yds, 5 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Evan Medders",
+     "line": "491 yds, 5 TD, 1 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Evan Medders",
+     "line": "798 yds, 10 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Adam Hrynciw",
+     "line": "188 yds, 2 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 13,
+    "ppg": 32.2,
+    "papg": 27.8
+   },
+   "home": {
+    "games": 12,
+    "ppg": 29.4,
+    "papg": 20.1
+   }
+  },
+  "story": {
+   "blurb": "UTSA and Air Force meet for the first time in Fort Worth. Air Force makes its eighth Armed Forces Bowl appearance and has won its last five bowl games, while UTSA is in a bowl for the seventh straight season.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "First Responder Bowl",
+     "opponent": "FIU",
+     "result": "W",
+     "score": "57-20"
+    },
+    "home": {
+     "season": 2023,
+     "bowl": "Armed Forces Bowl",
+     "opponent": "James Madison",
+     "result": "W",
+     "score": "31-21"
+    }
+   },
+   "facts": [
+    "UTSA reached its first bowl, the 2016 New Mexico Bowl, in only its sixth season of play."
+   ]
+  }
+ },
+ "401915245": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Davis Warren",
+     "line": "3,009 yds, 19 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Micah Ford",
+     "line": "1,142 yds, 14 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Caden High",
+     "line": "561 yds, 5 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Braden Atkinson",
+     "line": "3,169 yds, 25 TD, 3 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "AJ Newberry",
+     "line": "551 yds, 4 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Jesse Legree",
+     "line": "1,541 yds, 16 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 25.2,
+    "papg": 35.0
+   },
+   "home": {
+    "games": 12,
+    "ppg": 37.7,
+    "papg": 26.8
+   }
+  },
+  "story": {
+   "blurb": "Stanford and Oregon State have met 90 times but never in a bowl. Oregon State has won the last three meetings, and Stanford returns to the postseason for the first time since 2018, in its first Poinsettia Bowl.",
+   "series": {
+    "meetings": 90,
+    "away_wins": 59,
+    "home_wins": 28,
+    "ties": 3,
+    "last": {
+     "season": 2023,
+     "winner": "Oregon State",
+     "score": "62-17",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2018,
+     "bowl": "Sun Bowl",
+     "opponent": "Pittsburgh",
+     "result": "W",
+     "score": "14-13"
+    },
+    "home": {
+     "season": 2023,
+     "bowl": "Sun Bowl",
+     "opponent": "Notre Dame",
+     "result": "L",
+     "score": "40-8"
+    }
+   },
+   "facts": [
+    "Stanford made a school-record 10 consecutive bowl appearances from 2009 to 2018."
+   ]
+  }
+ },
+ "401874414": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Deshawn Purdie",
+     "line": "2,586 yds, 16 TD, 1 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Kam Davis",
+     "line": "1,014 yds, 14 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Makai Jackson",
+     "line": "853 yds, 8 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Toa Fa'avae",
+     "line": "1,081 yds, 8 TD, 8 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Kiefer Sibley",
+     "line": "857 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Bailen George",
+     "line": "542 yds, 5 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 13,
+    "ppg": 34.0,
+    "papg": 16.0
+   },
+   "home": {
+    "games": 13,
+    "ppg": 32.6,
+    "papg": 14.0
+   }
+  },
+  "story": {
+   "blurb": "Liberty meets New Mexico, fresh off the Lobos' first Mountain West championship, with both programs making their Frisco Bowl debut.",
+   "series": null,
+   "bowls": {
+    "away": {
+     "season": 2024,
+     "bowl": "Bahamas Bowl",
+     "opponent": "Buffalo",
+     "result": "L",
+     "score": "26-7"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Rate Bowl",
+     "opponent": "Minnesota",
+     "result": "L",
+     "score": "20-17"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874415": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Tyler Hughes",
+     "line": "1,238 yds, 6 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Tyler Hughes",
+     "line": "676 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Kyle Frendt",
+     "line": "453 yds, 3 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Trace Johnson",
+     "line": "1,527 yds, 9 TD, 10 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Johnnie Daniels",
+     "line": "604 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Destyn Hill",
+     "line": "580 yds, 4 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 20.9,
+    "papg": 20.9
+   },
+   "home": {
+    "games": 12,
+    "ppg": 21.8,
+    "papg": 28.2
+   }
+  },
+  "story": {
+   "blurb": "Wyoming and Tulane meet for the first time, in Albuquerque. The Cowboys already have a tie to the Green Wave: their 1968 Sugar Bowl, a 20-13 loss to LSU, was played at Tulane Stadium. Tulane makes its first New Mexico Bowl appearance.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2023,
+     "bowl": "Arizona Bowl",
+     "opponent": "Toledo",
+     "result": "W",
+     "score": "16-15"
+    },
+    "home": {
+     "season": 2024,
+     "bowl": "Gasparilla Bowl",
+     "opponent": "Florida",
+     "result": "L",
+     "score": "33-8"
+    }
+   },
+   "facts": [
+    "Wyoming is 1-1 in the New Mexico Bowl, beating Fresno State 35-28 in double overtime in 2009 and losing 37-15 to Temple in 2011."
+   ]
+  }
+ },
+ "401874416": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Stone Saunders",
+     "line": "1,206 yds, 4 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Javion Kinnard",
+     "line": "930 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Jaylon Hawkins",
+     "line": "560 yds, 4 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Jackson Arnold",
+     "line": "2,370 yds, 20 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jai'Den Thomas",
+     "line": "858 yds, 8 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Kayden McGee",
+     "line": "609 yds, 7 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 13,
+    "ppg": 24.7,
+    "papg": 30.0
+   },
+   "home": {
+    "games": 12,
+    "ppg": 26.2,
+    "papg": 23.7
+   }
+  },
+  "story": {
+   "blurb": "Former Mountain West rivals renew a series San Diego State leads 22-11, though UNLV won the last meeting 41-20 in 2024. It is the Aztecs' third Hawaii Bowl and the Rebels' first, as UNLV makes a school-record fourth straight bowl trip.",
+   "series": {
+    "meetings": 33,
+    "away_wins": 22,
+    "home_wins": 11,
+    "ties": 0,
+    "last": {
+     "season": 2024,
+     "winner": "UNLV",
+     "score": "41-20",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "New Mexico Bowl",
+     "opponent": "North Texas",
+     "result": "L",
+     "score": "49-47"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Frisco Bowl",
+     "opponent": "Ohio",
+     "result": "L",
+     "score": "17-10"
+    }
+   },
+   "facts": [
+    "San Diego State is 1-1 in the Hawaii Bowl, beating Cincinnati 42-7 in 2015 and losing 25-23 to Middle Tennessee in 2022."
+   ]
+  }
+ },
+ "401874417": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Beau Pribula",
+     "line": "2,135 yds, 19 TD, 3 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jekail Middlebrook",
+     "line": "597 yds, 4 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Da'Shawn Martin",
+     "line": "508 yds, 8 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Aidan Chiles",
+     "line": "1,898 yds, 13 TD, 1 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Caleb Komolafe",
+     "line": "933 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Griffin Wilde",
+     "line": "956 yds, 6 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 28.9,
+    "papg": 21.0
+   },
+   "home": {
+    "games": 12,
+    "ppg": 28.8,
+    "papg": 19.9
+   }
+  },
+  "story": {
+   "blurb": "Virginia and Northwestern have never met, so Yankee Stadium hosts the first chapter. Northwestern returns to the Pinstripe Bowl, where it beat Pitt in 2016, and brings a six-game bowl winning streak. Virginia makes its first Pinstripe Bowl appearance.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Gator Bowl",
+     "opponent": "Missouri",
+     "result": "W",
+     "score": "13-7"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "GameAbove Sports Bowl",
+     "opponent": "Central Michigan",
+     "result": "W",
+     "score": "34-7"
+    }
+   },
+   "facts": [
+    "Northwestern beat Pitt 31-24 in the 2016 Pinstripe Bowl, its only previous game at Yankee Stadium.",
+    "Northwestern has won six straight bowl games, starting with that 2016 Pinstripe Bowl."
+   ]
+  }
+ },
+ "401874418": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Camden Coleman",
+     "line": "1,882 yds, 17 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "George Pettaway",
+     "line": "824 yds, 8 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Corey Scott",
+     "line": "630 yds, 6 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Mason Heintschel",
+     "line": "1,304 yds, 14 TD, 1 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Damon Ferguson Jr.",
+     "line": "740 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Cataurus Hicks",
+     "line": "760 yds, 6 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 41.2,
+    "papg": 20.8
+   },
+   "home": {
+    "games": 12,
+    "ppg": 27.0,
+    "papg": 23.1
+   }
+  },
+  "story": {
+   "blurb": "James Madison and Pitt meet for the first time, at Fenway Park. It is only the third bowl game in James Madison's history.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2024,
+     "bowl": "Boca Raton Bowl",
+     "opponent": "Western Kentucky",
+     "result": "W",
+     "score": "27-17"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Military Bowl",
+     "opponent": "East Carolina",
+     "result": "L",
+     "score": "23-17"
+    }
+   },
+   "facts": [
+    "James Madison's only bowl win came in the 2024 Boca Raton Bowl, 27-17 over Western Kentucky."
+   ]
+  }
+ },
+ "401874419": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Katin Houser",
+     "line": "2,449 yds, 20 TD, 10 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Aidan Laughery",
+     "line": "769 yds, 2 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Collin Dixon",
+     "line": "1,179 yds, 14 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Billy Edwards Jr.",
+     "line": "2,247 yds, 18 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Benjamin Hall",
+     "line": "514 yds, 4 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Jordan Shipp",
+     "line": "1,010 yds, 6 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 25.3,
+    "papg": 24.5
+   },
+   "home": {
+    "games": 12,
+    "ppg": 26.4,
+    "papg": 22.3
+   }
+  },
+  "story": {
+   "blurb": "North Carolina has won all four meetings with Illinois, most recently in 2016. Illinois arrives having won its last two bowl games, while the Tar Heels chase their first bowl win since the 2019 Military Bowl.",
+   "series": {
+    "meetings": 4,
+    "away_wins": 0,
+    "home_wins": 4,
+    "ties": 0,
+    "last": {
+     "season": 2016,
+     "winner": "North Carolina",
+     "score": "48-23",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Music City Bowl",
+     "opponent": "Tennessee",
+     "result": "W",
+     "score": "30-28"
+    },
+    "home": {
+     "season": 2024,
+     "bowl": "Fenway Bowl",
+     "opponent": "UConn",
+     "result": "L",
+     "score": "27-14"
+    }
+   },
+   "facts": [
+    "North Carolina won the 2015 and 2016 meetings by the same 48 points, 48-14 at home and 48-23 at Illinois."
+   ]
+  }
+ },
+ "401874420": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Carlos Del Rio-Wilson",
+     "line": "1,495 yds, 9 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jo'Shon Barbie",
+     "line": "534 yds, 4 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Xayvion Turner-Bradshaw",
+     "line": "483 yds, 5 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Jadyn Glasser",
+     "line": "992 yds, 7 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Angel Flores",
+     "line": "618 yds, 4 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Langston Lewis",
+     "line": "379 yds, 2 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 22.7,
+    "papg": 29.2
+   },
+   "home": {
+    "games": 12,
+    "ppg": 20.3,
+    "papg": 22.6
+   }
+  },
+  "story": {
+   "blurb": "Marshall and Central Michigan meet for the first time since 2002, with Marshall leading the series 4-2. Both have won this Mobile bowl before, back when it was the GMAC Bowl.",
+   "series": {
+    "meetings": 6,
+    "away_wins": 4,
+    "home_wins": 2,
+    "ties": 0,
+    "last": {
+     "season": 2002,
+     "winner": "Marshall",
+     "score": "23-18",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2023,
+     "bowl": "Frisco Bowl",
+     "opponent": "UTSA",
+     "result": "L",
+     "score": "35-17"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "GameAbove Sports Bowl",
+     "opponent": "Northwestern",
+     "result": "L",
+     "score": "34-7"
+    }
+   },
+   "facts": [
+    "Marshall won this game twice as the GMAC Bowl, beating East Carolina 64-61 in double overtime in 2001 and Louisville 38-15 in 2002.",
+    "Central Michigan won the GMAC Bowl to cap the 2009 season, 44-41 in double overtime over Troy."
+   ]
+  }
+ },
+ "401874422": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Drake Lindsey",
+     "line": "2,310 yds, 15 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "TJ Thomas",
+     "line": "473 yds, 1 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Javon Tracy",
+     "line": "593 yds, 3 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Alonza Barnett III",
+     "line": "1,354 yds, 10 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Duke Watson",
+     "line": "717 yds, 3 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Josh Derry",
+     "line": "947 yds, 9 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 21.8,
+    "papg": 23.8
+   },
+   "home": {
+    "games": 12,
+    "ppg": 30.0,
+    "papg": 27.0
+   }
+  },
+  "story": {
+   "blurb": "Minnesota and UCF meet for the first time. The Gophers have won nine straight bowl games, dating to the 2015 Quick Lane Bowl. UCF has played two previous bowl games in Arizona, both Fiesta Bowls.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Rate Bowl",
+     "opponent": "New Mexico",
+     "result": "W",
+     "score": "20-17"
+    },
+    "home": {
+     "season": 2023,
+     "bowl": "Gasparilla Bowl",
+     "opponent": "Georgia Tech",
+     "result": "L",
+     "score": "30-17"
+    }
+   },
+   "facts": [
+    "UCF beat Baylor 52-42 in the Fiesta Bowl to cap the 2013 season."
+   ]
+  }
+ },
+ "401874423": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Cale Hellums",
+     "line": "574 yds, 4 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Cale Hellums",
+     "line": "1,071 yds, 20 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Brady Anderson",
+     "line": "172 yds"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Ethan Grunkemeyer",
+     "line": "3,090 yds, 23 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jeffrey Overton Jr.",
+     "line": "935 yds, 7 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Que'Sean Brown",
+     "line": "939 yds, 6 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 11,
+    "ppg": 30.1,
+    "papg": 23.2
+   },
+   "home": {
+    "games": 12,
+    "ppg": 30.2,
+    "papg": 26.7
+   }
+  },
+  "story": {
+   "blurb": "Army and Virginia Tech meet for the first time since 1962, with Army winning five of the six previous games. Army makes its first Military Bowl appearance, while Virginia Tech has won two of its three trips to this game.",
+   "series": {
+    "meetings": 6,
+    "away_wins": 5,
+    "home_wins": 1,
+    "ties": 0,
+    "last": {
+     "season": 1962,
+     "winner": "Army",
+     "score": "20-12",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Fenway Bowl",
+     "opponent": "UConn",
+     "result": "W",
+     "score": "41-16"
+    },
+    "home": {
+     "season": 2024,
+     "bowl": "Duke's Mayo Bowl",
+     "opponent": "Minnesota",
+     "result": "L",
+     "score": "24-10"
+    }
+   },
+   "facts": [
+    "Virginia Tech is 2-1 in the Military Bowl: wins over Cincinnati in 2014 and Tulane in 2023, and a loss to Cincinnati in 2018."
+   ]
+  }
+ },
+ "401915453": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Walker Eget",
+     "line": "2,243 yds, 11 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Nate Sheppard",
+     "line": "1,508 yds, 21 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Nate Sheppard",
+     "line": "477 yds, 4 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Noah Fifita",
+     "line": "3,705 yds, 29 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Kedrick Reescano",
+     "line": "433 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Isaiah Mizell",
+     "line": "1,033 yds, 10 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 28.2,
+    "papg": 17.0
+   },
+   "home": {
+    "games": 12,
+    "ppg": 35.3,
+    "papg": 22.3
+   }
+  },
+  "story": {
+   "blurb": "Duke and Arizona have never met in football, so San Diego hosts a first. Arizona returns to the Holiday Bowl for a second straight year, while Duke makes its first appearance in the game.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Sun Bowl",
+     "opponent": "Arizona State",
+     "result": "W",
+     "score": "42-39"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Holiday Bowl",
+     "opponent": "SMU",
+     "result": "L",
+     "score": "24-19"
+    }
+   },
+   "facts": [
+    "Arizona's only Holiday Bowl win came against Nebraska in the 1998 game, 23-20."
+   ]
+  }
+ },
+ "401874424": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Emory Williams",
+     "line": "1,240 yds, 9 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "TJ Engleman Jr.",
+     "line": "855 yds, 5 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Landon Sides",
+     "line": "535 yds, 6 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "LaNorris Sellers",
+     "line": "2,312 yds, 18 TD, 8 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "LaNorris Sellers",
+     "line": "777 yds, 8 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Mazeo Bennett Jr.",
+     "line": "604 yds, 5 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 21.2,
+    "papg": 22.8
+   },
+   "home": {
+    "games": 12,
+    "ppg": 28.4,
+    "papg": 25.0
+   }
+  },
+  "story": {
+   "blurb": "South Carolina leads the series 15-5 and has won the last five meetings, most recently 20-17 at East Carolina in 2021. The Pirates arrive as back-to-back Military Bowl champions.",
+   "series": {
+    "meetings": 20,
+    "away_wins": 5,
+    "home_wins": 15,
+    "ties": 0,
+    "last": {
+     "season": 2021,
+     "winner": "South Carolina",
+     "score": "20-17",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Military Bowl",
+     "opponent": "Pittsburgh",
+     "result": "W",
+     "score": "23-17"
+    },
+    "home": {
+     "season": 2024,
+     "bowl": "Citrus Bowl",
+     "opponent": "Illinois",
+     "result": "L",
+     "score": "21-17"
+    }
+   },
+   "facts": [
+    "South Carolina beat East Carolina five straight times from 2011 to 2021, the first of them 56-37 in Charlotte."
+   ]
+  }
+ },
+ "401874425": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Drew Mestemaker",
+     "line": "3,926 yds, 34 TD, 11 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Caleb Hawkins",
+     "line": "1,339 yds, 10 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Justin Bowick",
+     "line": "1,002 yds, 10 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Tait Reynolds",
+     "line": "1,449 yds, 3 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Gideon Davidson",
+     "line": "547 yds, 5 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Bryant Wesco Jr.",
+     "line": "573 yds, 1 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 41.8,
+    "papg": 30.9
+   },
+   "home": {
+    "games": 12,
+    "ppg": 20.9,
+    "papg": 19.4
+   }
+  },
+  "story": {
+   "blurb": "Oklahoma State and Clemson meet for the first time. Both know this Orlando bowl well: the Cowboys won it after the 2017 and 2020 seasons, and Clemson is 3-1 in the game across its many names.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2023,
+     "bowl": "Texas Bowl",
+     "opponent": "Texas A&M",
+     "result": "W",
+     "score": "31-23"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Pinstripe Bowl",
+     "opponent": "Penn State",
+     "result": "L",
+     "score": "22-10"
+    }
+   },
+   "facts": [
+    "Oklahoma State beat Virginia Tech 30-21 in the 2017 Camping World Bowl and Miami 37-34 in the 2020 Cheez-It Bowl, both earlier names of this game."
+   ]
+  }
+ },
+ "401874426": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Conner Weigman",
+     "line": "2,552 yds, 25 TD, 3 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Makhi Hughes",
+     "line": "963 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Amare Thomas",
+     "line": "932 yds, 10 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Dylan Raiola",
+     "line": "2,143 yds, 17 TD, 2 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Dierre Hill Jr.",
+     "line": "589 yds, 5 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Dakorien Moore",
+     "line": "824 yds, 9 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 34.6,
+    "papg": 24.3
+   },
+   "home": {
+    "games": 12,
+    "ppg": 34.2,
+    "papg": 20.5
+   }
+  },
+  "story": {
+   "blurb": "Oregon has won all three meetings with Houston, but the teams have not played since 2007. Houston comes in off a Texas Bowl win over LSU, and Oregon makes its fourth Alamo Bowl appearance.",
+   "series": {
+    "meetings": 3,
+    "away_wins": 0,
+    "home_wins": 3,
+    "ties": 0,
+    "last": {
+     "season": 2007,
+     "winner": "Oregon",
+     "score": "48-27",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Texas Bowl",
+     "opponent": "LSU",
+     "result": "W",
+     "score": "38-35"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Peach Bowl (CFP Semifinal)",
+     "opponent": "Indiana",
+     "result": "L",
+     "score": "56-22"
+    }
+   },
+   "facts": [
+    "Oregon is 1-2 in the Alamo Bowl, beating Texas after the 2013 season and losing to TCU and Oklahoma."
+   ]
+  }
+ },
+ "401874427": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Lincoln Kienholz",
+     "line": "2,889 yds, 21 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Isaac Brown",
+     "line": "834 yds, 8 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Tre Richardson",
+     "line": "855 yds, 6 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Byrum Brown",
+     "line": "2,169 yds, 16 TD, 9 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Byrum Brown",
+     "line": "771 yds, 11 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Keshaun Singleton",
+     "line": "827 yds, 8 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 37.2,
+    "papg": 23.4
+   },
+   "home": {
+    "games": 12,
+    "ppg": 29.1,
+    "papg": 23.8
+   }
+  },
+  "story": {
+   "blurb": "Auburn returns to the Gator Bowl for the first time since the 1974 season, making its seventh trip to Jacksonville. Louisville has won two straight bowl games. The Tigers won both previous meetings, 16-3 in 1974 and 31-24 to open the 2015 season.",
+   "series": {
+    "meetings": 2,
+    "away_wins": 0,
+    "home_wins": 2,
+    "ties": 0,
+    "last": {
+     "season": 2015,
+     "winner": "Auburn",
+     "score": "31-24",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Boca Raton Bowl",
+     "opponent": "Toledo",
+     "result": "W",
+     "score": "27-22"
+    },
+    "home": {
+     "season": 2023,
+     "bowl": "Music City Bowl",
+     "opponent": "Maryland",
+     "result": "L",
+     "score": "31-13"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874428": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Rocco Becht",
+     "line": "2,635 yds, 21 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Carson Hansen",
+     "line": "619 yds, 7 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Chase Sowell",
+     "line": "799 yds, 6 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Kenny Minchey",
+     "line": "2,572 yds, 16 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "CJ Baxter",
+     "line": "610 yds, 8 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Kenny Darby",
+     "line": "783 yds, 3 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 29.4,
+    "papg": 19.9
+   },
+   "home": {
+    "games": 12,
+    "ppg": 26.8,
+    "papg": 25.2
+   }
+  },
+  "story": {
+   "blurb": "Penn State and Kentucky have split six meetings 3-3, with one bowl win apiece. Kentucky took the last one, 27-24 in the Citrus Bowl after the 2018 season. The Wildcats are back in a bowl for the first time since the 2023 season.",
+   "series": {
+    "meetings": 6,
+    "away_wins": 3,
+    "home_wins": 3,
+    "ties": 0,
+    "last": {
+     "season": 2018,
+     "winner": "Kentucky",
+     "score": "27-24",
+     "bowl": "Citrus Bowl"
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Pinstripe Bowl",
+     "opponent": "Clemson",
+     "result": "W",
+     "score": "22-10"
+    },
+    "home": {
+     "season": 2023,
+     "bowl": "Gator Bowl",
+     "opponent": "Clemson",
+     "result": "L",
+     "score": "38-35"
+    }
+   },
+   "facts": [
+    "Penn State beat Kentucky 26-14 in the Outback Bowl after the 1998 season."
+   ]
+  }
+ },
+ "401874429": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Aaron Philo",
+     "line": "1,854 yds, 9 TD, 5 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jadan Baugh",
+     "line": "1,057 yds, 17 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Dallas Wilson",
+     "line": "528 yds, 3 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Anthony Colandrea",
+     "line": "2,650 yds, 21 TD, 8 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jamal Rule",
+     "line": "811 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Kwazi Gilmer",
+     "line": "680 yds, 8 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 31.1,
+    "papg": 24.9
+   },
+   "home": {
+    "games": 12,
+    "ppg": 28.4,
+    "papg": 17.3
+   }
+  },
+  "story": {
+   "blurb": "Every Florida-Nebraska meeting has come in a bowl, and Nebraska has won both. The Huskers took the Sugar Bowl 13-10 after the 1974 season, then beat the Gators 62-24 in the Fiesta Bowl to win the national title after the 1995 season.",
+   "series": {
+    "meetings": 2,
+    "away_wins": 0,
+    "home_wins": 2,
+    "ties": 0,
+    "last": {
+     "season": 1995,
+     "winner": "Nebraska",
+     "score": "62-24",
+     "bowl": "Fiesta Bowl"
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2024,
+     "bowl": "Gasparilla Bowl",
+     "opponent": "Tulane",
+     "result": "W",
+     "score": "33-8"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Las Vegas Bowl",
+     "opponent": "Utah",
+     "result": "L",
+     "score": "44-22"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874396": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Kevin Jennings",
+     "line": "3,514 yds, 28 TD, 8 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Kendrick Raphael",
+     "line": "954 yds, 10 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Yamir Knight",
+     "line": "900 yds, 6 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Ty Dieffenbach",
+     "line": "1,771 yds, 10 TD, 8 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Wayne Knight",
+     "line": "1,006 yds, 14 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Semaj Morgan",
+     "line": "751 yds, 4 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 31.4,
+    "papg": 26.2
+   },
+   "home": {
+    "games": 13,
+    "ppg": 28.5,
+    "papg": 18.1
+   }
+  },
+  "story": {
+   "blurb": "SMU and UCLA meet for the first time since 1994, when the Bruins won 17-10 at the Rose Bowl. SMU won the first four meetings, all between 1935 and 1947. The Mustangs won their last bowl game, beating Arizona 24-19 in the Holiday Bowl.",
+   "series": {
+    "meetings": 5,
+    "away_wins": 4,
+    "home_wins": 1,
+    "ties": 0,
+    "last": {
+     "season": 1994,
+     "winner": "UCLA",
+     "score": "17-10",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Holiday Bowl",
+     "opponent": "Arizona",
+     "result": "W",
+     "score": "24-19"
+    },
+    "home": {
+     "season": 2023,
+     "bowl": "LA Bowl",
+     "opponent": "Boise State",
+     "result": "W",
+     "score": "35-22"
+    }
+   },
+   "facts": [
+    "SMU's Holiday Bowl win over Arizona was its first bowl win since the 2012 Hawaii Bowl."
+   ]
+  }
+ },
+ "401874430": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Jayden Maiava",
+     "line": "3,251 yds, 25 TD, 9 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "King Miller",
+     "line": "846 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Trent Mosley",
+     "line": "758 yds, 8 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Trinidad Chambliss",
+     "line": "3,090 yds, 26 TD, 9 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Kewan Lacy",
+     "line": "388 yds, 5 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Deuce Alexander",
+     "line": "854 yds, 7 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 32.1,
+    "papg": 23.0
+   },
+   "home": {
+    "games": 12,
+    "ppg": 35.1,
+    "papg": 24.3
+   }
+  },
+  "story": {
+   "blurb": "USC and Ole Miss meet for the first time. The Trojans are 2-1 in the Las Vegas Bowl, while the Rebels make their first trip to the game. Ole Miss reached the College Football Playoff semifinals last season, falling 31-27 to Miami in the Fiesta Bowl.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Alamo Bowl",
+     "opponent": "TCU",
+     "result": "L",
+     "score": "30-27"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Fiesta Bowl",
+     "opponent": "Miami",
+     "result": "L",
+     "score": "31-27"
+    }
+   },
+   "facts": [
+    "USC beat Texas A&M 35-31 in its last Las Vegas Bowl trip, after the 2024 season."
+   ]
+  }
+ },
+ "401874431": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "DJ Lagway",
+     "line": "2,561 yds, 17 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Caden Knighten",
+     "line": "514 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Gavin Freeman",
+     "line": "991 yds, 3 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Austin Simmons",
+     "line": "3,078 yds, 28 TD, 6 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jamal Roberts",
+     "line": "1,212 yds, 9 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Cayden Lee",
+     "line": "1,070 yds, 5 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 27.6,
+    "papg": 19.2
+   },
+   "home": {
+    "games": 12,
+    "ppg": 29.3,
+    "papg": 23.1
+   }
+  },
+  "story": {
+   "blurb": "Baylor and Missouri meet for the first time since 2011. Missouri leads the series 10-4, but Baylor won the last two meetings, in 2009 and 2011, the second a 42-39 shootout in Waco.",
+   "series": {
+    "meetings": 14,
+    "away_wins": 4,
+    "home_wins": 10,
+    "ties": 0,
+    "last": {
+     "season": 2011,
+     "winner": "Baylor",
+     "score": "42-39",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2024,
+     "bowl": "Texas Bowl",
+     "opponent": "LSU",
+     "result": "L",
+     "score": "44-31"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Gator Bowl",
+     "opponent": "Virginia",
+     "result": "L",
+     "score": "13-7"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874432": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "John Mateer",
+     "line": "2,680 yds, 19 TD, 10 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Lloyd Avant",
+     "line": "507 yds, 2 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Isaiah Sategna III",
+     "line": "770 yds, 5 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Colton Joseph",
+     "line": "1,699 yds, 12 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Colton Joseph",
+     "line": "659 yds, 8 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Tyrell Henry",
+     "line": "466 yds, 2 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 23.8,
+    "papg": 19.0
+   },
+   "home": {
+    "games": 12,
+    "ppg": 25.9,
+    "papg": 15.5
+   }
+  },
+  "story": {
+   "blurb": "Oklahoma and Wisconsin meet for the first time since 1970. The Sooners won both earlier games, 48-21 in Madison in 1969 and 21-7 in Norman in 1970. Wisconsin returns to Orlando's bowl for the first time since the 2013 season.",
+   "series": {
+    "meetings": 2,
+    "away_wins": 2,
+    "home_wins": 0,
+    "ties": 0,
+    "last": {
+     "season": 1970,
+     "winner": "Oklahoma",
+     "score": "21-7",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2024,
+     "bowl": "Armed Forces Bowl",
+     "opponent": "Navy",
+     "result": "L",
+     "score": "21-20"
+    },
+    "home": {
+     "season": 2023,
+     "bowl": "ReliaQuest Bowl",
+     "opponent": "LSU",
+     "result": "L",
+     "score": "35-31"
+    }
+   },
+   "facts": []
+  }
+ },
+ "401874433": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Marcus Stokes",
+     "line": "3,307 yds, 30 TD, 9 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Jaylin Carter",
+     "line": "1,370 yds, 17 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Jermane Hayes",
+     "line": "650 yds, 5 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Blake Baker",
+     "line": "2,418 yds, 22 TD, 4 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Andrew Burnette",
+     "line": "450 yds, 4 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Jalen Mickens",
+     "line": "894 yds, 6 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 37.9,
+    "papg": 27.2
+   },
+   "home": {
+    "games": 13,
+    "ppg": 33.3,
+    "papg": 23.1
+   }
+  },
+  "story": {
+   "blurb": "Memphis and Louisiana Tech meet for the first time since 1959, with the series tied 5-5. Louisiana Tech won that last meeting 10-8 in Ruston. The Bulldogs are in a bowl for a third straight season.",
+   "series": {
+    "meetings": 10,
+    "away_wins": 5,
+    "home_wins": 5,
+    "ties": 0,
+    "last": {
+     "season": 1959,
+     "winner": "Louisiana Tech",
+     "score": "10-8",
+     "bowl": null
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Gasparilla Bowl",
+     "opponent": "NC State",
+     "result": "L",
+     "score": "31-7"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Independence Bowl",
+     "opponent": "Coastal Carolina",
+     "result": "W",
+     "score": "23-14"
+    }
+   },
+   "facts": [
+    "Memphis beat Utah State 38-10 in its only previous First Responder Bowl, after the 2022 season."
+   ]
+  }
+ },
+ "401923399": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Nick Poulos",
+     "line": "1,366 yds, 9 TD, 2 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Duncan Brune",
+     "line": "583 yds, 6 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Riley Neer",
+     "line": "745 yds, 7 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Nathan Hayes",
+     "line": "2,268 yds, 19 TD, 10 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "DJ Scott",
+     "line": "571 yds, 8 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Jackson Williams",
+     "line": "845 yds, 3 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 29.0,
+    "papg": 24.2
+   },
+   "home": {
+    "games": 13,
+    "ppg": 28.5,
+    "papg": 15.8
+   }
+  },
+  "story": {
+   "blurb": "North Dakota State plays its first FBS bowl game after joining the Mountain West this season. Ohio has won seven straight bowl games. The schools have never met.",
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
+   "bowls": {
+    "away": {
+     "season": 2025,
+     "bowl": "Frisco Bowl",
+     "opponent": "UNLV",
+     "result": "W",
+     "score": "17-10"
+    },
+    "home": {
+     "label": "No FBS bowl yet"
+    }
+   },
+   "facts": [
+    "Ohio beat Wyoming 30-27 in overtime in its only previous Arizona Bowl, after the 2022 season."
+   ]
+  }
+ },
+ "401874395": {
+  "leaders": {
+   "away": [
+    {
+     "kind": "Passing",
+     "name": "Jaylen Raynor",
+     "line": "2,239 yds, 14 TD, 7 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Aiden Flora",
+     "line": "1,714 yds, 17 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Jamal Polite Jr.",
+     "line": "424 yds, 2 TD"
+    }
+   ],
+   "home": [
+    {
+     "kind": "Passing",
+     "name": "Sam Leavitt",
+     "line": "3,250 yds, 21 TD, 12 INT"
+    },
+    {
+     "kind": "Rushing",
+     "name": "Dilin Jones",
+     "line": "1,073 yds, 10 TD"
+    },
+    {
+     "kind": "Receiving",
+     "name": "Jackson Harris",
+     "line": "925 yds, 9 TD"
+    }
+   ]
+  },
+  "tape": {
+   "away": {
+    "games": 12,
+    "ppg": 29.9,
+    "papg": 28.4
+   },
+   "home": {
+    "games": 12,
+    "ppg": 32.8,
+    "papg": 18.2
+   }
+  },
+  "story": {
+   "blurb": "Iowa State and LSU meet for the first time since the 1971 Sun Bowl, which LSU won 33-15. LSU is 0-2 in the Liberty Bowl, while Iowa State makes its fifth appearance in the game.",
+   "series": {
+    "meetings": 1,
+    "away_wins": 0,
+    "home_wins": 1,
+    "ties": 0,
+    "last": {
+     "season": 1971,
+     "winner": "LSU",
+     "score": "33-15",
+     "bowl": "Sun Bowl"
+    }
+   },
+   "bowls": {
+    "away": {
+     "season": 2024,
+     "bowl": "Pop-Tarts Bowl",
+     "opponent": "Miami",
+     "result": "W",
+     "score": "42-41"
+    },
+    "home": {
+     "season": 2025,
+     "bowl": "Texas Bowl",
+     "opponent": "Houston",
+     "result": "L",
+     "score": "38-35"
+    }
+   },
+   "facts": [
+    "LSU lost its two earlier Liberty Bowls, 20-15 to Missouri after the 1978 season and 21-7 to Baylor after the 1985 season."
+   ]
+  }
+ }
+}

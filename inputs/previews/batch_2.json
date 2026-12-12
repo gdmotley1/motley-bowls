@@ -1,0 +1,939 @@
+[
+  {
+    "id": "401874408",
+    "away": "Western Michigan",
+    "home": "Texas State",
+    "blurb": "Western Michigan and Texas State meet for the first time in the 30th Famous Idaho Potato Bowl. Texas State is a perfect 3-0 in bowl games, while Western Michigan returns to Boise chasing its first win in this bowl after losses in 2014 and 2018.",
+    "blurb_claims": [
+      {
+        "claim": "First meeting between Western Michigan and Texas State",
+        "sources": [
+          "https://txst.com/news/2026/12/6/football-bowl-bound-bobcats-to-face-western-michigan-in-famous-idaho-potato-bowl.aspx",
+          "https://wmubroncos.com/news/2026/12/6/football-broncos-to-meet-texas-state-in-30th-edition-of-the-famous-idaho-potato-bowl-on-dec-21.aspx"
+        ]
+      },
+      {
+        "claim": "This is the 30th Famous Idaho Potato Bowl",
+        "sources": [
+          "https://idahonews.com/sports/college-sports/texas-state-faces-western-michigan-dec-21-in-boises-30th-famous-idaho-potato-bowl",
+          "https://wmubroncos.com/news/2026/12/6/football-broncos-to-meet-texas-state-in-30th-edition-of-the-famous-idaho-potato-bowl-on-dec-21.aspx"
+        ]
+      },
+      {
+        "claim": "Texas State is 3-0 all-time in bowl games",
+        "sources": [
+          "https://txst.com/news/2026/12/6/football-bowl-bound-bobcats-to-face-western-michigan-in-famous-idaho-potato-bowl.aspx",
+          "https://idahonews.com/sports/college-sports/texas-state-faces-western-michigan-dec-21-in-boises-30th-famous-idaho-potato-bowl",
+          "https://en.wikipedia.org/wiki/Texas_State_Bobcats_football"
+        ]
+      },
+      {
+        "claim": "Western Michigan lost its 2014 and 2018 Famous Idaho Potato Bowl appearances",
+        "sources": [
+          "https://txst.com/news/2026/12/6/football-bowl-bound-bobcats-to-face-western-michigan-in-famous-idaho-potato-bowl.aspx",
+          "https://idahonews.com/sports/college-sports/texas-state-faces-western-michigan-dec-21-in-boises-30th-famous-idaho-potato-bowl",
+          "https://en.wikipedia.org/wiki/Western_Michigan_Broncos_football"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://txst.com/news/2026/12/6/football-bowl-bound-bobcats-to-face-western-michigan-in-famous-idaho-potato-bowl.aspx",
+        "https://wmubroncos.com/news/2026/12/6/football-broncos-to-meet-texas-state-in-30th-edition-of-the-famous-idaho-potato-bowl-on-dec-21.aspx"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 3,
+        "l": 10,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Myrtle Beach Bowl",
+          "opponent": "Kennesaw State",
+          "result": "W",
+          "score": "41-6"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Western_Michigan_Broncos_football",
+          "https://idahonews.com/sports/college-sports/texas-state-faces-western-michigan-dec-21-in-boises-30th-famous-idaho-potato-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2711/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 3,
+        "l": 0,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Armed Forces Bowl",
+          "opponent": "Rice",
+          "result": "W",
+          "score": "41-10"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Texas_State_Bobcats_football",
+          "https://txst.com/news/2026/12/6/football-bowl-bound-bobcats-to-face-western-michigan-in-famous-idaho-potato-bowl.aspx",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/326/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Texas State's three bowl wins all came in Texas: the First Responder Bowl in 2023 and 2024 and the Armed Forces Bowl in the 2025 season.",
+        "sources": [
+          "https://wmubroncos.com/news/2026/12/6/football-broncos-to-meet-texas-state-in-30th-edition-of-the-famous-idaho-potato-bowl-on-dec-21.aspx",
+          "https://idahonews.com/sports/college-sports/texas-state-faces-western-michigan-dec-21-in-boises-30th-famous-idaho-potato-bowl",
+          "https://en.wikipedia.org/wiki/Texas_State_Bobcats_football"
+        ]
+      }
+    ],
+    "notes": "ESPN's API shows no meeting 2001-2026; both schools' 2026 bowl releases call this the first meeting. Western Michigan's 3-10 bowl record is from Wikipedia and Idaho News; WMU's release says this is its 14th bowl appearance, which matches 13 prior games."
+  },
+  {
+    "id": "401874409",
+    "away": "Delaware",
+    "home": "Miami (OH)",
+    "blurb": "Delaware and Miami (Ohio) meet in the inaugural Puerto Rico Bowl. Delaware won its first FBS bowl game in 2025, beating Louisiana 20-13.",
+    "blurb_claims": [
+      {
+        "claim": "First meeting between Delaware and Miami (Ohio)",
+        "sources": [
+          "https://fbschedules.com/miami-ohio-delaware-to-play-in-2026-puerto-rico-bowl/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/48/schedule?season=2025"
+        ]
+      },
+      {
+        "claim": "The 2026 Puerto Rico Bowl is the inaugural edition",
+        "sources": [
+          "https://udel.edu/udaily/2026/december/delaware-football-puerto-rico-bowl/",
+          "https://fbschedules.com/miami-ohio-delaware-to-play-in-2026-puerto-rico-bowl/"
+        ]
+      },
+      {
+        "claim": "Delaware won its first FBS bowl game in 2025, 20-13 over Louisiana in the 68 Ventures Bowl",
+        "sources": [
+          "https://www.udel.edu/udaily/2025/december/delaware-football-wins-first-fbs-bowl-game.html",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/48/schedule?season=2025&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Miami's 18th bowl appearance and seventh consecutive full season with a bowl",
+        "sources": [
+          "https://miamiredhawks.com/news/2026/12/2/football-redhawks-to-face-delaware-in-puerto-rico-bowl",
+          "https://local12.com/sports/college-sports/miami-to-face-delaware-in-puerto-rico-bowl",
+          "https://fbschedules.com/miami-ohio-delaware-to-play-in-2026-puerto-rico-bowl/"
+        ]
+      }
+    ],
+    "series": null,
+    "bowls": {
+      "away": {
+        "w": 1,
+        "l": 0,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "68 Ventures Bowl",
+          "opponent": "Louisiana",
+          "result": "W",
+          "score": "20-13"
+        },
+        "sources": [
+          "https://www.udel.edu/udaily/2025/december/delaware-football-wins-first-fbs-bowl-game.html",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/48/schedule?season=2025&seasontype=3",
+          "https://en.wikipedia.org/wiki/Delaware_Fightin%27_Blue_Hens_football"
+        ]
+      },
+      "home": {
+        "w": 9,
+        "l": 8,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Arizona Bowl",
+          "opponent": "Fresno State",
+          "result": "L",
+          "score": "18-3"
+        },
+        "sources": [
+          "https://local12.com/sports/college-sports/miami-to-face-delaware-in-puerto-rico-bowl",
+          "https://fbschedules.com/miami-ohio-delaware-to-play-in-2026-puerto-rico-bowl/",
+          "https://en.wikipedia.org/wiki/Miami_RedHawks_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/193/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Miami's bowl streak began with the LendingTree Bowl after the 2019 season, followed by the 2021 Frisco Football Classic, 2022 Bahamas Bowl, 2023 Cure Bowl and the 2024 and 2025 Arizona Bowls.",
+        "sources": [
+          "https://miamiredhawks.com/news/2026/12/2/football-redhawks-to-face-delaware-in-puerto-rico-bowl",
+          "https://en.wikipedia.org/wiki/Miami_RedHawks_football"
+        ]
+      }
+    ],
+    "notes": "Delaware w/l counts FBS bowls only (1-0). Delaware's own release calls the 2025 game its 'first FBS bowl'; Wikipedia also lists 11 pre-Division I bowls (Cigar, Refrigerator, Boardwalk, etc.) at 8-3, giving 9-3 overall. I found no Delaware statement of an all-time total. First meeting: fbschedules states it and ESPN's API shows no meeting 2001-2026; no second explicit statement for pre-2001 years, so treat the zero as strong but not school-confirmed. Review 2026-12-12 (main session): series cut: one written source plus ESPN from 2001 only; bowl-count clause cut."
+  },
+  {
+    "id": "401874410",
+    "away": "Toledo",
+    "home": "Georgia Southern",
+    "blurb": "Two conference champions meet in Orlando, with MAC champion Toledo facing Sun Belt champion Georgia Southern. Toledo is bowling for a sixth straight season, and Georgia Southern for a fifth.",
+    "blurb_claims": [
+      {
+        "claim": "First meeting between Toledo and Georgia Southern",
+        "sources": [
+          "https://utrockets.com/news/2026/12/6/toledo-football-to-face-georgia-southern-in-staffdna-cure-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2649/schedule?season=2025"
+        ]
+      },
+      {
+        "claim": "Toledo is the MAC champion and Georgia Southern the Sun Belt champion",
+        "sources": [
+          "https://utrockets.com/news/2026/12/6/toledo-football-to-face-georgia-southern-in-staffdna-cure-bowl",
+          "https://www.wsbtv.com/news/local/sun-belt-champion-georgia-southern-selected-cure-bowl/JBF5TBREEZGIZB6RLIXBVIZZHQ/",
+          "https://www.wtoc.com/2026/12/06/georgia-southern-head-orlando-staffdna-cure-bowl/"
+        ]
+      },
+      {
+        "claim": "Toledo's 24th bowl appearance and sixth consecutive",
+        "sources": [
+          "https://utrockets.com/news/2026/12/6/toledo-football-to-face-georgia-southern-in-staffdna-cure-bowl",
+          "https://en.wikipedia.org/wiki/Toledo_Rockets_football"
+        ]
+      },
+      {
+        "claim": "Georgia Southern's fifth consecutive bowl game",
+        "sources": [
+          "https://gseagles.com/news/2026/12/6/football-georgia-southern-selected-for-staffdna-cure-bowl",
+          "https://www.wtoc.com/2026/12/06/georgia-southern-head-orlando-staffdna-cure-bowl/"
+        ]
+      }
+    ],
+    "series": null,
+    "bowls": {
+      "away": {
+        "w": 12,
+        "l": 11,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Boca Raton Bowl",
+          "opponent": "Louisville",
+          "result": "L",
+          "score": "27-22"
+        },
+        "sources": [
+          "https://utrockets.com/news/2026/12/6/toledo-football-to-face-georgia-southern-in-staffdna-cure-bowl",
+          "https://en.wikipedia.org/wiki/Toledo_Rockets_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2649/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 4,
+        "l": 4,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Birmingham Bowl",
+          "opponent": "Appalachian State",
+          "result": "W",
+          "score": "29-10"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Georgia_Southern_Eagles_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/290/schedule?season=2025&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/290/schedule?season=2024&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/290/schedule?season=2023&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/290/schedule?season=2022&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/290/schedule?season=2020&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/290/schedule?season=2019&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/290/schedule?season=2018&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/290/schedule?season=2015&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Georgia Southern has played in the Cure Bowl once before, losing 23-16 to Liberty in 2019.",
+        "sources": [
+          "https://www.wtoc.com/2026/12/06/georgia-southern-head-orlando-staffdna-cure-bowl/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/290/schedule?season=2019&seasontype=3",
+          "https://en.wikipedia.org/wiki/Georgia_Southern_Eagles_football"
+        ]
+      }
+    ],
+    "notes": "Toledo's 2026 release says 12-11, matching Wikipedia. Toledo's own 2025 Boca Raton Bowl release listed 'Bowl Record: 13-9' before that game, which would make it 13-10 now; the difference is the 1984 California Bowl, which UNLV later forfeited (the NCAA does not recognize the forfeit). Used the current 12-11. Georgia Southern 4-4 is from Wikipedia plus ESPN's results for every one of its eight FBS bowls (2015-2025); no school statement of the total found. First meeting: Toledo's release plus ESPN 2001-2026. Review 2026-12-12 (main session): series cut: one written source plus ESPN from 2001 only; bowl count cut."
+  },
+  {
+    "id": "401874411",
+    "away": "Arizona State",
+    "home": "Washington",
+    "blurb": "Former Pac-12 rivals Arizona State and Washington meet for the first time since 2023 in the 50th Independence Bowl. Washington returns to Shreveport for the first time since beating Tulane 24-12 in 1987, while Arizona State plays in the game for the first time.",
+    "blurb_claims": [
+      {
+        "claim": "Arizona State and Washington were Pac-10/Pac-12 rivals and last met in 2023",
+        "sources": [
+          "https://gohuskies.com/news/2026/12/6/football-uw-to-face-asu-in-50th-annual-radiance-technologies-independence-bowl",
+          "https://www.fox13seattle.com/sports/uw-arizona-state-independence-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/9/schedule?season=2023"
+        ]
+      },
+      {
+        "claim": "This is the 50th Independence Bowl",
+        "sources": [
+          "https://gohuskies.com/news/2026/12/6/football-uw-to-face-asu-in-50th-annual-radiance-technologies-independence-bowl",
+          "https://arizonasports.com/ncaa/arizona-state/asu-football/independence-bowl"
+        ]
+      },
+      {
+        "claim": "Washington's only previous Independence Bowl was a 24-12 win over Tulane in 1987",
+        "sources": [
+          "https://gohuskies.com/news/2026/12/6/football-uw-to-face-asu-in-50th-annual-radiance-technologies-independence-bowl",
+          "https://arizonasports.com/ncaa/arizona-state/asu-football/independence-bowl",
+          "https://www.fox13seattle.com/sports/uw-arizona-state-independence-bowl"
+        ]
+      },
+      {
+        "claim": "Arizona State's first Independence Bowl appearance",
+        "sources": [
+          "https://arizonasports.com/ncaa/arizona-state/asu-football/independence-bowl",
+          "https://thesundevils.com/sun-devil-football-bowl-game-results"
+        ]
+      }
+    ],
+    "series": null,
+    "bowls": {
+      "away": {
+        "w": 15,
+        "l": 18,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Sun Bowl",
+          "opponent": "Duke",
+          "result": "L",
+          "score": "42-39"
+        },
+        "sources": [
+          "https://thesundevils.com/sun-devil-football-bowl-game-results",
+          "https://en.wikipedia.org/wiki/Arizona_State_Sun_Devils_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/9/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 22,
+        "l": 21,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "LA Bowl",
+          "opponent": "Boise State",
+          "result": "W",
+          "score": "38-10"
+        },
+        "sources": [
+          "https://gohuskies.com/news/2026/12/6/football-uw-to-face-asu-in-50th-annual-radiance-technologies-independence-bowl",
+          "https://www.espn.com/college-football/recap/_/gameId/401677190",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/264/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Washington beat Arizona State 15-7 in Seattle in their last meeting, in October 2023.",
+        "sources": [
+          "https://www.fox13seattle.com/sports/uw-arizona-state-independence-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/9/schedule?season=2023"
+        ]
+      }
+    ],
+    "notes": "Series set to null: sources disagree on the all-time count. UW's release and Fox 13 say ASU leads 21-18; ASU's own postgame notes said 22-16 after the 2022 game, which with UW's 2023 win makes 22-17; Wikipedia's UW page (via Winsipedia) has 22-18. The gap appears to involve ASU's forfeited 1979 games. Last meeting is solid: 2023, Washington 15-7, not a bowl. ASU's 15-18-1 is its official count, excluding the vacated 2021 Las Vegas Bowl; Wikipedia's list page shows that game, giving 15-19-1. UW's 22-21-1 is its official count of 44 prior bowls; Wikipedia's infobox shows 22-22-1 because it also counts the 2024 CFP National Championship game. ESPN's 2024 Sun Bowl recap gives UW at 21-21-1 after that game, consistent with 22-21-1 after the 2025 LA Bowl win."
+  },
+  {
+    "id": "401874412",
+    "away": "Louisiana",
+    "home": "Jacksonville State",
+    "blurb": "It is a New Orleans Bowl rematch. Jacksonville State beat Louisiana 34-31 in overtime in the 2023 game, its first FBS bowl, and the Gamecocks have now reached a bowl in each of their first four FBS seasons. Louisiana makes its eighth postseason trip to New Orleans.",
+    "blurb_claims": [
+      {
+        "claim": "Jacksonville State beat Louisiana 34-31 in overtime in the 2023 New Orleans Bowl",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/309/schedule?season=2023&seasontype=3",
+          "https://jaxstatesports.com/news/2026/12/6/football-gamecocks-return-to-awm-new-orleans-bowl",
+          "https://abc3340.com/sports/college/jax-state-returns-to-new-orleans-bowl-for-rematch-with-louisiana"
+        ]
+      },
+      {
+        "claim": "The 2023 game was Jacksonville State's first FBS bowl",
+        "sources": [
+          "https://jaxstatesports.com/news/2026/12/6/football-gamecocks-return-to-awm-new-orleans-bowl",
+          "https://abc3340.com/sports/college/jax-state-returns-to-new-orleans-bowl-for-rematch-with-louisiana"
+        ]
+      },
+      {
+        "claim": "Jacksonville State has played in a bowl in each of its first four FBS seasons",
+        "sources": [
+          "https://jaxstatesports.com/news/2026/12/6/football-gamecocks-return-to-awm-new-orleans-bowl",
+          "https://abc3340.com/sports/college/jax-state-returns-to-new-orleans-bowl-for-rematch-with-louisiana"
+        ]
+      },
+      {
+        "claim": "Louisiana's eighth postseason trip to New Orleans",
+        "sources": [
+          "https://ragincajuns.com/news/2026/12/6/football-louisiana-to-face-jax-state-in-awm-new-orleans-bowl",
+          "https://www.cbssports.com/college-football/news/jacksonville-state-debuts-louisiana-locked-in-for-seventh-new-orleans-bowl"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 2,
+      "away_wins": 0,
+      "home_wins": 2,
+      "ties": 0,
+      "last": {
+        "season": 2023,
+        "winner": "Jacksonville State",
+        "score": "34-31",
+        "bowl": "New Orleans Bowl"
+      },
+      "sources": [
+        "https://ragincajuns.com/news/2023/12/15/football-louisiana-faces-jacksonville-state-in-r-l-carriers-new-orleans-bowl",
+        "https://jaxstatesports.com/news/2023/12/3/jax-state-football-will-face-louisiana-in-new-orleans-bowl",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/309/schedule?season=2023&seasontype=3"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 7,
+        "l": 6,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "68 Ventures Bowl",
+          "opponent": "Delaware",
+          "result": "L",
+          "score": "20-13"
+        },
+        "sources": [
+          "https://ragincajuns.com/news/2026/12/6/football-louisiana-to-face-jax-state-in-awm-new-orleans-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/309/schedule?season=2025&seasontype=3",
+          "https://www.udel.edu/udaily/2025/december/delaware-football-wins-first-fbs-bowl-game.html"
+        ]
+      },
+      "home": {
+        "w": 2,
+        "l": 1,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Salute to Veterans Bowl",
+          "opponent": "Troy",
+          "result": "W",
+          "score": "17-13"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Jacksonville_State_Gamecocks_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/55/schedule?season=2025&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/55/schedule?season=2024&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/55/schedule?season=2023&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Jacksonville State joins Marshall as the only programs to play in a bowl in each of their first four FBS seasons.",
+        "sources": [
+          "https://jaxstatesports.com/news/2026/12/6/football-gamecocks-return-to-awm-new-orleans-bowl",
+          "https://abc3340.com/sports/college/jax-state-returns-to-new-orleans-bowl-for-rematch-with-louisiana"
+        ]
+      },
+      {
+        "text": "The first meeting was in 2000, a 28-14 Jacksonville State win.",
+        "sources": [
+          "https://ragincajuns.com/news/2023/12/15/football-louisiana-faces-jacksonville-state-in-r-l-carriers-new-orleans-bowl",
+          "https://jaxstatesports.com/news/2023/12/3/jax-state-football-will-face-louisiana-in-new-orleans-bowl"
+        ]
+      }
+    ],
+    "notes": "Series: both schools' 2023 notes list one prior meeting, Nov. 11, 2000, Jax State 28-14 (Louisiana's notes say in Lafayette, Jax State's say in Jacksonville, so the site is left out). Louisiana's 7-6 is its stated official record (16th overall bowl appearance); Wikipedia's infobox shows 8-7 and its FBS section 5-6 after vacated 2011 and 2013 New Orleans Bowl wins, so only the school figure is used. Jacksonville State w/l counts FBS bowls only (2-1, all on ESPN); Wikipedia lists eight earlier non-Division I bowls at 6-2, 8-3 overall. No Jax State statement of an all-time total found."
+  },
+  {
+    "id": "401874413",
+    "away": "UTSA",
+    "home": "Air Force",
+    "blurb": "UTSA and Air Force meet for the first time in Fort Worth. Air Force makes its eighth Armed Forces Bowl appearance and has won its last five bowl games, while UTSA is in a bowl for the seventh straight season.",
+    "blurb_claims": [
+      {
+        "claim": "First meeting between UTSA and Air Force",
+        "sources": [
+          "https://goutsa.com/news/2026/12/06/utsa-to-face-air-force-in-lockheed-martin-armed-forces-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2636/schedule?season=2025"
+        ]
+      },
+      {
+        "claim": "Air Force's eighth Armed Forces Bowl appearance",
+        "sources": [
+          "https://goutsa.com/news/2026/12/06/utsa-to-face-air-force-in-lockheed-martin-armed-forces-bowl",
+          "https://en.wikipedia.org/wiki/List_of_Air_Force_Falcons_bowl_games"
+        ]
+      },
+      {
+        "claim": "Air Force has won its last five bowl games",
+        "sources": [
+          "https://goairforcefalcons.com/news/2024/1/10/football-2023-recap-air-force-ends-season-9-4-overall",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2005/schedule?season=2016&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2005/schedule?season=2019&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2005/schedule?season=2021&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2005/schedule?season=2022&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2005/schedule?season=2023&seasontype=3"
+        ]
+      },
+      {
+        "claim": "UTSA's seventh straight bowl appearance",
+        "sources": [
+          "https://goutsa.com/news/2026/12/06/utsa-to-face-air-force-in-lockheed-martin-armed-forces-bowl",
+          "https://en.wikipedia.org/wiki/UTSA_Roadrunners_football"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://goutsa.com/news/2026/12/06/utsa-to-face-air-force-in-lockheed-martin-armed-forces-bowl",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2636/schedule?season=2025"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 3,
+        "l": 4,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "First Responder Bowl",
+          "opponent": "FIU",
+          "result": "W",
+          "score": "57-20"
+        },
+        "sources": [
+          "https://goutsa.com/news/2026/12/06/utsa-to-face-air-force-in-lockheed-martin-armed-forces-bowl",
+          "https://en.wikipedia.org/wiki/UTSA_Roadrunners_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2636/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 16,
+        "l": 13,
+        "t": 1,
+        "last": {
+          "season": 2023,
+          "bowl": "Armed Forces Bowl",
+          "opponent": "James Madison",
+          "result": "W",
+          "score": "31-21"
+        },
+        "sources": [
+          "https://goairforcefalcons.com/news/2024/1/10/football-2023-recap-air-force-ends-season-9-4-overall",
+          "https://en.wikipedia.org/wiki/List_of_Air_Force_Falcons_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2005/schedule?season=2023&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2005/schedule?season=2024&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2005/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "UTSA reached its first bowl, the 2016 New Mexico Bowl, in only its sixth season of play.",
+        "sources": [
+          "https://goutsa.com/news/2026/12/06/utsa-to-face-air-force-in-lockheed-martin-armed-forces-bowl",
+          "https://en.wikipedia.org/wiki/UTSA_Roadrunners_football"
+        ]
+      }
+    ],
+    "notes": "UTSA began play in 2011, so ESPN's API covers its whole history; no meeting with Air Force. Air Force's 16-13-1 is from its January 2024 recap and Wikipedia; ESPN shows no Air Force bowl in 2024 or 2025. Air Force's five straight bowl wins: 2016 Arizona, 2019 Cheez-It, 2021 First Responder, 2022 and 2023 Armed Forces (its recap calls it a program record)."
+  },
+  {
+    "id": "401915245",
+    "away": "Stanford",
+    "home": "Oregon State",
+    "blurb": "Stanford and Oregon State have met 90 times but never in a bowl. Oregon State has won the last three meetings, and Stanford returns to the postseason for the first time since 2018, in its first Poinsettia Bowl.",
+    "blurb_claims": [
+      {
+        "claim": "Stanford and Oregon State have met 90 times, Stanford leading 59-28-3",
+        "sources": [
+          "https://gostanford.com/news/2026/12/06/stanford-secures-poinsettia-bowl-berth",
+          "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations"
+        ]
+      },
+      {
+        "claim": "The schools have never met in a bowl game",
+        "sources": [
+          "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations",
+          "https://en.wikipedia.org/wiki/List_of_Stanford_Cardinal_bowl_games",
+          "https://en.wikipedia.org/wiki/List_of_Oregon_State_Beavers_bowl_games"
+        ]
+      },
+      {
+        "claim": "Oregon State won the last three meetings (2021-2023)",
+        "sources": [
+          "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/24/schedule?season=2021",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/24/schedule?season=2022",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/24/schedule?season=2023"
+        ]
+      },
+      {
+        "claim": "Stanford's first bowl since 2018 and first Poinsettia Bowl",
+        "sources": [
+          "https://gostanford.com/news/2026/12/06/stanford-secures-poinsettia-bowl-berth",
+          "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations",
+          "https://www.sportsgrid.com/ncaaf/article/sdccu-poinsettia-bowl-features-stanford-oregon-state-the-onion-holiday-bowl-hosts-arizona-duke"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 90,
+      "away_wins": 59,
+      "home_wins": 28,
+      "ties": 3,
+      "last": {
+        "season": 2023,
+        "winner": "Oregon State",
+        "score": "62-17",
+        "bowl": null
+      },
+      "sources": [
+        "https://gostanford.com/news/2026/12/06/stanford-secures-poinsettia-bowl-berth",
+        "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/24/schedule?season=2023"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 15,
+        "l": 14,
+        "t": 1,
+        "last": {
+          "season": 2018,
+          "bowl": "Sun Bowl",
+          "opponent": "Pittsburgh",
+          "result": "W",
+          "score": "14-13"
+        },
+        "sources": [
+          "https://gostanford.com/news/2026/12/06/stanford-secures-poinsettia-bowl-berth",
+          "https://en.wikipedia.org/wiki/List_of_Stanford_Cardinal_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/24/schedule?season=2018&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 12,
+        "l": 8,
+        "t": 0,
+        "last": {
+          "season": 2023,
+          "bowl": "Sun Bowl",
+          "opponent": "Notre Dame",
+          "result": "L",
+          "score": "40-8"
+        },
+        "sources": [
+          "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations",
+          "https://en.wikipedia.org/wiki/Oregon_State_Beavers_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/204/schedule?season=2023&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Stanford made a school-record 10 consecutive bowl appearances from 2009 to 2018.",
+        "sources": [
+          "https://gostanford.com/news/2026/12/06/stanford-secures-poinsettia-bowl-berth",
+          "https://en.wikipedia.org/wiki/List_of_Stanford_Cardinal_bowl_games"
+        ]
+      }
+    ],
+    "notes": "Series total from Stanford's release and KATU; also consistent with Wikipedia's media-guide figure of 58-25-3 through 2019 plus ESPN results for 2020-2023. Oregon State's last bowl is the 2023 Sun Bowl (ESPN shows none in 2024 or 2025)."
+  },
+  {
+    "id": "401874414",
+    "away": "Liberty",
+    "home": "New Mexico",
+    "blurb": "Liberty meets New Mexico, fresh off the Lobos' first Mountain West championship, with both programs making their Frisco Bowl debut.",
+    "blurb_claims": [
+      {
+        "claim": "New Mexico won its first Mountain West championship",
+        "sources": [
+          "https://golobos.com/news/2026/12/06/lobos-to-play-liberty-in-frisco-bowl",
+          "https://www.abqjournal.com/sports/unm-lobos-draw-liberty-in-frisco-bowl/3175742"
+        ]
+      },
+      {
+        "claim": "Both teams are first-time Frisco Bowl participants",
+        "sources": [
+          "https://www.abqjournal.com/sports/unm-lobos-draw-liberty-in-frisco-bowl/3175742",
+          "https://en.wikipedia.org/wiki/Liberty_Flames_football",
+          "https://en.wikipedia.org/wiki/New_Mexico_Lobos_football"
+        ]
+      },
+      {
+        "claim": "Liberty won the 2018 and 2019 meetings",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2335/schedule?season=2018",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2335/schedule?season=2019",
+          "https://en.wikipedia.org/wiki/2018_Liberty_Flames_football_team",
+          "https://en.wikipedia.org/wiki/2019_Liberty_Flames_football_team"
+        ]
+      }
+    ],
+    "series": null,
+    "bowls": {
+      "away": {
+        "w": 3,
+        "l": 3,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Bahamas Bowl",
+          "opponent": "Buffalo",
+          "result": "L",
+          "score": "26-7"
+        },
+        "sources": [
+          "https://www.liberty.edu/news/2026/12/06/flames-selected-to-face-new-mexico-in-frisco-bowl-on-dec-23/",
+          "https://en.wikipedia.org/wiki/Liberty_Flames_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2335/schedule?season=2024&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 4,
+        "l": 9,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Rate Bowl",
+          "opponent": "Minnesota",
+          "result": "L",
+          "score": "20-17"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/New_Mexico_Lobos_football",
+          "https://golobos.com/news/2026/12/06/lobos-to-play-liberty-in-frisco-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Series: ESPN shows the only meetings 2001-2026 were 2018 and 2019; Liberty was not FBS before 2018, so earlier meetings are unlikely but not confirmed by a written series record. New Mexico 4-9-1: Wikipedia's list; New Mexico's release says this game is for its 'fifth-ever bowl victory', confirming four wins, but no school figure for losses and the 1947 Harbor Bowl tie was found. New Mexico's 2025 Rate Bowl loss went to overtime. Review 2026-12-12 (main session): series cut: the meetings before 2018 rest on ESPN from 2001 only."
+  },
+  {
+    "id": "401874415",
+    "away": "Wyoming",
+    "home": "Tulane",
+    "blurb": "Wyoming and Tulane meet for the first time, in Albuquerque. The Cowboys already have a tie to the Green Wave: their 1968 Sugar Bowl, a 20-13 loss to LSU, was played at Tulane Stadium. Tulane makes its first New Mexico Bowl appearance.",
+    "blurb_claims": [
+      {
+        "claim": "First meeting between Wyoming and Tulane",
+        "sources": [
+          "https://gowyo.com/news/2026/12/7/football-pokes-insider-wyoming-shares-historic-bowl-connection-with-tulane",
+          "https://www.abqjournal.com/sports/wyoming-tulane-set-for-new-mexico-bowl/3175757"
+        ]
+      },
+      {
+        "claim": "Wyoming lost the 1968 Sugar Bowl 20-13 to LSU at Tulane Stadium",
+        "sources": [
+          "https://gowyo.com/news/2026/12/7/football-pokes-insider-wyoming-shares-historic-bowl-connection-with-tulane",
+          "https://en.wikipedia.org/wiki/List_of_Wyoming_Cowboys_bowl_games"
+        ]
+      },
+      {
+        "claim": "Tulane's first New Mexico Bowl appearance",
+        "sources": [
+          "https://gowyo.com/news/2026/12/7/football-pokes-insider-wyoming-shares-historic-bowl-connection-with-tulane",
+          "https://en.wikipedia.org/wiki/List_of_Tulane_Green_Wave_bowl_games"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://gowyo.com/news/2026/12/7/football-pokes-insider-wyoming-shares-historic-bowl-connection-with-tulane",
+        "https://www.abqjournal.com/sports/wyoming-tulane-set-for-new-mexico-bowl/3175757"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 10,
+        "l": 9,
+        "t": 0,
+        "last": {
+          "season": 2023,
+          "bowl": "Arizona Bowl",
+          "opponent": "Toledo",
+          "result": "W",
+          "score": "16-15"
+        },
+        "sources": [
+          "https://gowyo.com/news/2026/12/7/football-pokes-insider-wyoming-shares-historic-bowl-connection-with-tulane",
+          "https://en.wikipedia.org/wiki/List_of_Wyoming_Cowboys_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2751/schedule?season=2023&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 7,
+        "l": 10,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Gasparilla Bowl",
+          "opponent": "Florida",
+          "result": "L",
+          "score": "33-8"
+        },
+        "sources": [
+          "https://tulanegreenwave.com/documents/download/2026/9/22/2026_Game_Notes_vs._USM_-_FULL.pdf",
+          "https://en.wikipedia.org/wiki/List_of_Tulane_Green_Wave_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2655/schedule?season=2024&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Wyoming is 1-1 in the New Mexico Bowl, beating Fresno State 35-28 in double overtime in 2009 and losing 37-15 to Temple in 2011.",
+        "sources": [
+          "https://gowyo.com/news/2026/12/7/football-pokes-insider-wyoming-shares-historic-bowl-connection-with-tulane",
+          "https://www.abqjournal.com/sports/wyoming-tulane-set-for-new-mexico-bowl/3175757"
+        ]
+      }
+    ],
+    "notes": "Tulane's last game of 2025 was a College Football Playoff first-round game at Ole Miss (L 41-10), an on-campus CFP game, so it is not counted; its last bowl is the 2024 Gasparilla Bowl. Tulane's 7-10 excludes the 1909 Bacardi Bowl, which Tulane does not recognize (per Wikipedia); Tulane's 2026 game notes (PDF) say 'The Green Wave is 7-10 all time in 17 bowl appearances', matching Wikipedia's infobox. Wyoming's 10-9 is from its own 2026 release and Wikipedia."
+  },
+  {
+    "id": "401874416",
+    "away": "San Diego State",
+    "home": "UNLV",
+    "blurb": "Former Mountain West rivals renew a series San Diego State leads 22-11, though UNLV won the last meeting 41-20 in 2024. It is the Aztecs' third Hawaii Bowl and the Rebels' first, as UNLV makes a school-record fourth straight bowl trip.",
+    "blurb_claims": [
+      {
+        "claim": "San Diego State leads the series 22-11",
+        "sources": [
+          "https://goaztecs.com/news/2026/12/06/aztec-football-to-play-unlv-in-sheraton-hawaii-bowl",
+          "https://unlvrebels.com/news/2026/12/6/football-rivalry-renewed-rebels-to-face-san-diego-state-in-sheraton-hawai-i-bowl"
+        ]
+      },
+      {
+        "claim": "UNLV won the last meeting 41-20 in 2024",
+        "sources": [
+          "https://unlvrebels.com/news/2026/12/6/football-rivalry-renewed-rebels-to-face-san-diego-state-in-sheraton-hawai-i-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/21/schedule?season=2024"
+        ]
+      },
+      {
+        "claim": "The schools were Mountain West rivals",
+        "sources": [
+          "https://www.sportsgrid.com/ncaaf/article/aztecs-headed-to-sheraton-hawaii-bowl-will-face-former-mountain-west-foe-unlv",
+          "https://www.ktnv.com/sports/unlv-to-take-on-san-diego-state-in-hawaii-bowl-on-christmas-eve"
+        ]
+      },
+      {
+        "claim": "San Diego State's third Hawaii Bowl",
+        "sources": [
+          "https://goaztecs.com/news/2026/12/06/aztec-football-to-play-unlv-in-sheraton-hawaii-bowl",
+          "https://www.sportsgrid.com/ncaaf/article/aztecs-headed-to-sheraton-hawaii-bowl-will-face-former-mountain-west-foe-unlv"
+        ]
+      },
+      {
+        "claim": "UNLV's first Hawaii Bowl",
+        "sources": [
+          "https://www.fox5vegas.com/2026/12/03/unlv-football-headed-hawaii-bowl-first-time-ever/",
+          "https://news3lv.com/sports/content/unlv-football-hawaii-bowl-2026-postseason-college-sports-dan-mullen-las-vegas-nevada"
+        ]
+      },
+      {
+        "claim": "UNLV's school-record fourth consecutive bowl appearance",
+        "sources": [
+          "https://unlvrebels.com/news/2026/12/6/football-rivalry-renewed-rebels-to-face-san-diego-state-in-sheraton-hawai-i-bowl",
+          "https://www.fox5vegas.com/2026/12/03/unlv-football-headed-hawaii-bowl-first-time-ever/"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 33,
+      "away_wins": 22,
+      "home_wins": 11,
+      "ties": 0,
+      "last": {
+        "season": 2024,
+        "winner": "UNLV",
+        "score": "41-20",
+        "bowl": null
+      },
+      "sources": [
+        "https://goaztecs.com/news/2026/12/06/aztec-football-to-play-unlv-in-sheraton-hawaii-bowl",
+        "https://unlvrebels.com/news/2026/12/6/football-rivalry-renewed-rebels-to-face-san-diego-state-in-sheraton-hawai-i-bowl",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/21/schedule?season=2024"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 10,
+        "l": 11,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "New Mexico Bowl",
+          "opponent": "North Texas",
+          "result": "L",
+          "score": "49-47"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/San_Diego_State_Aztecs_football",
+          "https://www.fanduel.com/research/theduel/san-diego-state-aztecs-bowl-game-history-wins-appearances-all-time-record-01gmv3jypz96",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/21/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 4,
+        "l": 3,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Frisco Bowl",
+          "opponent": "Ohio",
+          "result": "L",
+          "score": "17-10"
+        },
+        "sources": [
+          "https://unlvrebels.com/news/2026/12/6/football-rivalry-renewed-rebels-to-face-san-diego-state-in-sheraton-hawai-i-bowl",
+          "https://en.wikipedia.org/wiki/UNLV_Rebels_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2439/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "San Diego State is 1-1 in the Hawaii Bowl, beating Cincinnati 42-7 in 2015 and losing 25-23 to Middle Tennessee in 2022.",
+        "sources": [
+          "https://goaztecs.com/news/2026/12/06/aztec-football-to-play-unlv-in-sheraton-hawaii-bowl",
+          "https://www.sportsgrid.com/ncaaf/article/aztecs-headed-to-sheraton-hawaii-bowl-will-face-former-mountain-west-foe-unlv"
+        ]
+      }
+    ],
+    "notes": "SDSU 10-11: Wikipedia's infobox; FanDuel lists 10-10 through the 2022 Hawaii Bowl, plus the 2025 New Mexico Bowl loss on ESPN, and SDSU's release calls this its 22nd bowl, matching 21 prior. No SDSU statement of the W-L total found. UNLV's release says 4-3, matching Wikipedia's infobox; that count keeps the 1984 California Bowl win over Toledo that UNLV later forfeited and leaves out the 1974 Division II Grantland Rice Bowl. Wikipedia's prose calls the official record 3-3 (before 2025), so the 4-3 rests on UNLV's own figure."
+  }
+]

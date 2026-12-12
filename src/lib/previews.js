@@ -1,0 +1,45 @@
+/**
+ * The matchup previews: static/data/previews.json, built by scripts/build_previews.py.
+ * ESPN's season leaders and points per game, plus the researched history (blurb, all-time
+ * series, bowl records, fun facts), every fact of which carries two sources in
+ * inputs/previews/. One fetch per app load, shared by every sheet.
+ */
+let pending = null
+
+export function fetchPreviews() {
+  if (!pending) {
+    pending = fetch(`${import.meta.env.BASE_URL}data/previews.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => {
+        pending = null
+        return {}
+      })
+  }
+  return pending
+}
+
+/** "South Carolina leads 15-5", "Series tied 3-3-1", or "First meeting". */
+export function seriesLine(s, away, home) {
+  if (!s) return null
+  if (s.meetings === 0) return 'First meeting'
+  const t = s.ties ? `-${s.ties}` : ''
+  if (s.away_wins === s.home_wins) return `Series tied ${s.away_wins}-${s.home_wins}${t}`
+  const [lead, hi, lo] =
+    s.away_wins > s.home_wins ? [away, s.away_wins, s.home_wins] : [home, s.home_wins, s.away_wins]
+  return `${lead} leads ${hi}-${lo}${t}`
+}
+
+/** "Last met in 2021: South Carolina won 20-17" (in the Gator Bowl, when it was one). */
+export function lastMeeting(s) {
+  const l = s?.last
+  if (!l) return null
+  return `Last met in ${l.season}: ${l.winner} won ${l.score}${l.bowl ? ` in the ${l.bowl}` : ''}`
+}
+
+/** "2023 Birmingham Bowl" over "Lost to Virginia Tech 41-24". */
+export function lastBowl(l) {
+  if (!l) return null
+  if (l.label) return { title: l.label, result: null }
+  const verb = l.result === 'W' ? 'Beat' : l.result === 'T' ? 'Tied' : 'Lost to'
+  return { title: `${l.season} ${l.bowl}`, result: `${verb} ${l.opponent} ${l.score}` }
+}

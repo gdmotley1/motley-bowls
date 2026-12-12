@@ -91,14 +91,19 @@ export default function SignIn({ onSignedIn }) {
 }
 
 function SeatTile({ seat, onClick }) {
+  // Open entries, so names run up to 24 letters ("Cousin Jake", "Uncle Rick Jr"). The
+  // size steps down so a long one wraps onto two lines at most, by word.
+  const n = (seat.name || '').length
+  const longest = Math.max(0, ...(seat.name || '').split(/\s+/).map((w) => w.length))
+  const fit = longest > 11 ? ' is-longest' : n > 16 || longest > 9 ? ' is-longer' : n > 9 || longest > 7 ? ' is-long' : ''
   return (
     <button
       className={`seat${seat.claimed ? '' : ' is-empty'}`}
       onClick={onClick}
       aria-label={seat.claimed ? `Sign in as ${seat.name}` : `Claim seat ${seat.id}`}
     >
-      <Avatar name={seat.name} color={seat.color} teamId={seat.team_id} size={38} />
-      <span className="seat__name">{seat.name}</span>
+      <Avatar name={seat.name} color={seat.color} teamId={seat.team_id} size={64} />
+      <span className={`seat__name${fit}`}>{seat.name}</span>
     </button>
   )
 }

@@ -1,0 +1,970 @@
+[
+  {
+    "id": "401874417",
+    "away": "Virginia",
+    "home": "Northwestern",
+    "blurb": "Virginia and Northwestern have never met, so Yankee Stadium hosts the first chapter. Northwestern returns to the Pinstripe Bowl, where it beat Pitt in 2016, and brings a six-game bowl winning streak. Virginia makes its first Pinstripe Bowl appearance.",
+    "blurb_claims": [
+      {
+        "claim": "Virginia and Northwestern have never met",
+        "sources": [
+          "https://www.mlb.com/press-release/northwestern-university-and-the-university-of-virginia-to-play-in-the-2026-bad-boy-mowers-pinstripe-bowl-at-yankee-stadium",
+          "https://bvmsports.com/2026/12/06/northwestern-to-face-virginia-in-2026-pinstripe-bowl-at-yankee-stadium/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/258/schedule?season=2025"
+        ]
+      },
+      {
+        "claim": "Northwestern beat Pitt in the 2016 Pinstripe Bowl",
+        "sources": [
+          "https://www.mlb.com/press-release/northwestern-university-and-the-university-of-virginia-to-play-in-the-2026-bad-boy-mowers-pinstripe-bowl-at-yankee-stadium",
+          "https://en.wikipedia.org/wiki/List_of_Pittsburgh_Panthers_bowl_games"
+        ]
+      },
+      {
+        "claim": "Northwestern has won six straight bowl games",
+        "sources": [
+          "https://bvmsports.com/2026/12/06/northwestern-to-face-virginia-in-2026-pinstripe-bowl-at-yankee-stadium/",
+          "https://en.wikipedia.org/wiki/Northwestern_Wildcats_football"
+        ]
+      },
+      {
+        "claim": "This is Virginia's first Pinstripe Bowl appearance",
+        "sources": [
+          "https://www.mlb.com/press-release/northwestern-university-and-the-university-of-virginia-to-play-in-the-2026-bad-boy-mowers-pinstripe-bowl-at-yankee-stadium",
+          "https://en.wikipedia.org/wiki/List_of_Virginia_Cavaliers_bowl_games"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://www.mlb.com/press-release/northwestern-university-and-the-university-of-virginia-to-play-in-the-2026-bad-boy-mowers-pinstripe-bowl-at-yankee-stadium",
+        "https://bvmsports.com/2026/12/06/northwestern-to-face-virginia-in-2026-pinstripe-bowl-at-yankee-stadium/"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 9,
+        "l": 13,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Gator Bowl",
+          "opponent": "Missouri",
+          "result": "W",
+          "score": "13-7"
+        },
+        "sources": [
+          "https://www.mlb.com/press-release/northwestern-university-and-the-university-of-virginia-to-play-in-the-2026-bad-boy-mowers-pinstripe-bowl-at-yankee-stadium",
+          "https://en.wikipedia.org/wiki/List_of_Virginia_Cavaliers_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/258/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 8,
+        "l": 10,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "GameAbove Sports Bowl",
+          "opponent": "Central Michigan",
+          "result": "W",
+          "score": "34-7"
+        },
+        "sources": [
+          "https://www.mlb.com/press-release/northwestern-university-and-the-university-of-virginia-to-play-in-the-2026-bad-boy-mowers-pinstripe-bowl-at-yankee-stadium",
+          "https://en.wikipedia.org/wiki/Northwestern_Wildcats_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/77/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Northwestern beat Pitt 31-24 in the 2016 Pinstripe Bowl, its only previous game at Yankee Stadium.",
+        "sources": [
+          "https://www.mlb.com/press-release/northwestern-university-and-the-university-of-virginia-to-play-in-the-2026-bad-boy-mowers-pinstripe-bowl-at-yankee-stadium",
+          "https://en.wikipedia.org/wiki/List_of_Pittsburgh_Panthers_bowl_games"
+        ]
+      },
+      {
+        "text": "Northwestern has won six straight bowl games, starting with that 2016 Pinstripe Bowl.",
+        "sources": [
+          "https://bvmsports.com/2026/12/06/northwestern-to-face-virginia-in-2026-pinstripe-bowl-at-yankee-stadium/",
+          "https://en.wikipedia.org/wiki/Northwestern_Wildcats_football"
+        ]
+      }
+    ],
+    "notes": "Series: the bowl's release says first matchup between the programs; ESPN schedules 2001-2025 show no meeting. Virginia 9-13 is the bowl release figure (23rd appearance) and matches a count of the Wikipedia list (22 games). Northwestern 8-10 is the bowl release figure and matches Wikipedia's 18-game list. Virginia's 2021 Fenway Bowl was cancelled and is not counted."
+  },
+  {
+    "id": "401874418",
+    "away": "James Madison",
+    "home": "Pittsburgh",
+    "blurb": "James Madison and Pitt meet for the first time, at Fenway Park. It is only the third bowl game in James Madison's history.",
+    "blurb_claims": [
+      {
+        "claim": "James Madison and Pitt have never met",
+        "sources": [
+          "https://www.jmu.edu/news/2026/12/06_jmu_football_bowl_game.shtml",
+          "https://www.wpxi.com/news/local/pitt-heading-2026-wasabi-fenway-bowl-will-face-james-madison-boston/6Q3GVSLZRZHZVPNLEB7ELHDLXA/"
+        ]
+      },
+      {
+        "claim": "This is James Madison's third bowl game",
+        "sources": [
+          "https://www.jmu.edu/news/2026/12/06_jmu_football_bowl_game.shtml",
+          "https://www.bostonglobe.com/2026/12/06/sports/fenway-bowl-pittsburgh-james-madison/"
+        ]
+      },
+      {
+        "claim": "This is Pitt's 40th bowl appearance",
+        "sources": [
+          "https://www.wpxi.com/news/local/pitt-heading-2026-wasabi-fenway-bowl-will-face-james-madison-boston/6Q3GVSLZRZHZVPNLEB7ELHDLXA/",
+          "https://pittsburghpanthers.com/news/2025/12/22/football-game-week-pitt-heads-to-annapolis-for-the-2025-go-bowling-military-bowl"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://www.jmu.edu/news/2026/12/06_jmu_football_bowl_game.shtml",
+        "https://www.wpxi.com/news/local/pitt-heading-2026-wasabi-fenway-bowl-will-face-james-madison-boston/6Q3GVSLZRZHZVPNLEB7ELHDLXA/"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 1,
+        "l": 1,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Boca Raton Bowl",
+          "opponent": "Western Kentucky",
+          "result": "W",
+          "score": "27-17"
+        },
+        "sources": [
+          "https://www.jmu.edu/news/2026/12/06_jmu_football_bowl_game.shtml",
+          "https://www.bostonglobe.com/2026/12/06/sports/fenway-bowl-pittsburgh-james-madison/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/256/schedule?season=2024&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 15,
+        "l": 24,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Military Bowl",
+          "opponent": "East Carolina",
+          "result": "L",
+          "score": "23-17"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Pittsburgh_Panthers_football",
+          "https://www.fanduel.com/research/theduel/pittsburgh-panthers-bowl-game-history-wins-appearances-all-time-record-01gnff1pn4pb",
+          "https://pittsburghpanthers.com/news/2025/12/22/football-game-week-pitt-heads-to-annapolis-for-the-2025-go-bowling-military-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/221/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "James Madison's only bowl win came in the 2024 Boca Raton Bowl, 27-17 over Western Kentucky.",
+        "sources": [
+          "https://www.jmu.edu/news/2026/12/06_jmu_football_bowl_game.shtml",
+          "https://www.bostonglobe.com/2026/12/06/sports/fenway-bowl-pittsburgh-james-madison/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/256/schedule?season=2024&seasontype=3"
+        ]
+      }
+    ],
+    "notes": "JMU's 2025 College Football Playoff first-round game at Oregon is excluded per the brief; JMU itself calls this its third bowl game (2023 Armed Forces L 31-21 to Air Force, 2024 Boca Raton W). Pitt 15-24: Wikipedia states 39 bowls, 15-24; FanDuel's undated page shows 15-22 through the 2022 Sun Bowl, and ESPN shows the two losses since (2024 GameAbove Sports Bowl 48-46 in 6OT to Toledo, 2025 Military Bowl). Pitt's site called the 2025 Military Bowl its 39th bowl appearance. Review 2026-12-12 (main session): Pitt bowl count cut: it is arithmetic on an older total."
+  },
+  {
+    "id": "401874419",
+    "away": "Illinois",
+    "home": "North Carolina",
+    "blurb": "North Carolina has won all four meetings with Illinois, most recently in 2016. Illinois arrives having won its last two bowl games, while the Tar Heels chase their first bowl win since the 2019 Military Bowl.",
+    "blurb_claims": [
+      {
+        "claim": "North Carolina has won all four meetings",
+        "sources": [
+          "https://goheels.com/sports/football/opponent-history/illinois/80",
+          "https://fightingillini.com/sports/football/opponent-history/north-carolina/78"
+        ]
+      },
+      {
+        "claim": "The last meeting was in 2016",
+        "sources": [
+          "https://goheels.com/sports/football/opponent-history/illinois/80",
+          "https://fightingillini.com/sports/football/opponent-history/north-carolina/78",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/356/schedule?season=2016"
+        ]
+      },
+      {
+        "claim": "Illinois has won its last two bowl games",
+        "sources": [
+          "https://www.si.com/college/unc/tar-heels-play-duke-mayo-bowl-illinois-quick-preview",
+          "https://fightingillini.com/sports/2016/9/14/football-bowl-games",
+          "https://en.wikipedia.org/wiki/Illinois_Fighting_Illini_football"
+        ]
+      },
+      {
+        "claim": "North Carolina's last bowl win was the 2019 Military Bowl",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_North_Carolina_Tar_Heels_bowl_games",
+          "https://www.fanduel.com/theduel/posts/north-carolina-tar-heels-bowl-game-history-wins-appearances-and-all-time-record-01gnd0kgagz4"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 4,
+      "away_wins": 0,
+      "home_wins": 4,
+      "ties": 0,
+      "last": {
+        "season": 2016,
+        "winner": "North Carolina",
+        "score": "48-23",
+        "bowl": null
+      },
+      "sources": [
+        "https://goheels.com/sports/football/opponent-history/illinois/80",
+        "https://fightingillini.com/sports/football/opponent-history/north-carolina/78",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/356/schedule?season=2016"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 10,
+        "l": 12,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Music City Bowl",
+          "opponent": "Tennessee",
+          "result": "W",
+          "score": "30-28"
+        },
+        "sources": [
+          "https://fightingillini.com/sports/2016/9/14/football-bowl-games",
+          "https://en.wikipedia.org/wiki/Illinois_Fighting_Illini_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/356/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 15,
+        "l": 24,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Fenway Bowl",
+          "opponent": "UConn",
+          "result": "L",
+          "score": "27-14"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_North_Carolina_Tar_Heels_bowl_games",
+          "https://www.fanduel.com/theduel/posts/north-carolina-tar-heels-bowl-game-history-wins-appearances-and-all-time-record-01gnd0kgagz4",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/153/schedule?season=2024&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "North Carolina won the 2015 and 2016 meetings by the same 48 points, 48-14 at home and 48-23 at Illinois.",
+        "sources": [
+          "https://goheels.com/sports/football/opponent-history/illinois/80",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/356/schedule?season=2015",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/356/schedule?season=2016"
+        ]
+      }
+    ],
+    "notes": "Series: both schools' opponent-history pages show UNC 4-0 (first meeting 1971, last 2016). UNC 15-24: Wikipedia list (39 games); FanDuel shows 15-22 through the 2022 Holiday Bowl, plus the 2023 Duke's Mayo and 2024 Fenway losses. UNC's NCAA-vacated 2008-09 wins do not touch bowls (both bowls were losses). Illinois 10-12 is the school's bowl history page figure and Wikipedia's."
+  },
+  {
+    "id": "401874420",
+    "away": "Marshall",
+    "home": "Central Michigan",
+    "blurb": "Marshall and Central Michigan meet for the first time since 2002, with Marshall leading the series 4-2. Both have won this Mobile bowl before, back when it was the GMAC Bowl.",
+    "blurb_claims": [
+      {
+        "claim": "First meeting since 2002",
+        "sources": [
+          "https://cmuchippewas.com/sports/football/opponent-history/marshall/228",
+          "https://bvmsports.com/2026/12/06/marshall-vs-central-michigan-68-ventures-bowl-details/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/276/schedule?season=2002"
+        ]
+      },
+      {
+        "claim": "Marshall leads the series 4-2",
+        "sources": [
+          "https://cmuchippewas.com/news/2026/12/6/football-central-michigan-accepts-68-ventures-bowl-invitation",
+          "https://www.winsipedia.com/marshall/vs/central-michigan",
+          "https://bvmsports.com/2026/12/06/marshall-vs-central-michigan-68-ventures-bowl-details/"
+        ]
+      },
+      {
+        "claim": "Both have won this bowl when it was the GMAC Bowl",
+        "sources": [
+          "https://en.wikipedia.org/wiki/68_Ventures_Bowl",
+          "https://en.wikipedia.org/wiki/List_of_Marshall_Thundering_Herd_bowl_games",
+          "https://cmuchippewas.com/news/2026/12/6/football-central-michigan-accepts-68-ventures-bowl-invitation"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 6,
+      "away_wins": 4,
+      "home_wins": 2,
+      "ties": 0,
+      "last": {
+        "season": 2002,
+        "winner": "Marshall",
+        "score": "23-18",
+        "bowl": null
+      },
+      "sources": [
+        "https://cmuchippewas.com/news/2026/12/6/football-central-michigan-accepts-68-ventures-bowl-invitation",
+        "https://cmuchippewas.com/sports/football/opponent-history/marshall/228",
+        "https://www.winsipedia.com/marshall/vs/central-michigan",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/276/schedule?season=2002"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 13,
+        "l": 6,
+        "t": 0,
+        "last": {
+          "season": 2023,
+          "bowl": "Frisco Bowl",
+          "opponent": "UTSA",
+          "result": "L",
+          "score": "35-17"
+        },
+        "sources": [
+          "https://bvmsports.com/2026/12/06/marshall-vs-central-michigan-68-ventures-bowl-details/",
+          "https://en.wikipedia.org/wiki/List_of_Marshall_Thundering_Herd_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/276/schedule?season=2023&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": null,
+        "l": null,
+        "t": null,
+        "sources": [
+          "https://www.mlb.com/press-release/northwestern-university-and-the-university-of-virginia-to-play-in-the-2026-bad-boy-mowers-pinstripe-bowl-at-yankee-stadium",
+          "https://en.wikipedia.org/wiki/Northwestern_Wildcats_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/77/schedule?season=2025&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football (checked by build_previews.py --verify)"
+        ],
+        "last": {
+          "season": 2025,
+          "bowl": "GameAbove Sports Bowl",
+          "opponent": "Northwestern",
+          "result": "L",
+          "score": "34-7"
+        }
+      }
+    },
+    "facts": [
+      {
+        "text": "Marshall won this game twice as the GMAC Bowl, beating East Carolina 64-61 in double overtime in 2001 and Louisville 38-15 in 2002.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Marshall_Thundering_Herd_bowl_games",
+          "https://en.wikipedia.org/wiki/68_Ventures_Bowl",
+          "https://bvmsports.com/2026/12/06/marshall-vs-central-michigan-68-ventures-bowl-details/"
+        ]
+      },
+      {
+        "text": "Central Michigan won the GMAC Bowl to cap the 2009 season, 44-41 in double overtime over Troy.",
+        "sources": [
+          "https://cmuchippewas.com/news/2026/12/6/football-central-michigan-accepts-68-ventures-bowl-invitation",
+          "https://en.wikipedia.org/wiki/Central_Michigan_Chippewas_football"
+        ]
+      }
+    ],
+    "notes": "Central Michigan bowl record set to null: CMU says this is its 17th bowl appearance (16 before), but Wikipedia and Sports-Reference list 14 FBS bowls (4-10) through the 2025 GameAbove Sports Bowl (L 34-7 to Northwestern). The two extra games CMU counts could not be identified, so no W-L could be confirmed. Marshall 13-6 is the NCAA-official count; Wikipedia's list also shows a 1948 Tangerine Bowl loss (13-7) and footnotes that it is not in the NCAA's official listing. Marshall withdrew from the 2024 Independence Bowl and is not credited with it. Series: CMU's release says seventh meeting and CMU 2-4; ESPN confirms the 2001 (Marshall 42-21) and 2002 meetings. Review 2026-12-12 (main session): home last bowl taken from the Northwestern entry; ESPN-checked."
+  },
+  {
+    "id": "401874422",
+    "away": "Minnesota",
+    "home": "UCF",
+    "blurb": "Minnesota and UCF meet for the first time. The Gophers have won nine straight bowl games, dating to the 2015 Quick Lane Bowl. UCF has played two previous bowl games in Arizona, both Fiesta Bowls.",
+    "blurb_claims": [
+      {
+        "claim": "Minnesota and UCF have never met",
+        "sources": [
+          "https://www.fox9.com/sports/gophers-face-central-florida-cactus-bowl-dec-26",
+          "https://www.ucf.edu/news/ucf-football-accepts-cactus-bowl-bid/"
+        ]
+      },
+      {
+        "claim": "Minnesota has won nine straight bowl games since the 2015 Quick Lane Bowl",
+        "sources": [
+          "https://www.fox9.com/sports/gophers-face-central-florida-cactus-bowl-dec-26",
+          "https://en.wikipedia.org/wiki/List_of_Minnesota_Golden_Gophers_bowl_games"
+        ]
+      },
+      {
+        "claim": "UCF's two previous bowl games in Arizona were both Fiesta Bowls",
+        "sources": [
+          "https://www.ucf.edu/news/ucf-football-accepts-cactus-bowl-bid/",
+          "https://en.wikipedia.org/wiki/List_of_UCF_Knights_bowl_games"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://www.fox9.com/sports/gophers-face-central-florida-cactus-bowl-dec-26",
+        "https://www.ucf.edu/news/ucf-football-accepts-cactus-bowl-bid/"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 14,
+        "l": 12,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Rate Bowl",
+          "opponent": "New Mexico",
+          "result": "W",
+          "score": "20-17"
+        },
+        "sources": [
+          "https://www.fox9.com/sports/gophers-face-central-florida-cactus-bowl-dec-26",
+          "https://en.wikipedia.org/wiki/List_of_Minnesota_Golden_Gophers_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/135/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 6,
+        "l": 9,
+        "t": 0,
+        "last": {
+          "season": 2023,
+          "bowl": "Gasparilla Bowl",
+          "opponent": "Georgia Tech",
+          "result": "L",
+          "score": "30-17"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_UCF_Knights_bowl_games",
+          "https://www.sports-reference.com/cfb/schools/central-florida/bowls.html",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2116/schedule?season=2023&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "UCF beat Baylor 52-42 in the Fiesta Bowl to cap the 2013 season.",
+        "sources": [
+          "https://www.ucf.edu/news/ucf-football-accepts-cactus-bowl-bid/",
+          "https://en.wikipedia.org/wiki/List_of_UCF_Knights_bowl_games"
+        ]
+      }
+    ],
+    "notes": "Minnesota's 2025 Rate Bowl win over New Mexico was in overtime. Minnesota 14-12: FOX 9 says 27th bowl game and 14 bowl wins; Wikipedia states 14-12. UCF 6-9: Wikipedia and Sports-Reference (search snippet: 15 bowls, 6-9); UCF says this is its 16th bowl game. FOX 9 calls this a return to a bowl Minnesota 'knows well' (Rate/Guaranteed Rate lineage), but whether the 2026 Cactus Bowl is the same game was not confirmed, so it is left out."
+  },
+  {
+    "id": "401874423",
+    "away": "Army",
+    "home": "Virginia Tech",
+    "blurb": "Army and Virginia Tech meet for the first time since 1962, with Army winning five of the six previous games. Army makes its first Military Bowl appearance, while Virginia Tech has won two of its three trips to this game.",
+    "blurb_claims": [
+      {
+        "claim": "Last meeting was 1962",
+        "sources": [
+          "https://stats.hokiesports.com/football/records/conferences/Independent",
+          "https://baltimorechronicle.com/sport/military-bowl-2026-army-virginia-tech-annapolis/",
+          "https://en.wikipedia.org/wiki/1965_Army_Cadets_football_team"
+        ]
+      },
+      {
+        "claim": "Army has won five of six meetings",
+        "sources": [
+          "https://stats.hokiesports.com/football/records/conferences/Independent",
+          "https://www.winsipedia.com/army/vs/virginia-tech"
+        ]
+      },
+      {
+        "claim": "First Military Bowl appearance for Army",
+        "sources": [
+          "https://baltimorechronicle.com/sport/military-bowl-2026-army-virginia-tech-annapolis/",
+          "https://en.wikipedia.org/wiki/Army_Black_Knights_football"
+        ]
+      },
+      {
+        "claim": "Virginia Tech is 2-1 in the Military Bowl",
+        "sources": [
+          "https://hokiesports.com/virginia-tech-bowl-history",
+          "https://en.wikipedia.org/wiki/List_of_Virginia_Tech_Hokies_bowl_games"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 6,
+      "away_wins": 5,
+      "home_wins": 1,
+      "ties": 0,
+      "last": {
+        "season": 1962,
+        "winner": "Army",
+        "score": "20-12",
+        "bowl": null
+      },
+      "sources": [
+        "https://stats.hokiesports.com/football/records/conferences/Independent",
+        "https://www.winsipedia.com/army/vs/virginia-tech",
+        "https://en.wikipedia.org/wiki/1965_Army_Cadets_football_team"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 9,
+        "l": 3,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Fenway Bowl",
+          "opponent": "UConn",
+          "result": "W",
+          "score": "41-16"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Army_Black_Knights_football",
+          "https://www.cbssports.com/college-football/news/hellums-accounts-for-3-tds-nwawuihe-rushes-for-2-as-army-beats-uconn-41-16-in-wasabi-fenway-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/349/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 14,
+        "l": 22,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Duke's Mayo Bowl",
+          "opponent": "Minnesota",
+          "result": "L",
+          "score": "24-10"
+        },
+        "sources": [
+          "https://hokiesports.com/virginia-tech-bowl-history",
+          "https://en.wikipedia.org/wiki/List_of_Virginia_Tech_Hokies_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/259/schedule?season=2024&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Virginia Tech is 2-1 in the Military Bowl: wins over Cincinnati in 2014 and Tulane in 2023, and a loss to Cincinnati in 2018.",
+        "sources": [
+          "https://hokiesports.com/virginia-tech-bowl-history",
+          "https://en.wikipedia.org/wiki/List_of_Virginia_Tech_Hokies_bowl_games"
+        ]
+      }
+    ],
+    "notes": "Series disputed, settled: Virginia Tech's official records list six meetings, Army 5-1, last on Oct. 20, 1962 (Army 20-12), and Winsipedia's snippet shows 5-1. Army's own opponent-history page lists a seventh game, a 21-7 Army win on Sept. 25, 1965, but Virginia Tech's records show it played Richmond that day and Wikipedia's 1965 Army page shows Army played VMI. The Baltimore Chronicle notes the same 1962 vs 1965 split in press accounts. Army 9-3 is a count of Wikipedia's list; the AP/CBS story on the 2025 Fenway Bowl says Army is 6-1 in bowls under its current coach, which with the 3-2 earlier record gives 9-3. Virginia Tech 14-22 is a count of the school's own bowl history page (36 games, last one the Jan. 3, 2025 Duke's Mayo Bowl) and matches Wikipedia's list."
+  },
+  {
+    "id": "401915453",
+    "away": "Duke",
+    "home": "Arizona",
+    "blurb": "Duke and Arizona have never met in football, so San Diego hosts a first. Arizona returns to the Holiday Bowl for a second straight year, while Duke makes its first appearance in the game.",
+    "blurb_claims": [
+      {
+        "claim": "Duke and Arizona have never met in football",
+        "sources": [
+          "https://www.sportsgrid.com/ncaaf/article/sdccu-poinsettia-bowl-features-stanford-oregon-state-the-onion-holiday-bowl-hosts-arizona-duke",
+          "https://www.si.com/college/duke/football/dukes-record-against-pac-12",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/150/schedule?season=2025"
+        ]
+      },
+      {
+        "claim": "Arizona is in the Holiday Bowl for a second straight year",
+        "sources": [
+          "https://www.sportsgrid.com/ncaaf/article/sdccu-poinsettia-bowl-features-stanford-oregon-state-the-onion-holiday-bowl-hosts-arizona-duke",
+          "https://www.azfamily.com/2026/12/07/no-14-arizona-prepares-duke-onion-holiday-bowl/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/12/schedule?season=2025&seasontype=3"
+        ]
+      },
+      {
+        "claim": "This is Duke's first Holiday Bowl",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Duke_Blue_Devils_football",
+          "https://en.wikipedia.org/wiki/Holiday_Bowl"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://www.sportsgrid.com/ncaaf/article/sdccu-poinsettia-bowl-features-stanford-oregon-state-the-onion-holiday-bowl-hosts-arizona-duke",
+        "https://www.si.com/college/duke/football/dukes-record-against-pac-12"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 9,
+        "l": 9,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Sun Bowl",
+          "opponent": "Arizona State",
+          "result": "W",
+          "score": "42-39"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Duke_Blue_Devils_football",
+          "https://roundtable.io/sports/ncaa/duke/football/dukes-bowl-game-and-opponent-revealed",
+          "https://www.si.com/college/duke/blue-devils-lands-onion-holiday-bowl-instant-preview-info",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/150/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 10,
+        "l": 12,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Holiday Bowl",
+          "opponent": "SMU",
+          "result": "L",
+          "score": "24-19"
+        },
+        "sources": [
+          "https://arizonawildcats.com/news/2023/12/18/football-14-arizona-faces-12-oklahoma-in-2023-valero-alamo-bowl.aspx",
+          "https://en.wikipedia.org/wiki/List_of_Arizona_Wildcats_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/12/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Arizona's only Holiday Bowl win came against Nebraska in the 1998 game, 23-20.",
+        "sources": [
+          "https://www.si.com/college/arizona/looking-back-at-arizona-history-holiday-bowl-",
+          "https://en.wikipedia.org/wiki/List_of_Arizona_Wildcats_bowl_games"
+        ]
+      }
+    ],
+    "notes": "Series: SI's Duke vs Pac-12 piece says Duke has never played Arizona, and ESPN schedules since 2001 show no meeting; SportsGrid calls this the first ever meeting. Arizona 10-12-1 counts the 1921 San Diego East-West Christmas Classic, as Arizona does: its 2023 Alamo Bowl release said 9-11-1 'dating back to 1921', then W 2023 Alamo, L 2025 Holiday (played Jan. 2, 2026). AZFamily calls this Arizona's fifth Holiday Bowl; Wikipedia and SI show three previous (1998 W, 2009 L, 2025 L), so the count was dropped. Duke 9-9 per Wikipedia and Roundtable; Roundtable's 'won seven of its last seven' line is wrong and was ignored."
+  },
+  {
+    "id": "401874424",
+    "away": "East Carolina",
+    "home": "South Carolina",
+    "blurb": "South Carolina leads the series 15-5 and has won the last five meetings, most recently 20-17 at East Carolina in 2021. The Pirates arrive as back-to-back Military Bowl champions.",
+    "blurb_claims": [
+      {
+        "claim": "South Carolina leads 15-5",
+        "sources": [
+          "https://www.live5news.com/2026/12/06/gamecocks-set-face-east-carolina-2026-jlab-birmingham-bowl/",
+          "https://www.si.com/college/southcarolina/south-carolina-matches-up-with-east-carolina-in-the-birmingham-bowl-01m970napzzr"
+        ]
+      },
+      {
+        "claim": "South Carolina has won the last five meetings",
+        "sources": [
+          "https://www.si.com/college/southcarolina/south-carolina-matches-up-with-east-carolina-in-the-birmingham-bowl-01m970napzzr",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2011",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2012",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2014",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2016",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2021"
+        ]
+      },
+      {
+        "claim": "Last meeting 2021, South Carolina 20-17 at East Carolina",
+        "sources": [
+          "https://www.live5news.com/2026/12/06/gamecocks-set-face-east-carolina-2026-jlab-birmingham-bowl/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2021"
+        ]
+      },
+      {
+        "claim": "East Carolina won the 2024 and 2025 Military Bowls",
+        "sources": [
+          "https://ecupirates.com/news/2025/12/27/football-ecu-claims-second-straight-go-bolwing-military-bowl-win-23-17",
+          "https://en.wikipedia.org/wiki/East_Carolina_Pirates_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2025&seasontype=3"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 20,
+      "away_wins": 5,
+      "home_wins": 15,
+      "ties": 0,
+      "last": {
+        "season": 2021,
+        "winner": "South Carolina",
+        "score": "20-17",
+        "bowl": null
+      },
+      "sources": [
+        "https://www.live5news.com/2026/12/06/gamecocks-set-face-east-carolina-2026-jlab-birmingham-bowl/",
+        "https://www.si.com/college/southcarolina/south-carolina-matches-up-with-east-carolina-in-the-birmingham-bowl-01m970napzzr",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2021"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 12,
+        "l": 11,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Military Bowl",
+          "opponent": "Pittsburgh",
+          "result": "W",
+          "score": "23-17"
+        },
+        "sources": [
+          "https://ecupirates.com/news/2025/12/7/football-east-carolina-returns-to-military-bowl-facing-pittsburgh",
+          "https://en.wikipedia.org/wiki/East_Carolina_Pirates_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 10,
+        "l": 16,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Citrus Bowl",
+          "opponent": "Illinois",
+          "result": "L",
+          "score": "21-17"
+        },
+        "sources": [
+          "https://www.live5news.com/2026/12/06/gamecocks-set-face-east-carolina-2026-jlab-birmingham-bowl/",
+          "https://en.wikipedia.org/wiki/List_of_South_Carolina_Gamecocks_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2579/schedule?season=2024&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "South Carolina beat East Carolina five straight times from 2011 to 2021, the first of them 56-37 in Charlotte.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/151/schedule?season=2011",
+          "https://www.si.com/college/southcarolina/south-carolina-matches-up-with-east-carolina-in-the-birmingham-bowl-01m970napzzr"
+        ]
+      }
+    ],
+    "notes": "Re-verified: 15-5 and 21st meeting from South Carolina's release (via Live 5) and SI; ESPN shows SC wins in 2011 (56-37, Charlotte), 2012, 2014, 2016 and 2021. ECU 12-11: ECU's 2025 Military Bowl preview said 11-11 all-time in the postseason before the 23-17 win, and Wikipedia lists 23 games, 12-11. ECU's count includes small-college bowls from the 1950s and 1960s. South Carolina 10-16 is the school's figure and matches Wikipedia's 26-game list."
+  },
+  {
+    "id": "401874425",
+    "away": "Oklahoma State",
+    "home": "Clemson",
+    "blurb": "Oklahoma State and Clemson meet for the first time. Both know this Orlando bowl well: the Cowboys won it after the 2017 and 2020 seasons, and Clemson is 3-1 in the game across its many names.",
+    "blurb_claims": [
+      {
+        "claim": "Oklahoma State and Clemson have never met",
+        "sources": [
+          "https://www.live5news.com/2026/12/06/clemson-accepts-invitation-face-oklahoma-state-2026-pop-tarts-bowl/",
+          "https://www.wftv.com/news/local/oklahoma-state-clemson-set-meet-2026-pop-tarts-bowl/V7TNCFUVKREPFD7AQQ5FO66XNA/",
+          "https://kfor.com/sports/oklahoma-state-football-set-to-play-in-pop-tarts-bowl/amp/"
+        ]
+      },
+      {
+        "claim": "Oklahoma State won this bowl in the 2017 and 2020 seasons",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Oklahoma_State_Cowboys_football",
+          "https://en.wikipedia.org/wiki/Pop-Tarts_Bowl"
+        ]
+      },
+      {
+        "claim": "Clemson is 3-1 in this bowl",
+        "sources": [
+          "https://www.live5news.com/2026/12/06/clemson-accepts-invitation-face-oklahoma-state-2026-pop-tarts-bowl/",
+          "https://en.wikipedia.org/wiki/List_of_Clemson_Tigers_bowl_games"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://www.live5news.com/2026/12/06/clemson-accepts-invitation-face-oklahoma-state-2026-pop-tarts-bowl/",
+        "https://www.wftv.com/news/local/oklahoma-state-clemson-set-meet-2026-pop-tarts-bowl/V7TNCFUVKREPFD7AQQ5FO66XNA/",
+        "https://kfor.com/sports/oklahoma-state-football-set-to-play-in-pop-tarts-bowl/amp/"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 22,
+        "l": 12,
+        "t": 0,
+        "last": {
+          "season": 2023,
+          "bowl": "Texas Bowl",
+          "opponent": "Texas A&M",
+          "result": "W",
+          "score": "31-23"
+        },
+        "sources": [
+          "https://okstate.com/news/2023/12/21/cowboy-football-game-notes-cowboys-take-on-aggies-in-taxact-texas-bowl",
+          "https://en.wikipedia.org/wiki/Oklahoma_State_Cowboys_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/197/schedule?season=2023&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": null,
+        "l": null,
+        "t": null,
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Penn_State_Nittany_Lions_bowl_games",
+          "https://gopsusports.com/news/2025/12/27/postgame-notes-penn-state-vs-clemson-pinstripe-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/213/schedule?season=2025&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football (checked by build_previews.py --verify)"
+        ],
+        "last": {
+          "season": 2025,
+          "bowl": "Pinstripe Bowl",
+          "opponent": "Penn State",
+          "result": "L",
+          "score": "22-10"
+        }
+      }
+    },
+    "facts": [
+      {
+        "text": "Oklahoma State beat Virginia Tech 30-21 in the 2017 Camping World Bowl and Miami 37-34 in the 2020 Cheez-It Bowl, both earlier names of this game.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Oklahoma_State_Cowboys_football",
+          "https://hokiesports.com/virginia-tech-bowl-history"
+        ]
+      }
+    ],
+    "notes": "Clemson bowl record set to null: Clemson's own count treats College Football Playoff games as bowls, including four CFP title games and the 2024 first-round game at Texas, and its 22-year 'bowl streak' includes that first-round season. Under the brief's rules (no on-campus first round; title games are not bowls) the count cannot be matched to any published figure, so it was left out. Clemson's last bowl by any count was the 2025 Pinstripe Bowl, L 22-10 to Penn State (ESPN). Oklahoma State 22-12: okstate.com's 2023 Texas Bowl notes had 21-12 before the 31-23 win; no bowl in 2024 or 2025 (KFOR: first bowl since the 2023 campaign); Wikipedia shows 22-12. WFTV says this is Oklahoma State's third appearance in the game and Clemson's fifth. Review 2026-12-12 (main session): home last bowl taken from the Penn State entry (batch 4), which carries its own sources; ESPN-checked."
+  },
+  {
+    "id": "401874426",
+    "away": "Houston",
+    "home": "Oregon",
+    "blurb": "Oregon has won all three meetings with Houston, but the teams have not played since 2007. Houston comes in off a Texas Bowl win over LSU, and Oregon makes its fourth Alamo Bowl appearance.",
+    "blurb_claims": [
+      {
+        "claim": "Oregon leads the series 3-0",
+        "sources": [
+          "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations",
+          "https://www.kptv.com/2026/12/06/ducks-alamo-beavs-get-poinsettia-bid-hopes-head-to-head-bowl-matchup-dashed/"
+        ]
+      },
+      {
+        "claim": "The teams last met in 2007",
+        "sources": [
+          "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations",
+          "https://www.kptv.com/2026/12/06/ducks-alamo-beavs-get-poinsettia-bid-hopes-head-to-head-bowl-matchup-dashed/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/248/schedule?season=2007"
+        ]
+      },
+      {
+        "claim": "Houston won its last bowl, the Texas Bowl over LSU",
+        "sources": [
+          "https://uhcougars.com/news/2025/12/23/football-preview-21-cougars-remain-home-for-battle-of-the-bayous-at-nrg-stadium-in-texas-bowl",
+          "https://www.cbssports.com/college-football/news/weigman-throws-4-touchdown-passes-as-houston-beats-lsu-38-35-in-texas-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/248/schedule?season=2025&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Fourth Alamo Bowl appearance for Oregon",
+        "sources": [
+          "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations",
+          "https://www.kptv.com/2026/12/06/ducks-alamo-beavs-get-poinsettia-bid-hopes-head-to-head-bowl-matchup-dashed/",
+          "https://en.wikipedia.org/wiki/List_of_Oregon_Ducks_bowl_games"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 3,
+      "away_wins": 0,
+      "home_wins": 3,
+      "ties": 0,
+      "last": {
+        "season": 2007,
+        "winner": "Oregon",
+        "score": "48-27",
+        "bowl": null
+      },
+      "sources": [
+        "https://katu.com/sports/college/oregon-and-oregon-state-learn-their-2026-bowl-game-destinations",
+        "https://www.kptv.com/2026/12/06/ducks-alamo-beavs-get-poinsettia-bid-hopes-head-to-head-bowl-matchup-dashed/",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/248/schedule?season=2007"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 14,
+        "l": 16,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Texas Bowl",
+          "opponent": "LSU",
+          "result": "W",
+          "score": "38-35"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Houston_Cougars_bowl_games",
+          "https://uhcougars.com/news/2025/12/23/football-preview-21-cougars-remain-home-for-battle-of-the-bayous-at-nrg-stadium-in-texas-bowl",
+          "https://www.cbssports.com/college-football/news/weigman-throws-4-touchdown-passes-as-houston-beats-lsu-38-35-in-texas-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/248/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": null,
+        "l": null,
+        "t": null,
+        "sources": [
+          "https://en.wikipedia.org/wiki/Indiana_Hoosiers_football",
+          "https://www.ahsfhs.org/College/Teams2/Bowls3.asp?Team=Indiana",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/84/schedule?season=2025&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football (checked by build_previews.py --verify)"
+        ],
+        "last": {
+          "season": 2025,
+          "bowl": "Peach Bowl (CFP Semifinal)",
+          "opponent": "Indiana",
+          "result": "L",
+          "score": "56-22"
+        }
+      }
+    },
+    "facts": [
+      {
+        "text": "Oregon is 1-2 in the Alamo Bowl, beating Texas after the 2013 season and losing to TCU and Oklahoma.",
+        "sources": [
+          "https://www.kptv.com/2026/12/06/ducks-alamo-beavs-get-poinsettia-bid-hopes-head-to-head-bowl-matchup-dashed/",
+          "https://en.wikipedia.org/wiki/List_of_Oregon_Ducks_bowl_games"
+        ]
+      }
+    ],
+    "notes": "Oregon bowl record set to null: Wikipedia's list counts the 2011 BCS title game, the 2015 CFP title game and the 2025 CFP first-round home game against JMU; published totals range from 18-20 to 18-22 depending on what is counted, and no official Oregon figure was found. Oregon's last bowl under the brief's rules was the 2025-season Peach Bowl (CFP semifinal), L 56-22 to Indiana (ESPN, Wikipedia). Houston 14-16-1: Wikipedia states it after the 2025 Texas Bowl; Houston called that game its 31st bowl appearance; Sports-Reference had 13-16-1 before it. Series: ESPN confirms the 2005 (Oregon 38-24, at Reliant Stadium) and 2007 (Oregon 48-27, at Autzen) meetings; the third meeting predates 2001 and was not checked game by game. Review 2026-12-12 (main session): home last bowl per the agent notes and the Indiana entry; ESPN-checked."
+  }
+]

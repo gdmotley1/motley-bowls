@@ -1,0 +1,882 @@
+[
+  {
+    "id": "401874427",
+    "away": "Louisville",
+    "home": "Auburn",
+    "blurb": "Auburn returns to the Gator Bowl for the first time since the 1974 season, making its seventh trip to Jacksonville. Louisville has won two straight bowl games. The Tigers won both previous meetings, 16-3 in 1974 and 31-24 to open the 2015 season.",
+    "blurb_claims": [
+      {
+        "claim": "Auburn's Gator Bowl trip is its seventh and its first since the 1974 season",
+        "sources": [
+          "https://auburntigers.com/news/2026/12/06/auburn-returns-to-gator-bowl-after-52-years-to-face-louisville",
+          "https://abc3340.com/sports/auburn-university/auburn-returns-to-gator-bowl-after-52-years-to-face-louisville"
+        ]
+      },
+      {
+        "claim": "Louisville has won two straight bowl games (2024 Sun Bowl, 2025 Boca Raton Bowl)",
+        "sources": [
+          "https://gocards.com/news/2026/12/6/football-louisville-slated-to-play-auburn-in-taxslayer-gator-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/97/schedule?season=2024&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/97/schedule?season=2025&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Auburn won both previous meetings, 16-3 in 1974 and 31-24 to open the 2015 season",
+        "sources": [
+          "https://auburntigers.com/news/2026/12/06/auburn-returns-to-gator-bowl-after-52-years-to-face-louisville",
+          "https://gocards.com/news/2026/12/6/football-louisville-slated-to-play-auburn-in-taxslayer-gator-bowl",
+          "https://www.espn.com/college-football/game/_/gameId/400603829"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 2,
+      "away_wins": 0,
+      "home_wins": 2,
+      "ties": 0,
+      "last": {
+        "season": 2015,
+        "winner": "Auburn",
+        "score": "31-24",
+        "bowl": null
+      },
+      "sources": [
+        "https://auburntigers.com/news/2026/12/06/auburn-returns-to-gator-bowl-after-52-years-to-face-louisville",
+        "https://gocards.com/news/2026/12/6/football-louisville-slated-to-play-auburn-in-taxslayer-gator-bowl",
+        "https://www.espn.com/college-football/game/_/gameId/400603829"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 14,
+        "l": 13,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Boca Raton Bowl",
+          "opponent": "Toledo",
+          "result": "W",
+          "score": "27-22"
+        },
+        "sources": [
+          "https://gocards.com/news/2026/12/6/football-louisville-slated-to-play-auburn-in-taxslayer-gator-bowl",
+          "https://en.wikipedia.org/wiki/List_of_Louisville_Cardinals_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/97/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 24,
+        "l": 21,
+        "t": 2,
+        "last": {
+          "season": 2023,
+          "bowl": "Music City Bowl",
+          "opponent": "Maryland",
+          "result": "L",
+          "score": "31-13"
+        },
+        "sources": [
+          "https://auburntigers.com/football-quick-facts",
+          "https://en.wikipedia.org/wiki/List_of_Auburn_Tigers_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2/schedule?season=2023&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Auburn's 24-21-2 is from its quick-facts page (47 appearances) and the Wikipedia list infobox; that Wikipedia page's body text says 24-19-2, which does not match its own infobox or Auburn's count. Auburn's release calls this its 48th bowl appearance, consistent with 47 prior. 1974 and 2015 meetings were regular-season games (2015 in Atlanta, neutral site)."
+  },
+  {
+    "id": "401874428",
+    "away": "Penn State",
+    "home": "Kentucky",
+    "blurb": "Penn State and Kentucky have split six meetings 3-3, with one bowl win apiece. Kentucky took the last one, 27-24 in the Citrus Bowl after the 2018 season. The Wildcats are back in a bowl for the first time since the 2023 season.",
+    "blurb_claims": [
+      {
+        "claim": "The series is tied 3-3, including 1-1 in bowl games",
+        "sources": [
+          "https://gopsusports.com/news/2026/12/06/penn-state-to-meet-kentucky-in-liberty-mutual-music-city-bowl",
+          "https://ukathletics.com/news/2026/12/06/kentucky-football-bound-for-the-2026-liberty-mutual-music-city-bowl/"
+        ]
+      },
+      {
+        "claim": "Kentucky won the last meeting 27-24 in the Citrus Bowl after the 2018 season (played Jan. 1, 2019)",
+        "sources": [
+          "https://ukathletics.com/news/2026/12/06/kentucky-football-bound-for-the-2026-liberty-mutual-music-city-bowl/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/96/schedule?season=2018&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Kentucky is in a bowl for the first time since the 2023 season",
+        "sources": [
+          "https://ukathletics.com/news/2026/12/06/kentucky-football-bound-for-the-2026-liberty-mutual-music-city-bowl/",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/96/schedule?season=2024&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/96/schedule?season=2025&seasontype=3"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 6,
+      "away_wins": 3,
+      "home_wins": 3,
+      "ties": 0,
+      "last": {
+        "season": 2018,
+        "winner": "Kentucky",
+        "score": "27-24",
+        "bowl": "Citrus Bowl"
+      },
+      "sources": [
+        "https://gopsusports.com/news/2026/12/06/penn-state-to-meet-kentucky-in-liberty-mutual-music-city-bowl",
+        "https://ukathletics.com/news/2026/12/06/kentucky-football-bound-for-the-2026-liberty-mutual-music-city-bowl/",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/96/schedule?season=2018&seasontype=3"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 33,
+        "l": 21,
+        "t": 2,
+        "last": {
+          "season": 2025,
+          "bowl": "Pinstripe Bowl",
+          "opponent": "Clemson",
+          "result": "W",
+          "score": "22-10"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Penn_State_Nittany_Lions_bowl_games",
+          "https://gopsusports.com/news/2025/12/27/postgame-notes-penn-state-vs-clemson-pinstripe-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/213/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 12,
+        "l": 11,
+        "t": 0,
+        "last": {
+          "season": 2023,
+          "bowl": "Gator Bowl",
+          "opponent": "Clemson",
+          "result": "L",
+          "score": "38-35"
+        },
+        "sources": [
+          "https://ukathletics.com/news/2026/12/06/kentucky-football-bound-for-the-2026-liberty-mutual-music-city-bowl/",
+          "https://en.wikipedia.org/wiki/List_of_Kentucky_Wildcats_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/96/schedule?season=2023&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Penn State beat Kentucky 26-14 in the Outback Bowl after the 1998 season.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Penn_State_Nittany_Lions_bowl_games",
+          "https://onwardstate.com/2018/12/07/penn-state-3-2-in-all-time-series-with-kentucky"
+        ]
+      }
+    ],
+    "notes": "Penn State's own notes say 34-21-2 in 'Bowl/CFP games'; that includes the 2024 CFP first-round home win over SMU (38-10), which the brief excludes, giving 33-21-2, matching the Wikipedia list (56 bowl games). Kentucky's release gives a 12-11 'on-field' record; Wikipedia shows 11-12 because Kentucky vacated its 2021 wins (including the Jan. 2022 Citrus Bowl win over Iowa) in August 2024. School figure used. Kentucky's last bowl was the Gator Bowl played Dec. 29, 2023."
+  },
+  {
+    "id": "401874429",
+    "away": "Florida",
+    "home": "Nebraska",
+    "blurb": "Every Florida-Nebraska meeting has come in a bowl, and Nebraska has won both. The Huskers took the Sugar Bowl 13-10 after the 1974 season, then beat the Gators 62-24 in the Fiesta Bowl to win the national title after the 1995 season.",
+    "blurb_claims": [
+      {
+        "claim": "Both previous meetings were bowl games and Nebraska won both",
+        "sources": [
+          "https://huskers.com/news/2026/12/06/huskers-to-face-florida-in-reliaquest-bowl",
+          "https://floridagators.com/news/2026/12/6/football-gators-headed-to-reliaquest-bowl-for-matchup-with-nebraska"
+        ]
+      },
+      {
+        "claim": "Nebraska won the Sugar Bowl 13-10 on Dec. 31, 1974",
+        "sources": [
+          "https://huskers.com/news/2026/12/06/huskers-to-face-florida-in-reliaquest-bowl",
+          "https://en.wikipedia.org/wiki/List_of_Nebraska_Cornhuskers_bowl_games"
+        ]
+      },
+      {
+        "claim": "Nebraska won the Fiesta Bowl 62-24 for the national title after the 1995 season",
+        "sources": [
+          "https://huskers.com/news/2026/12/06/huskers-to-face-florida-in-reliaquest-bowl",
+          "https://en.wikipedia.org/wiki/1996_Fiesta_Bowl"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 2,
+      "away_wins": 0,
+      "home_wins": 2,
+      "ties": 0,
+      "last": {
+        "season": 1995,
+        "winner": "Nebraska",
+        "score": "62-24",
+        "bowl": "Fiesta Bowl"
+      },
+      "sources": [
+        "https://huskers.com/news/2026/12/06/huskers-to-face-florida-in-reliaquest-bowl",
+        "https://floridagators.com/news/2026/12/6/football-gators-headed-to-reliaquest-bowl-for-matchup-with-nebraska",
+        "https://en.wikipedia.org/wiki/1996_Fiesta_Bowl"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 25,
+        "l": 24,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Gasparilla Bowl",
+          "opponent": "Tulane",
+          "result": "W",
+          "score": "33-8"
+        },
+        "sources": [
+          "https://floridagators.com/news/2026/12/6/football-gators-headed-to-reliaquest-bowl-for-matchup-with-nebraska",
+          "https://en.wikipedia.org/wiki/List_of_Florida_Gators_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/57/schedule?season=2024&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 27,
+        "l": 28,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Las Vegas Bowl",
+          "opponent": "Utah",
+          "result": "L",
+          "score": "44-22"
+        },
+        "sources": [
+          "https://www.huskermax.com/postgame-notes-2025-nebraska-football-vs-utah/",
+          "https://huskers.com/news/2026/12/06/huskers-to-face-florida-in-reliaquest-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/158/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Nebraska 27-28: Nebraska Athletics postgame notes (via HuskerMax) after the 2025 Las Vegas Bowl; Huskers release calls this its 56th bowl game (55 prior). Wikipedia's list text still says 27-27 (written before the 2025 loss). Florida does not count the 1912 Bacardi Bowl."
+  },
+  {
+    "id": "401874396",
+    "away": "SMU",
+    "home": "UCLA",
+    "blurb": "SMU and UCLA meet for the first time since 1994, when the Bruins won 17-10 at the Rose Bowl. SMU won the first four meetings, all between 1935 and 1947. The Mustangs won their last bowl game, beating Arizona 24-19 in the Holiday Bowl.",
+    "blurb_claims": [
+      {
+        "claim": "First meeting since 1994, a 17-10 UCLA win at the Rose Bowl",
+        "sources": [
+          "https://uclabruins.com/news/2026/12/06/ucla-to-face-smu-in-93rd-sun-bowl-on-new-years-eve",
+          "https://smumustangs.com/news/2026/12/6/football-smu-selected-to-play-in-sun-bowl",
+          "https://en.wikipedia.org/wiki/1994_SMU_Mustangs_football_team"
+        ]
+      },
+      {
+        "claim": "SMU won the first four meetings (1935, 1937, 1940, 1947)",
+        "sources": [
+          "https://uclabruins.com/news/2026/12/06/ucla-to-face-smu-in-93rd-sun-bowl-on-new-years-eve",
+          "https://www.winsipedia.com/smu/vs/ucla"
+        ]
+      },
+      {
+        "claim": "SMU beat Arizona 24-19 in the Holiday Bowl after the 2025 season",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2567/schedule?season=2025&seasontype=3",
+          "https://www.cbssports.com/college-football/news/jennings-throws-for-278-yards-to-lead-smu-to-24-19-holiday-bowl-win-over-no-21-arizona"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 5,
+      "away_wins": 4,
+      "home_wins": 1,
+      "ties": 0,
+      "last": {
+        "season": 1994,
+        "winner": "UCLA",
+        "score": "17-10",
+        "bowl": null
+      },
+      "sources": [
+        "https://uclabruins.com/news/2026/12/06/ucla-to-face-smu-in-93rd-sun-bowl-on-new-years-eve",
+        "https://www.winsipedia.com/smu/vs/ucla",
+        "https://en.wikipedia.org/wiki/1994_SMU_Mustangs_football_team"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 8,
+        "l": 11,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Holiday Bowl",
+          "opponent": "Arizona",
+          "result": "W",
+          "score": "24-19"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_SMU_Mustangs_bowl_games",
+          "https://smumustangs.com/news/2025/12/29/football-mustangs-head-west-to-face-arizona-in-holiday-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2567/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": null,
+        "l": null,
+        "t": null,
+        "last": {
+          "season": 2023,
+          "bowl": "LA Bowl",
+          "opponent": "Boise State",
+          "result": "W",
+          "score": "35-22"
+        },
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/26/schedule?season=2023&seasontype=3",
+          "https://en.wikipedia.org/wiki/List_of_UCLA_Bruins_bowl_games"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "SMU's Holiday Bowl win over Arizona was its first bowl win since the 2012 Hawaii Bowl.",
+        "sources": [
+          "https://smumustangs.com/news/2026/1/2/football-holiday-bowl-champions",
+          "https://www.thescore.com/ncaaf/news/3444032"
+        ]
+      }
+    ],
+    "notes": "SMU: its pre-Holiday Bowl notes gave 7-12-1, which includes the 2024 CFP first-round loss at Penn State (excluded by the brief). Wikipedia's game table (8 W, 11 L, 1 T including the 2025 Holiday Bowl, two COVID cancellations not counted) gives 8-11-1, which matches. Wikipedia's lead sentence (17 appearances, 7-9-1) is stale. UCLA w/l/t set null: Wikipedia's text says 18-20-1 through 2023 but its own table has 38 games at 17-20-1 (the 1939 Pineapple Bowl is excluded), Bruin Gold says 17-21-1, and UCLA's release states no record (only that this is its 40th bowl invitation). Winsipedia cited from search snippet only."
+  },
+  {
+    "id": "401874430",
+    "away": "USC",
+    "home": "Ole Miss",
+    "blurb": "USC and Ole Miss meet for the first time. The Trojans are 2-1 in the Las Vegas Bowl, while the Rebels make their first trip to the game. Ole Miss reached the College Football Playoff semifinals last season, falling 31-27 to Miami in the Fiesta Bowl.",
+    "blurb_claims": [
+      {
+        "claim": "First meeting between USC and Ole Miss",
+        "sources": [
+          "https://usctrojans.com/news/2026/12/6/no-12-usc-football-to-face-no-21-ole-miss-in-las-vegas-bowl",
+          "https://olemisssports.com/news/2026/12/6/no-21-football-accepts-invite-to-face-no-12-usc-in-las-vegas-bowl"
+        ]
+      },
+      {
+        "claim": "USC is 2-1 in the Las Vegas Bowl",
+        "sources": [
+          "https://usctrojans.com/news/2026/12/6/no-12-usc-football-to-face-no-21-ole-miss-in-las-vegas-bowl",
+          "https://www.ktnv.com/sports/no-12-usc-and-no-21-ole-miss-to-meet-in-las-vegas-bowl-on-new-years-eve"
+        ]
+      },
+      {
+        "claim": "Ole Miss makes its first Las Vegas Bowl appearance",
+        "sources": [
+          "https://olemisssports.com/news/2026/12/6/no-21-football-accepts-invite-to-face-no-12-usc-in-las-vegas-bowl",
+          "https://usctrojans.com/news/2026/12/6/no-12-usc-football-to-face-no-21-ole-miss-in-las-vegas-bowl"
+        ]
+      },
+      {
+        "claim": "Ole Miss lost 31-27 to Miami in the CFP semifinal at the Fiesta Bowl after the 2025 season",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/145/schedule?season=2025&seasontype=3",
+          "https://en.wikipedia.org/wiki/2026_Fiesta_Bowl_(January)"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://usctrojans.com/news/2026/12/6/no-12-usc-football-to-face-no-21-ole-miss-in-las-vegas-bowl",
+        "https://olemisssports.com/news/2026/12/6/no-21-football-accepts-invite-to-face-no-12-usc-in-las-vegas-bowl"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 36,
+        "l": 21,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Alamo Bowl",
+          "opponent": "TCU",
+          "result": "L",
+          "score": "30-27"
+        },
+        "sources": [
+          "https://usctrojans.com/news/2026/12/6/no-12-usc-football-to-face-no-21-ole-miss-in-las-vegas-bowl",
+          "https://en.wikipedia.org/wiki/List_of_USC_Trojans_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/30/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 28,
+        "l": 16,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Fiesta Bowl",
+          "opponent": "Miami",
+          "result": "L",
+          "score": "31-27"
+        },
+        "sources": [
+          "https://olemisssports.com/news/2026/12/6/no-21-football-accepts-invite-to-face-no-12-usc-in-las-vegas-bowl",
+          "https://en.wikipedia.org/wiki/Ole_Miss_Rebels_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/145/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "USC beat Texas A&M 35-31 in its last Las Vegas Bowl trip, after the 2024 season.",
+        "sources": [
+          "https://usctrojans.com/news/2026/12/6/no-12-usc-football-to-face-no-21-ole-miss-in-las-vegas-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/30/schedule?season=2024&seasontype=3"
+        ]
+      }
+    ],
+    "notes": "USC: official 36-21 excludes one win and one loss vacated by NCAA penalty; original on-field record 37-22 (USC release says this is its 60th bowl appearance). Wikipedia's list said 36-20 before the 2025 Alamo Bowl loss (OT), consistent. Ole Miss: release says 28-16, or 27-16 after vacated wins; school's headline figure used. Wikipedia says 29-16 in 45 'bowl/playoff games' through 2025, which includes the 2025 CFP first-round home win over Tulane (excluded here). Ole Miss's 2025 Sugar Bowl (CFP quarterfinal) win counts; its last bowl was the Fiesta Bowl semifinal played Jan. 2026."
+  },
+  {
+    "id": "401874431",
+    "away": "Baylor",
+    "home": "Missouri",
+    "blurb": "Baylor and Missouri meet for the first time since 2011. Missouri leads the series 10-4, but Baylor won the last two meetings, in 2009 and 2011, the second a 42-39 shootout in Waco.",
+    "blurb_claims": [
+      {
+        "claim": "First meeting since 2011",
+        "sources": [
+          "https://mutigers.com/news/2026/12/06/mizzou-headed-to-houston-for-kinders-texas-bowl-vs-baylor",
+          "https://baylorbears.com/news/2026/12/6/football-bears-to-face-missouri-in-kinders-texas-bowl-on-new-years-eve"
+        ]
+      },
+      {
+        "claim": "Missouri leads the series 10-4",
+        "sources": [
+          "https://mutigers.com/news/2026/12/06/mizzou-headed-to-houston-for-kinders-texas-bowl-vs-baylor",
+          "https://baylorbears.com/news/2026/12/6/football-bears-to-face-missouri-in-kinders-texas-bowl-on-new-years-eve"
+        ]
+      },
+      {
+        "claim": "Baylor won the last two meetings, 2009 and 2011, the 2011 game 42-39 in Waco",
+        "sources": [
+          "https://baylorbears.com/news/2026/12/6/football-bears-to-face-missouri-in-kinders-texas-bowl-on-new-years-eve",
+          "https://www.espn.com/college-football/game/_/gameId/313090239"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 14,
+      "away_wins": 4,
+      "home_wins": 10,
+      "ties": 0,
+      "last": {
+        "season": 2011,
+        "winner": "Baylor",
+        "score": "42-39",
+        "bowl": null
+      },
+      "sources": [
+        "https://baylorbears.com/news/2026/12/6/football-bears-to-face-missouri-in-kinders-texas-bowl-on-new-years-eve",
+        "https://mutigers.com/news/2026/12/06/mizzou-headed-to-houston-for-kinders-texas-bowl-vs-baylor",
+        "https://www.espn.com/college-football/game/_/gameId/313090239"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 14,
+        "l": 14,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Texas Bowl",
+          "opponent": "LSU",
+          "result": "L",
+          "score": "44-31"
+        },
+        "sources": [
+          "https://baylorbears.com/news/2026/12/6/football-bears-to-face-missouri-in-kinders-texas-bowl-on-new-years-eve",
+          "https://en.wikipedia.org/wiki/Baylor_Bears_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/239/schedule?season=2024&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 17,
+        "l": 21,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Gator Bowl",
+          "opponent": "Virginia",
+          "result": "L",
+          "score": "13-7"
+        },
+        "sources": [
+          "https://mutigers.com/news/2026/12/06/mizzou-headed-to-houston-for-kinders-texas-bowl-vs-baylor",
+          "https://www.sports-reference.com/cfb/schools/missouri/bowls.html",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/142/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Missouri 17-21 is the school's count (release lists all 38 games, including the 1925 Christmas Festival, and excludes the canceled 2020 Music City Bowl); Sports-Reference shows 38 bowls, 17-21 (from search snippet). One Wikipedia sentence says 17-22 in 39 bowl games, which appears to count something else or be stale. Baylor's 14-14 is in its release and on Wikipedia."
+  },
+  {
+    "id": "401874432",
+    "away": "Oklahoma",
+    "home": "Wisconsin",
+    "blurb": "Oklahoma and Wisconsin meet for the first time since 1970. The Sooners won both earlier games, 48-21 in Madison in 1969 and 21-7 in Norman in 1970. Wisconsin returns to Orlando's bowl for the first time since the 2013 season.",
+    "blurb_claims": [
+      {
+        "claim": "Oklahoma won both previous meetings, 48-21 in Madison (1969) and 21-7 in Norman (1970)",
+        "sources": [
+          "https://soonersports.com/news/2026/12/6/football-sooners-citrus-bowl-bound-will-face-no-25-wisconsin-on-jan-2",
+          "https://uwbadgers.com/news/2026/12/6/football-no-25-badgers-selected-for-reliaquest-bowl-matchup-versus-no-21-ole-miss",
+          "https://en.wikipedia.org/wiki/1970_Wisconsin_Badgers_football_team"
+        ]
+      },
+      {
+        "claim": "Wisconsin's first trip to the Orlando bowl since the 2013 season",
+        "sources": [
+          "https://uwbadgers.com/news/2026/12/6/football-no-25-badgers-selected-for-reliaquest-bowl-matchup-versus-no-21-ole-miss",
+          "https://soonersports.com/news/2026/12/6/football-sooners-citrus-bowl-bound-will-face-no-25-wisconsin-on-jan-2"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 2,
+      "away_wins": 2,
+      "home_wins": 0,
+      "ties": 0,
+      "last": {
+        "season": 1970,
+        "winner": "Oklahoma",
+        "score": "21-7",
+        "bowl": null
+      },
+      "sources": [
+        "https://soonersports.com/news/2026/12/6/football-sooners-citrus-bowl-bound-will-face-no-25-wisconsin-on-jan-2",
+        "https://uwbadgers.com/news/2026/12/6/football-no-25-badgers-selected-for-reliaquest-bowl-matchup-versus-no-21-ole-miss",
+        "https://en.wikipedia.org/wiki/1970_Wisconsin_Badgers_football_team"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 31,
+        "l": 26,
+        "t": 1,
+        "last": {
+          "season": 2024,
+          "bowl": "Armed Forces Bowl",
+          "opponent": "Navy",
+          "result": "L",
+          "score": "21-20"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Oklahoma_Sooners_bowl_games",
+          "https://soonersports.com/news/2026/12/6/football-sooners-citrus-bowl-bound-will-face-no-25-wisconsin-on-jan-2",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/201/schedule?season=2024&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 19,
+        "l": 16,
+        "t": 0,
+        "last": {
+          "season": 2023,
+          "bowl": "ReliaQuest Bowl",
+          "opponent": "LSU",
+          "result": "L",
+          "score": "35-31"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/List_of_Wisconsin_Badgers_bowl_games",
+          "https://aws.sports-reference.com/cfb/schools/wisconsin/bowls.html",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/275/schedule?season=2023&seasontype=3"
+        ]
+      }
+    },
+    "facts": [],
+    "notes": "Oklahoma's release says 31-27-1 in 59 prior bowls, which counts the 2025 CFP first-round loss at home to Alabama (34-24). Excluding it per the brief gives 31-26-1, matching Wikipedia's list (which lists that game separately, citing OU's bowl history). Wisconsin 19-16: counted from Wikipedia's 35-game table and matches Sports-Reference (search snippet, 35 bowls, 19-16). Wisconsin's last bowl was played Jan. 1, 2024."
+  },
+  {
+    "id": "401874433",
+    "away": "Memphis",
+    "home": "Louisiana Tech",
+    "blurb": "Memphis and Louisiana Tech meet for the first time since 1959, with the series tied 5-5. Louisiana Tech won that last meeting 10-8 in Ruston. The Bulldogs are in a bowl for a third straight season.",
+    "blurb_claims": [
+      {
+        "claim": "Series tied 5-5, first meeting since 1959",
+        "sources": [
+          "https://latechsports.com/news/2026/12/6/football-bulldogs-set-to-face-memphis-in-servpro-first-responder-bowl",
+          "https://gotigersgo.com/news/2026/12/6/football-tigers-to-face-off-against-louisiana-tech-in-servpro-first-responder-bowl"
+        ]
+      },
+      {
+        "claim": "Louisiana Tech won the 1959 meeting 10-8 in Ruston",
+        "sources": [
+          "https://en.wikipedia.org/wiki/1959_Louisiana_Tech_Bulldogs_football_team",
+          "https://digitalcommons.memphis.edu/speccoll-ua-ad-series1/153"
+        ]
+      },
+      {
+        "claim": "Louisiana Tech's third consecutive bowl appearance",
+        "sources": [
+          "https://latechsports.com/news/2026/12/6/football-bulldogs-set-to-face-memphis-in-servpro-first-responder-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2348/schedule?season=2024&seasontype=3",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2348/schedule?season=2025&seasontype=3"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 10,
+      "away_wins": 5,
+      "home_wins": 5,
+      "ties": 0,
+      "last": {
+        "season": 1959,
+        "winner": "Louisiana Tech",
+        "score": "10-8",
+        "bowl": null
+      },
+      "sources": [
+        "https://latechsports.com/news/2026/12/6/football-bulldogs-set-to-face-memphis-in-servpro-first-responder-bowl",
+        "https://gotigersgo.com/news/2026/12/6/football-tigers-to-face-off-against-louisiana-tech-in-servpro-first-responder-bowl",
+        "https://en.wikipedia.org/wiki/1959_Louisiana_Tech_Bulldogs_football_team",
+        "https://digitalcommons.memphis.edu/speccoll-ua-ad-series1/153"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 9,
+        "l": 9,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Gasparilla Bowl",
+          "opponent": "NC State",
+          "result": "L",
+          "score": "31-7"
+        },
+        "sources": [
+          "https://gotigersgo.com/news/2026/12/6/football-tigers-to-face-off-against-louisiana-tech-in-servpro-first-responder-bowl",
+          "https://en.wikipedia.org/wiki/Memphis_Tigers_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/235/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 9,
+        "l": 5,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Independence Bowl",
+          "opponent": "Coastal Carolina",
+          "result": "W",
+          "score": "23-14"
+        },
+        "sources": [
+          "https://latechsports.com/news/2026/12/6/football-bulldogs-set-to-face-memphis-in-servpro-first-responder-bowl",
+          "https://www.nbcsports.com/college-football/news/louisiana-tech-scores-17-in-4th-quarter-beats-coastal-carolina-23-14-to-win-independence-bowl",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2348/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Memphis beat Utah State 38-10 in its only previous First Responder Bowl, after the 2022 season.",
+        "sources": [
+          "https://gotigersgo.com/news/2026/12/6/football-tigers-to-face-off-against-louisiana-tech-in-servpro-first-responder-bowl",
+          "https://www.espn.com/college-football/game/_/gameId/401442000"
+        ]
+      }
+    ],
+    "notes": "Memphis 9-9 is the school's count and includes the 1956 Burley Bowl win, which the NCAA does not sanction (Wikipedia says the same, 9-9 with one canceled game, the 2021 Hawaii Bowl). The AP recap of the 2025 Gasparilla Bowl said Memphis was 9-9 before that loss, which conflicts; school figure used. Excluding the Burley Bowl would make it 8-9."
+  },
+  {
+    "id": "401923399",
+    "away": "Ohio",
+    "home": "North Dakota State",
+    "blurb": "North Dakota State plays its first FBS bowl game after joining the Mountain West this season. Ohio has won seven straight bowl games. The schools have never met.",
+    "blurb_claims": [
+      {
+        "claim": "North Dakota State's first FBS bowl game, in its first FBS season after joining the Mountain West",
+        "sources": [
+          "https://en.wikipedia.org/wiki/North_Dakota_State_Bison_football",
+          "https://gobison.com/news/2026/2/9/ndsu-football-joining-mountain-west-conference",
+          "https://gobison.com/news/2026/12/6/football-ndsu-selected-to-play-ohio-in-snoop-dogg-arizona-bowl"
+        ]
+      },
+      {
+        "claim": "Ohio has won seven straight bowl games",
+        "sources": [
+          "https://ohiobobcats.com/news/2026/12/6/ohio-football-accepts-invitation-to-snoop-dogg-arizona-bowl",
+          "https://www.cbssports.com/college-football/gametracker/recap/NCAAF_20251223_UNLV@OHIO"
+        ]
+      },
+      {
+        "claim": "First meeting between the schools",
+        "sources": [
+          "https://gobison.com/news/2026/12/6/football-ndsu-selected-to-play-ohio-in-snoop-dogg-arizona-bowl",
+          "https://arizonasports.com/ncaa/ohio-to-play-north-dakota-state-in-snoop-dogg-arizona-bowl-in-tucson"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://gobison.com/news/2026/12/6/football-ndsu-selected-to-play-ohio-in-snoop-dogg-arizona-bowl",
+        "https://arizonasports.com/ncaa/ohio-to-play-north-dakota-state-in-snoop-dogg-arizona-bowl-in-tucson"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 9,
+        "l": 8,
+        "t": 0,
+        "last": {
+          "season": 2025,
+          "bowl": "Frisco Bowl",
+          "opponent": "UNLV",
+          "result": "W",
+          "score": "17-10"
+        },
+        "sources": [
+          "https://en.wikipedia.org/wiki/Ohio_Bobcats_football",
+          "https://www.cbssports.com/college-football/gametracker/recap/NCAAF_20251223_UNLV@OHIO",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/195/schedule?season=2025&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 0,
+        "l": 0,
+        "t": 0,
+        "last": null,
+        "label": "No FBS bowl yet",
+        "sources": [
+          "https://en.wikipedia.org/wiki/North_Dakota_State_Bison_football",
+          "https://gobison.com/news/2026/2/9/ndsu-football-joining-mountain-west-conference",
+          "https://gobison.com/news/2026/12/6/football-ndsu-selected-to-play-ohio-in-snoop-dogg-arizona-bowl"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "Ohio beat Wyoming 30-27 in overtime in its only previous Arizona Bowl, after the 2022 season.",
+        "sources": [
+          "https://gobison.com/news/2026/12/6/football-ndsu-selected-to-play-ohio-in-snoop-dogg-arizona-bowl",
+          "https://arizonasports.com/ncaa/ohio-to-play-north-dakota-state-in-snoop-dogg-arizona-bowl-in-tucson",
+          "https://www.espn.com/college-football/game/_/gameId/401443543"
+        ]
+      }
+    ],
+    "notes": "NDSU bowl entry null: it has played no FBS bowl, but Wikipedia lists a 5-1 record in small-college bowls (Mineral Water Bowl 1964, Pecan Bowls 1965/1967/1968, Camellia Bowls 1969/1970), and I found no statement of what NDSU itself counts. FCS playoff games not counted. Ohio 9-8: Wikipedia (17 bowls, 9-8) and the AP recap (won last seven since 2017 after losing eight of the first 10, i.e. 2-8 then 7-0)."
+  },
+  {
+    "id": "401874395",
+    "away": "Iowa State",
+    "home": "LSU",
+    "blurb": "Iowa State and LSU meet for the first time since the 1971 Sun Bowl, which LSU won 33-15. LSU is 0-2 in the Liberty Bowl, while Iowa State makes its fifth appearance in the game.",
+    "blurb_claims": [
+      {
+        "claim": "Only previous meeting was the 1971 Sun Bowl, won by LSU 33-15",
+        "sources": [
+          "https://lsusports.net/news/2026/12/06/lsu-to-face-iowa-state-in-2027-liberty-bowl",
+          "https://cyclones.com/news/2026/12/6/football-iowa-state-to-face-lsu-in-liberty-bowl"
+        ]
+      },
+      {
+        "claim": "LSU is 0-2 in the Liberty Bowl (1978, 1985)",
+        "sources": [
+          "https://lsusports.net/news/2026/12/06/lsu-to-face-iowa-state-in-2027-liberty-bowl",
+          "https://en.wikipedia.org/wiki/List_of_LSU_Tigers_bowl_games"
+        ]
+      },
+      {
+        "claim": "Iowa State's fifth Liberty Bowl (1972, 2012, 2017, 2023 before)",
+        "sources": [
+          "https://cyclones.com/news/2026/12/6/football-iowa-state-to-face-lsu-in-liberty-bowl",
+          "https://en.wikipedia.org/wiki/Iowa_State_Cyclones_football"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 1,
+      "away_wins": 0,
+      "home_wins": 1,
+      "ties": 0,
+      "last": {
+        "season": 1971,
+        "winner": "LSU",
+        "score": "33-15",
+        "bowl": "Sun Bowl"
+      },
+      "sources": [
+        "https://lsusports.net/news/2026/12/06/lsu-to-face-iowa-state-in-2027-liberty-bowl",
+        "https://cyclones.com/news/2026/12/6/football-iowa-state-to-face-lsu-in-liberty-bowl",
+        "https://iowastatedaily.com/165916/sports-football/football-history-of-iowa-state-bowl-games"
+      ]
+    },
+    "bowls": {
+      "away": {
+        "w": 6,
+        "l": 13,
+        "t": 0,
+        "last": {
+          "season": 2024,
+          "bowl": "Pop-Tarts Bowl",
+          "opponent": "Miami",
+          "result": "W",
+          "score": "42-41"
+        },
+        "sources": [
+          "https://cyclones.com/news/2026/12/6/football-iowa-state-to-face-lsu-in-liberty-bowl",
+          "https://en.wikipedia.org/wiki/Iowa_State_Cyclones_football",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/66/schedule?season=2024&seasontype=3"
+        ]
+      },
+      "home": {
+        "w": 31,
+        "l": 25,
+        "t": 1,
+        "last": {
+          "season": 2025,
+          "bowl": "Texas Bowl",
+          "opponent": "Houston",
+          "result": "L",
+          "score": "38-35"
+        },
+        "sources": [
+          "https://lsusports.net/news/2026/12/06/lsu-to-face-iowa-state-in-2027-liberty-bowl",
+          "https://en.wikipedia.org/wiki/List_of_LSU_Tigers_bowl_games",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/99/schedule?season=2025&seasontype=3"
+        ]
+      }
+    },
+    "facts": [
+      {
+        "text": "LSU lost its two earlier Liberty Bowls, 20-15 to Missouri after the 1978 season and 21-7 to Baylor after the 1985 season.",
+        "sources": [
+          "https://lsusports.net/news/2026/12/06/lsu-to-face-iowa-state-in-2027-liberty-bowl",
+          "https://en.wikipedia.org/wiki/List_of_LSU_Tigers_bowl_games",
+          "https://mutigers.com/news/2026/12/06/mizzou-headed-to-houston-for-kinders-texas-bowl-vs-baylor"
+        ]
+      }
+    ],
+    "notes": "1971 Sun Bowl: both schools and the Iowa State Daily give 33-15; a Sports Illustrated table gives 33-13 (rejected). LSU 31-25-1 is the school's figure; Wikipedia's game table matches on the field but marks the 2014 Outback Bowl and 2015 Texas Bowl wins as vacated by the NCAA (2012-2015 wins), which would make it 29-25-1; LSU also does not count the 1907 Bacardi Bowl. Wikipedia's LSU lead sentence (29-24-1) is stale. Iowa State did not play a bowl after the 2025 season."
+  }
+]
