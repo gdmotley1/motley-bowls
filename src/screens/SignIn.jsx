@@ -39,7 +39,7 @@ export default function SignIn({ onSignedIn }) {
   return (
     <div className="signin">
       <p className="signin__kicker">College Football Postseason</p>
-      <h1 className="signin__title">Motley Bowl Pick&apos;em</h1>
+      <h1 className="signin__title">Motley/Posada</h1>
       <p className="signin__sub">Every bowl game, confidence points, plus a Playoff bracket.</p>
 
       {seats && (

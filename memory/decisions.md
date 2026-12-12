@@ -5,8 +5,8 @@ Locked calls. Each states the decision, **Why**, and **How to apply**.
 ## The card is the bowls; the Playoff is a bracket on its own tab
 
 One confidence card of every non-Playoff bowl (36 for 2026-27), points 1 to N each used
-once. The Playoff is a full bracket filled in before the first round, later rounds worth
-more, on the Playoff tab and linked from the bottom of the bowl card. Grant, 2026-12-10.
+once. The Playoff is picked one round at a time (below), later rounds worth more, on the
+Playoff tab and linked from the bottom of the bowl card. Grant, 2026-12-10.
 
 **Why:** James (Grant's dad) asked for the family's paper bowl pick'em plus a bracket. Keeping
 Playoff games off the card means no game is ever scored twice.
@@ -64,5 +64,12 @@ record once decided ("count it towards their record too"). The Board stays bowls
 
 **How to apply:** the slots live in `bowl_bracket_slots` (migration 003) and in `SLOTS` in
 `src/lib/mock.js`; the gate holds them equal. A pick is right when its team won a game in
-that round, so later rounds need no game ids. The bracket locks at the first R1 kickoff and
-nobody sees another bracket before then; both are in SQL.
+that round, so later rounds need no game ids.
+
+**One round at a time since 2026-12-11** (James, through Grant): "the bowl games everybody
+can pick at once, but for the playoffs ... everyone picks each round", and the next round
+opens "once the first round is over". A round opens when every game of the round before is
+final (the phone decides that, from ESPN); every pick is between the two real teams and
+locks at its own game's kickoff, hidden from everyone else until then, like a bowl pick.
+Both are in SQL, migration 005. Picks a player skips score nothing: there is no auto-pick
+on the bracket. Picking the title game still pops the National champions celebration.

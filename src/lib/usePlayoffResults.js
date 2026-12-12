@@ -2,16 +2,16 @@ import { useEffect, useMemo, useState } from 'react'
 import { fetchPlayoffResults, playoffResults } from './espn.js'
 
 /**
- * Every finished Playoff game, from the database and straight from ESPN, once the bracket
- * has locked. Shared by the Playoff tab and the Standings, which counts bracket points too
- * (Grant, 2026-12-11), so the two can never disagree. Polls every five minutes while open.
+ * Every finished Playoff game, from the database and straight from ESPN. Since 2026-12-11
+ * the rounds open off these (one round at a time), so it runs as soon as the bracket has
+ * loaded, not only once something locks. Shared by the Playoff tab and the Standings, so the
+ * two can never disagree. Polls every five minutes while open.
  */
 export function usePlayoffResults(bracket) {
   const [espn, setEspn] = useState(null)
-  const locked = !!bracket?.locked
 
   useEffect(() => {
-    if (!locked) return undefined
+    if (!bracket) return undefined
     let alive = true
     let known = new Map()
     let t = null
@@ -29,7 +29,7 @@ export function usePlayoffResults(bracket) {
       alive = false
       clearTimeout(t)
     }
-  }, [locked])
+  }, [!!bracket])
 
   return useMemo(() => playoffResults(bracket?.results || [], espn), [bracket, espn])
 }

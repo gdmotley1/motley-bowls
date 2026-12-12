@@ -119,7 +119,7 @@ export default function App() {
     <div className="app" data-skin="jumbo">
       <header className="apphdr">
         <div>
-          <span className="apphdr__title">Bowl Pick&apos;em</span>
+          <span className="apphdr__title">Motley/Posada</span>
           <span className="apphdr__week">
             {tab === 'playoff' ? 'Playoff bracket' : cardSize ? `${cardSize} bowls` : ' '}
           </span>
@@ -143,7 +143,7 @@ export default function App() {
           {tab === 'picks' && <Picks me={me} weekId={0} onNavigate={setTab} />}
           {tab === 'board' && <Board me={me} onNavigate={setTab} />}
           {tab === 'standings' && <Standings me={me} />}
-          {tab === 'playoff' && <Playoff me={me} />}
+          {tab === 'playoff' && <Playoff me={me} onNavigate={setTab} />}
         </motion.div>
       </main>
 

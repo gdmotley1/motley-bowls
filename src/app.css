@@ -6260,3 +6260,123 @@ button.jb-row.br-row {
 .st-row .jb-who > span { white-space: nowrap; }
 .st-row .jb-who { min-width: 0; }
 .st-row .jb-who > span { overflow: hidden; text-overflow: ellipsis; }
+
+/* National champions pop-up: picking the title game. Gold confetti over a dark scrim,
+   the school's logo on a gold-lit card, and See standings. The overlay never fades in
+   from 0 (a backgrounded tab pauses the animation half-way); only the card scales. */
+.champ {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.champ__scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(3, 4, 6, 0.86);
+  cursor: pointer;
+}
+.champ__confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.champ__confetti i {
+  position: absolute;
+  top: -24px;
+  height: 14px;
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(255, 214, 90, 0.6);
+  animation: champ-fall linear infinite;
+}
+@keyframes champ-fall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin)); }
+}
+.champ__card {
+  position: relative;
+  width: min(100%, 340px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 30px 22px 18px;
+  border-radius: 22px;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(120% 80% at 50% 0%, #3a2c0c 0%, #14161b 55%, #0b0c0f 100%);
+  border: 2px solid #e0a52a;
+  box-shadow: 0 0 0 1px rgba(255, 226, 122, 0.25), 0 0 60px rgba(245, 197, 66, 0.35),
+    0 24px 60px rgba(0, 0, 0, 0.7);
+  animation: champ-pop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+@keyframes champ-pop {
+  from { transform: scale(0.82); }
+  to { transform: scale(1); }
+}
+.champ__rays {
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 214, 90, 0.1) 0 8deg, transparent 8deg 20deg);
+  animation: champ-spin 24s linear infinite;
+  pointer-events: none;
+}
+@keyframes champ-spin { to { transform: rotate(360deg); } }
+.champ__card > *:not(.champ__rays) { position: relative; }
+.champ__kicker {
+  font: 800 13px/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f5c542;
+}
+.champ__logo {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 150px;
+  margin: 4px 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fff 0%, #e9ecf1 60%, #b9c0ca 100%);
+  box-shadow: 0 0 0 4px #e0a52a, 0 0 40px rgba(245, 197, 66, 0.55);
+}
+.champ__title {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff4c4, #f5c542 55%, #c98a12);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.champ__school {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 44px;
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(245, 197, 66, 0.5);
+  overflow-wrap: anywhere;
+}
+.champ__go {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 52px;
+}
+.champ__stay {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: #c9d1dc;
+  font: 600 14px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .champ__confetti i, .champ__rays { animation: none; }
+  .champ__confetti { display: none; }
+}

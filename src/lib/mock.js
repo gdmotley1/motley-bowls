@@ -27,7 +27,7 @@ function rng(seed) {
 
 let state = null
 
-/* bowl_bracket_slots as migrations 003 and 004 leave it. tests/test_smoke.py holds the two equal. */
+/* bowl_bracket_slots as migrations 003, 004 and 005 leave it. tests/test_smoke.py holds the two equal. */
 export const SLOTS = [
   { slot: 'R1A', round: 'R1', ord: 1, team_a: 'IU', team_b: 'BYU', feed_a: null, feed_b: null, points: 10, label: 'At BYU', kickoff: '2026-12-19T01:00:00Z' },
   { slot: 'R1B', round: 'R1', ord: 2, team_a: 'BOIS', team_b: 'TEX', feed_a: null, feed_b: null, points: 10, label: 'At Texas', kickoff: '2026-12-19T20:30:00Z' },
@@ -37,12 +37,11 @@ export const SLOTS = [
   { slot: 'QFB', round: 'QF', ord: 6, team_a: 'WAKE', team_b: null, feed_a: null, feed_b: 'R1B', points: 20, label: 'Rose Bowl', kickoff: '2027-01-02T01:00:00Z' },
   { slot: 'QFC', round: 'QF', ord: 7, team_a: 'UTAH', team_b: null, feed_a: null, feed_b: 'R1C', points: 20, label: 'Fiesta Bowl', kickoff: '2026-12-31T00:30:00Z' },
   { slot: 'QFD', round: 'QF', ord: 8, team_a: 'ND', team_b: null, feed_a: null, feed_b: 'R1D', points: 20, label: 'Cotton Bowl', kickoff: '2027-01-01T17:00:00Z' },
-  { slot: 'SFA', round: 'SF', ord: 9, team_a: null, team_b: null, feed_a: 'QFA', feed_b: 'QFB', points: 40, label: 'Semifinal', kickoff: null },
-  { slot: 'SFB', round: 'SF', ord: 10, team_a: null, team_b: null, feed_a: 'QFC', feed_b: 'QFD', points: 40, label: 'Semifinal', kickoff: null },
+  { slot: 'SFA', round: 'SF', ord: 9, team_a: null, team_b: null, feed_a: 'QFA', feed_b: 'QFB', points: 40, label: 'Semifinal', kickoff: '2027-01-15T00:30:00Z' },
+  { slot: 'SFB', round: 'SF', ord: 10, team_a: null, team_b: null, feed_a: 'QFC', feed_b: 'QFD', points: 40, label: 'Semifinal', kickoff: '2027-01-15T00:30:00Z' },
   { slot: 'F', round: 'F', ord: 11, team_a: null, team_b: null, feed_a: 'SFA', feed_b: 'SFB', points: 80, label: 'National Championship', kickoff: '2027-01-26T00:30:00Z' },
 ]
 const SEED = { UGA: 1, UTAH: 2, ND: 3, WAKE: 4, TEX: 5, TENN: 6, MIA: 7, BYU: 8, IU: 9, TTU: 10, IOWA: 11, BOIS: 12 }
-const BRACKET_LOCK = Date.parse('2026-12-19T01:00:00Z')
 const sideOf = (s, p) => [s.team_a ?? p[s.feed_a], s.team_b ?? p[s.feed_b]]
 /* Fill a bracket slot by slot, the better seed winning about two times in three. */
 function fillBracket(r) {
@@ -100,9 +99,18 @@ async function load() {
     )
   })
 
-  // Brackets for everyone but entry 1, and invented Playoff finals for any game ?at= passed.
-  const brackets = new Map(entries.slice(1).map((e, k) => [e.id, fillBracket(rng(300 + k))]))
+  // An invented Playoff, finals for any game ?at= passed, and everyone but entry 1 picking
+  // each game between the two teams really in it (one round at a time since 2026-12-11).
   const truth = fillBracket(rng(999))
+  const brackets = new Map(
+    entries.slice(1).map((e, k) => {
+      const r = rng(300 + k)
+      // Only games that could have been picked by now: the first round, and any game whose
+      // round has started.
+      const could = SLOTS.filter((x) => x.round === 'R1' || now() >= Date.parse(x.kickoff))
+      return [e.id, Object.fromEntries(could.map((x) => [x.slot, sideOf(x, truth)[r() < 0.6 ? 0 : 1]]))]
+    }),
+  )
   const results = SLOTS.filter((x) => x.kickoff && Date.parse(x.kickoff) <= now()).map((x) => {
     const [a, b] = sideOf(x, truth)
     return { round: x.round, winner: truth[x.slot], loser: truth[x.slot] === a ? b : a }
@@ -150,31 +158,38 @@ const norm = (n) => n.trim().replace(/\s+/g, ' ')
 const HANDLERS = {
   bowl_get_bracket(s, { p_token }) {
     const e = me(s, p_token)
-    const locked = now() >= BRACKET_LOCK
+    const shut = new Set(SLOTS.filter((x) => now() >= Date.parse(x.kickoff)).map((x) => x.slot))
+    const only = (p) => Object.fromEntries(Object.entries(p).filter(([k]) => shut.has(k)))
     return {
-      lock_at: new Date(BRACKET_LOCK).toISOString(),
-      locked,
-      slots: SLOTS,
+      lock_at: SLOTS.map((x) => x.kickoff).sort()[0],
+      locked: shut.size > 0,
+      slots: SLOTS.map((x) => ({ ...x, locks_at: x.kickoff, locked: shut.has(x.slot) })),
       mine: s.brackets.get(e.id) || {},
-      entries: locked
-        ? s.entries
-            .filter((x) => s.brackets.has(x.id))
-            .map((x) => ({ id: x.id, name: x.name, color: x.color, team_id: x.team_id, picks: s.brackets.get(x.id) }))
-        : [],
+      entries: s.entries
+        .filter((x) => Object.keys(only(s.brackets.get(x.id) || {})).length)
+        .map((x) => ({ id: x.id, name: x.name, color: x.color, team_id: x.team_id, picks: only(s.brackets.get(x.id)) })),
       results: s.results,
     }
   },
   bowl_save_bracket(s, { p_token, p_picks }) {
     const e = me(s, p_token)
-    if (now() >= BRACKET_LOCK) fail('The bracket locked when the first round kicked off')
+    // The demo's real teams: a slot's two sides once the games before it are final.
+    const won = Object.fromEntries(s.results.map((r) => [`${r.round}:${r.winner}`, true]))
+    const real = {}
     for (const x of SLOTS) {
-      const pick = p_picks[x.slot]
-      if (!pick) continue
-      const [a, b] = sideOf(x, p_picks)
-      if (!a || !b) fail('Pick the earlier games first')
-      if (pick !== a && pick !== b) fail('That team cannot be in that game')
+      const side = (team, feed) => team ?? (real[feed] || []).find((t) => won[`${SLOTS.find((y) => y.slot === feed).round}:${t}`]) ?? null
+      real[x.slot] = [side(x.team_a, x.feed_a), side(x.team_b, x.feed_b)]
     }
-    s.brackets.set(e.id, { ...p_picks })
+    const mine = { ...(s.brackets.get(e.id) || {}) }
+    for (const [k, v] of Object.entries(p_picks)) {
+      const x = SLOTS.find((y) => y.slot === k)
+      if (!x) fail('That game is not in the bracket')
+      if (now() >= Date.parse(x.kickoff)) fail('That game has already kicked off')
+      const [a, b] = real[k]
+      if (a && b ? v !== a && v !== b : !SEED[v]) fail('That team cannot be in that game')
+      mine[k] = v
+    }
+    s.brackets.set(e.id, mine)
     return Object.keys(p_picks).length
   },
   bowl_list_entries: (s) =>

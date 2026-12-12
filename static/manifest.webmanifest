@@ -1,13 +1,13 @@
 {
-  "name": "Motley Bowl Pick'em",
-  "short_name": "Bowl Pick'em",
-  "description": "Motley family bowl pick'em and Playoff bracket.",
+  "name": "Motley/Posada",
+  "short_name": "Motley/Posada",
+  "description": "The Motley/Posada bowl pick'em and Playoff bracket.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#28313d",
-  "theme_color": "#28313d",
+  "background_color": "#0b0c0f",
+  "theme_color": "#0b0c0f",
   "icons": [
     {
       "src": "icons/icon-180.png",

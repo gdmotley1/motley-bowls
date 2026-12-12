@@ -30,27 +30,36 @@ export const ROUNDS = [
   { id: 'F', top: 'Title', bottom: 'game', title: 'National title' },
 ]
 
-/** The two teams a slot holds given these picks, or null for a side not decided yet. */
-export function sides(slot, picks) {
-  return [
-    slot.team_a ?? picks[slot.feed_a] ?? null,
-    slot.team_b ?? picks[slot.feed_b] ?? null,
-  ]
+/**
+ * The bracket as it really stands, from the finished games: the two teams in each slot
+ * where known and each slot's winner. Since 2026-12-11 the Playoff is picked one round at a
+ * time (James, through Grant), so a pick is always on two real teams, never a guess at who
+ * will get there. results: [{ round, winner, loser }].
+ */
+export function bracketWorld(slots, results) {
+  const teams = {}
+  const winner = {}
+  for (const s of [...slots].sort((x, y) => x.ord - y.ord)) {
+    const a = s.team_a ?? winner[s.feed_a] ?? null
+    const b = s.team_b ?? winner[s.feed_b] ?? null
+    teams[s.slot] = [a, b]
+    const r = a && b && results.find((x) => x.round === s.round && (x.winner === a || x.winner === b))
+    if (r) winner[s.slot] = r.winner
+  }
+  return { teams, winner }
 }
 
-/**
- * Set one pick and drop every later pick it made impossible. Changing a first-round winner
- * clears that team from the quarterfinal and beyond, and only where it no longer fits.
- */
-export function choose(slots, picks, slotId, abbr) {
-  const next = { ...picks, [slotId]: abbr }
-  for (const s of [...slots].sort((x, y) => x.ord - y.ord)) {
-    const p = next[s.slot]
-    if (!p) continue
-    if (!sides(s, next).includes(p)) delete next[s.slot]
-  }
-  return next
+/** A round opens once every game of the round before it is final. The first is always open. */
+export function roundOpen(slots, world, round) {
+  const i = ROUNDS.findIndex((r) => r.id === round)
+  if (i <= 0) return true
+  const prev = ROUNDS[i - 1].id
+  return slots.filter((s) => s.round === prev).every((s) => world.winner[s.slot])
 }
+
+/** A slot is shut from its kickoff on, whatever the server last said. */
+export const slotLocked = (s, at = Date.now()) =>
+  !!s.locked || (!!s.locks_at && at >= Date.parse(s.locks_at))
 
 /** How many of a round's games still need a pick. */
 export const leftIn = (slots, picks, round) =>

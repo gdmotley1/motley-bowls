@@ -239,18 +239,24 @@ def _node(script: str):
     return json.loads(out.stdout)
 
 
-def test_bracket_is_locked_and_hidden_in_postgres():
-    get = re.search(r"function bowl_get_bracket.*?end \$\$;", BRACKET, re.S).group(0)
-    save = re.search(r"function bowl_save_bracket.*?end \$\$;", BRACKET, re.S).group(0)
-    # nobody else's bracket before the lock, and no writes after it
-    assert "case when not is_locked then '[]'::jsonb" in get
-    assert "now() >= _bowl_bracket_lock()" in save
-    # a pick must be one of the two teams that slot can hold
-    assert "pick not in (a, b)" in save
-    assert "where playoff and round = 'R1'" in BRACKET
-    assert "create policy" not in BRACKET.lower()
+ROUNDS_SQL = read("migrations", "005_bracket_round_by_round.sql")
+
+
+def test_bracket_is_locked_and_hidden_per_game_in_postgres():
+    # One round at a time (James, through Grant, 2026-12-11): each pick locks at its own
+    # game's kickoff and stays hidden from everyone else until then.
+    get = re.search(r"function bowl_get_bracket.*?end \$\$;", ROUNDS_SQL, re.S).group(0)
+    save = re.search(r"function bowl_save_bracket.*?end \$\$;", ROUNDS_SQL, re.S).group(0)
+    assert "now() >= o_locks_at" in get and "p.slot = any(shut)" in get
+    assert get.count("p.slot = any(shut)") == 2  # the picks, and who shows up at all
+    assert "now() >= st.o_locks_at" in save and "That game has already kicked off" in save
+    assert "v = any(st.o_possible)" in save
+    assert "on conflict (entry_id, slot) do update" in save and "delete from" not in save
+    assert "revoke all on function _bowl_bracket_state()" in ROUNDS_SQL
+    assert "create policy" not in ROUNDS_SQL.lower()
+    # guesses at later rounds made under the old rules go; first-round picks stand
+    assert "delete from bowl_bracket_picks where slot in (select slot from bowl_bracket_slots where round <> 'R1')" in ROUNDS_SQL
     assert "revoke all on bowl_bracket_slots, bowl_bracket_picks from anon, authenticated" in BRACKET
-    assert "revoke all on function _bowl_bracket_lock()" in BRACKET
 
 
 def test_demo_bracket_matches_the_sql_seed():
@@ -271,29 +277,39 @@ def test_demo_bracket_matches_the_sql_seed():
     assert sum(r["points"] for r in sql) == 280
 
 
-def test_changing_a_pick_clears_only_what_it_broke_and_scoring_counts_rounds():
+def test_rounds_open_one_at_a_time_on_real_results_and_scoring_counts_rounds():
     got = _node("""
 import { SLOTS } from './src/lib/mock.js'
-import { choose, scoreBracket } from './src/lib/bracket.js'
-let p = {}
-for (const [s, t] of [['R1A','IU'],['R1B','TEX'],['R1C','MIA'],['R1D','TENN'],['QFA','IU'],['QFB','TEX'],
-                      ['QFC','UTAH'],['QFD','ND'],['SFA','IU'],['SFB','ND'],['F','IU']]) p = choose(SLOTS, p, s, t)
-const full = Object.keys(p).length
-const swapped = choose(SLOTS, p, 'R1A', 'BYU')        // Indiana gone: QFA, SFA and F clear
-const keep = choose(SLOTS, p, 'R1B', 'BOIS')          // Texas gone from QFB only
-const score = scoreBracket(SLOTS, p, [
-  { round: 'R1', winner: 'IU', loser: 'BYU' }, { round: 'QF', winner: 'IU', loser: 'UGA' },
-  { round: 'R1', winner: 'BOIS', loser: 'TEX' },
-])
-console.log(JSON.stringify({ full, swapped: Object.keys(swapped).sort(), keep: Object.keys(keep).sort(),
-  points: score.points, max: score.max }))
+import { bracketWorld, roundOpen, scoreBracket, slotLocked } from './src/lib/bracket.js'
+const r1 = [{ round: 'R1', winner: 'IU', loser: 'BYU' }, { round: 'R1', winner: 'BOIS', loser: 'TEX' },
+            { round: 'R1', winner: 'MIA', loser: 'TTU' }]
+const three = bracketWorld(SLOTS, r1)
+const all = [...r1, { round: 'R1', winner: 'TENN', loser: 'IOWA' }]
+const four = bracketWorld(SLOTS, all)
+const qf = [...all, { round: 'QF', winner: 'IU', loser: 'UGA' }]
+const score = scoreBracket(SLOTS, { R1A: 'IU', R1B: 'TEX', QFA: 'IU', QFB: 'WAKE' }, qf)
+const s = SLOTS.find((x) => x.slot === 'QFA')
+console.log(JSON.stringify({
+  qfOpenAfter3: roundOpen(SLOTS, three, 'QF'), qfOpenAfter4: roundOpen(SLOTS, four, 'QF'),
+  sfOpen: roundOpen(SLOTS, four, 'SF'), r1Open: roundOpen(SLOTS, bracketWorld(SLOTS, []), 'R1'),
+  qfa: four.teams.QFA, sfa: four.teams.SFA,
+  before: slotLocked({ ...s, locks_at: s.kickoff }, Date.parse(s.kickoff) - 1),
+  at: slotLocked({ ...s, locks_at: s.kickoff }, Date.parse(s.kickoff)),
+  points: score.points,
+}))
 """)
-    assert got["full"] == 11
-    assert got["swapped"] == sorted(["R1A", "R1B", "R1C", "R1D", "QFB", "QFC", "QFD", "SFB"])
-    assert got["keep"] == sorted(["R1A", "R1B", "R1C", "R1D", "QFA", "QFC", "QFD", "SFA", "SFB", "F"])
-    # R1 IU right (10), QF IU right (20), R1 TEX wrong, QFB TEX dead: 30 earned.
-    # Still live: R1C, R1D (20), QFC, QFD (40), SFA, SFB (80), F (80): max 30 + 220 = 250.
-    assert (got["points"], got["max"]) == (30, 250)
+    assert got["r1Open"] and not got["qfOpenAfter3"] and got["qfOpenAfter4"] and not got["sfOpen"]
+    assert got["qfa"] == ["UGA", "IU"] and got["sfa"] == [None, None]
+    assert (got["before"], got["at"]) == (False, True)
+    # R1A IU right (10), QFA IU right (20), R1B TEX wrong, QFB still to play: 30.
+    assert got["points"] == 30
+
+
+def test_the_playoff_screen_shows_one_open_round():
+    src = read("src", "screens", "Playoff.jsx")
+    assert "roundOpen(slots, world, round)" in src and "slotLocked(slot) || !open" in src
+    assert "Opens once every" in src and "save(slot.slot, abbr)" in src
+    assert "choose(" not in src
 
 
 def test_bracket_round_tabs_are_one_size_and_centred():
@@ -337,3 +353,29 @@ console.log(JSON.stringify(rows.map(r => [r.id, r.rank, r.points, r.bowl, r.brac
     st = read("src", "screens", "Standings.jsx")
     assert "overallStandings(score.players, br)" in st and "usePlayoffResults" in st
     assert "usePlayoffResults" in read("src", "screens", "Playoff.jsx")
+
+
+def test_named_motley_posada_with_the_bracket_climb_icon():
+    # Grant, 2026-12-11: "change the name to Motley/Posada", icon round 3 option 4
+    m = json.loads(read("static", "manifest.webmanifest"))
+    assert m["name"] == m["short_name"] == "Motley/Posada"
+    html = read("index.html")
+    assert "<title>Motley/Posada</title>" in html and 'content="Motley/Posada"' in html
+    assert "Motley/Posada" in read("src", "App.jsx") and "Motley/Posada" in read("src", "screens", "SignIn.jsx")
+    for src in ("index.html", "src/App.jsx", "src/screens/SignIn.jsx", "static/manifest.webmanifest"):
+        assert "Bowl Pick" not in re.sub(r"/\*.*?\*/|<!--.*?-->", "", read(*src.split("/")), flags=re.S), src
+    out = subprocess.run(["python", "scripts/build_icons.py", "--check"], cwd=ROOT, capture_output=True, text=True)
+    assert out.returncode == 0, out.stdout
+
+
+def test_picking_a_champion_pops_national_champions_with_see_standings():
+    # Grant, 2026-12-11: "a pop up with gold confetti and something that says national
+    # champions ... and then a button ... that automatically takes you to standings"
+    src = read("src", "screens", "Playoff.jsx")
+    assert "slot.round === 'F'" in src and "setChamp(abbr)" in src
+    assert "National champions" in src and "See standings" in src
+    assert "onNavigate?.('standings')" in src and "<Portal>" in src
+    assert "<Playoff me={me} onNavigate={setTab} />" in read("src", "App.jsx")
+    css = read("src", "app.css")
+    assert ".champ__confetti i" in css and "@keyframes champ-fall" in css
+    assert "AnimatePresence" not in src
