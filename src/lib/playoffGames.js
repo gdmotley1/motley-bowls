@@ -48,6 +48,9 @@ export function toGame(ev, a, b) {
     kickoff: ev.date,
     tv: comp.broadcasts?.[0]?.names?.[0] || null,
     neutral_site: !!comp.neutralSite,
+    // For the sign over the cards: ESPN's note names the round and the bowl it is played in.
+    bowl: comp.notes?.[0]?.headline || 'College Football Playoff',
+    venue: comp.venue?.fullName || null,
   }
 }
 

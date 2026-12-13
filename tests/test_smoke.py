@@ -539,3 +539,28 @@ def test_every_matchup_has_the_all_time_series_and_only_kept_facts():
     for p in previews.values():
         for fact in p['story'].get('facts') or []:
             assert fact.startswith(build_previews.FACTS_KEPT), fact
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_matchup_top_is_a_bowl_sign_and_a_vs_diamond_never_an_at():
+    # Grant, 2026-12-13, option C: the bowl over the cards without its sponsor, a gold VS
+    # diamond, and AWAY / HOME on a campus game's cards instead of an "@".
+    src = read("src", "components", "Matchup.jsx")
+    assert "mu__sign" in src and "mu__vs" in src and "mu__side" in src
+    cards = src[src.index("function Cards("):src.index("function Form(")]
+    assert "'@'" not in cards and "mu__at" not in src
+    script = """
+import { bowlName } from './src/lib/format.js'
+import fs from 'fs'
+const d = JSON.parse(fs.readFileSync('static/data/bowls.json', 'utf8'))
+const names = (d.games || d).map((g) => bowlName(g))
+names.push(bowlName({ bowl: 'College Football Playoff Quarterfinal at the Rose Bowl Game presented by Prudential' }))
+console.log(JSON.stringify(names))
+"""
+    out = subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT,
+                         capture_output=True, text=True, encoding="utf-8", timeout=60)
+    assert out.returncode == 0, out.stderr
+    names = json.loads(out.stdout)
+    assert all(n and len(n) <= 28 for n in names), names
+    assert "Music City Bowl" in names and "CFP First Round" in names
+    assert names[-1] == "Rose Bowl · CFP Quarterfinal"

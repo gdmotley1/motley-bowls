@@ -5,7 +5,7 @@ import { fetchPreviews, lastBowl, lastMeeting, seriesLine } from '../lib/preview
 import Led from './Led.jsx'
 import Mark from './Mark.jsx'
 import { Rank, Spinner } from './ui.jsx'
-import { kickoffLabel, tvLabel } from '../lib/format.js'
+import { bowlName, kickoffLabel, tvLabel } from '../lib/format.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
 import { rankOf } from '../lib/useRanks.js'
@@ -241,6 +241,11 @@ function Cards({ game, ranks, data, failed, picked, teams, onChoose }) {
      before rendering the update the layout effect asked for. */
   const ref = useRef(null)
   const [fit, setFit] = useState(0)
+  const bowl = bowlName(game)
+  const home = sides[1].school
+  const place = game.neutral_site
+    ? game.venue
+    : [`at ${home}`, game.venue].filter(Boolean).join(' · ')
   const names = sides.map((s) => s.school).join('|')
   useLayoutEffect(() => {
     const lines = (el) => {
@@ -266,6 +271,16 @@ function Cards({ game, ranks, data, failed, picked, teams, onChoose }) {
 
   return (
     <div ref={ref} className={`mu__head${fit ? ` is-fit${fit}` : ''}`}>
+      {/* Option C (Grant, 2026-12-13): the bowl hangs over both cards like an arena sign, a
+          gold VS diamond sits between them, and a campus game tags its cards AWAY and HOME
+          instead of an @. */}
+      {bowl && (
+        <div className="mu__sign">
+          <b>{bowl}</b>
+          {place && <small>{place}</small>}
+        </div>
+      )}
+      <div className="mu__pair">
       {sides.map((s) => {
         const Card = onChoose ? 'button' : 'div'
         const tap = onChoose
@@ -280,6 +295,11 @@ function Cards({ game, ranks, data, failed, picked, teams, onChoose }) {
           <Card key={s.side} className={`mu__card${s.mine ? ' is-mine' : ''}`} {...tap}>
             <span className="mu__stage">
               <Mark id={s.id} abbr={s.abbr} size={100} />
+              {!game.neutral_site && (
+                <span className={`mu__side${s.side === 'home' ? ' is-home' : ''}`}>
+                  {s.side === 'home' ? 'Home' : 'Away'}
+                </span>
+              )}
               {s.mine && (
                 <span className="mu__ribbon">
                   <Check />
@@ -313,7 +333,10 @@ function Cards({ game, ranks, data, failed, picked, teams, onChoose }) {
           </Card>
         )
       })}
-      <span className="mu__at">{game.neutral_site ? 'vs' : '@'}</span>
+      <span className="mu__vs" aria-hidden="true">
+        <b>VS</b>
+      </span>
+      </div>
     </div>
   )
 }

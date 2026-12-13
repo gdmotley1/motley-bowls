@@ -3684,15 +3684,89 @@
    school color reaches these rules. */
 .mu__head {
   position: relative;
+  padding: 12px 10px;
+  border-radius: 4px;
+  background: radial-gradient(70% 60% at 50% 0, rgba(255, 196, 64, 0.22), #030406 70%);
+  box-shadow: inset 0 0 0 1px #1c212a;
+}
+
+.mu__pair {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 22px;
   align-items: stretch;
-  padding: 12px 10px;
-  border-radius: 4px;
-  background: #030406;
-  box-shadow: inset 0 0 0 1px #1c212a;
 }
+
+/* The bowl over both cards, like an arena sign (Grant, 2026-12-13, option C). */
+.mu__sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin: 0 0 12px;
+  text-align: center;
+}
+.mu__sign b {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(255, 210, 94, 0.8);
+}
+.mu__sign small {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd25e;
+}
+
+/* The gold VS diamond on the seam, centred on the logos; it replaces the @ and the old
+   round badge. */
+.mu__vs {
+  position: absolute;
+  top: 69px;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #ffd25e;
+  box-shadow: 0 0 0 3px #030406, 0 0 16px rgba(255, 196, 60, 0.7);
+}
+.mu__vs b {
+  transform: rotate(-45deg);
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 19px;
+  font-weight: 900;
+  color: #1a1204;
+}
+
+/* A campus game: which card is at home, in place of an @. */
+.mu__side {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #000;
+  box-shadow: inset 0 0 0 1px #59616d;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9cfd8;
+}
+.mu__side.is-home { background: #ffd25e; color: #1a1204; box-shadow: none; }
 
 .mu__card {
   display: flex;
@@ -3856,30 +3930,6 @@ button.mu__card:focus-visible {
 
 .mu__cardstats b.mu__nil {
   color: #6d7582;
-}
-
-/* VS is a badge on the seam between the cards, not lettering squeezed into the 22px gap
-   (Grant, 2026-12-13: "the VS is squished"). */
-.mu__at {
-  position: absolute;
-  top: 89px;
-  left: 50%;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: #0b0d11;
-  box-shadow: 0 0 0 2.5px #ffd25e, 0 4px 12px rgba(0, 0, 0, 0.7);
-  font-family: 'Big Shoulders Display', var(--display);
-  font-size: 18px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #ffd25e;
 }
 
 /* --- TV, the spread and the total ------------------------------------------- */

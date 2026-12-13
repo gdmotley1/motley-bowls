@@ -132,3 +132,30 @@ export const tvLabel = (tv) => (tv ? TV_SHORT[tv] || tv : '')
  */
 export const ampList = (xs) =>
   xs.length <= 1 ? xs[0] || '' : `${xs.slice(0, -1).join(', ')} & ${xs[xs.length - 1]}`
+
+/* A bowl's sponsor, dropped from the sign over the matchup cards: "Liberty Mutual Music City
+   Bowl" reads as "Music City Bowl" (Grant, 2026-12-13). Names where the sponsor IS the bowl
+   (Pop-Tarts, ReliaQuest, Duke's Mayo, 68 Ventures, Famous Idaho Potato) are left alone. */
+const SPONSORS = [
+  'IS4S', 'TransPerfect', 'CURE Auto Insurance', 'Union Home Mortgage', 'Sanders Grossman Law',
+  'StaffDNA', 'Radiance Technologies', 'AWM', 'Lockheed Martin', 'San Diego County Credit Union',
+  'Isleta', 'Sheraton', 'Bad Boy Mowers', 'Wasabi', 'Freedom Mortgage', 'The Onion', 'JLab',
+  'Valero', 'TaxSlayer', 'Liberty Mutual', 'Old El Paso', "Kinder's", 'Ethos', 'SERVPRO',
+  'Snoop Dogg', 'AutoZone',
+]
+
+/** "Music City Bowl", "CFP First Round", or null when the game has no bowl name. */
+export function bowlName(game) {
+  const b = game?.bowl
+  if (!b) return null
+  if (/College Football Playoff|CFP/.test(b)) {
+    // "College Football Playoff Quarterfinal at the Rose Bowl Game presented by ..." ->
+    // "Rose Bowl · CFP Quarterfinal"
+    const round = b.match(/First Round|Quarterfinal|Semifinal|National Championship/)?.[0]
+    const host = b.match(/\b(Rose|Sugar|Orange|Cotton|Fiesta|Peach) Bowl\b/)?.[0]
+    const cfp = round ? `CFP ${round}` : 'College Football Playoff'
+    return host ? `${host} · ${cfp}` : cfp
+  }
+  const lead = SPONSORS.find((x) => b.startsWith(`${x} `))
+  return lead ? b.slice(lead.length + 1) : b
+}
