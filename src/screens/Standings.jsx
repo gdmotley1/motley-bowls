@@ -103,9 +103,11 @@ export default function Standings({ me }) {
 
       {/* Your spot, pinned on top wherever you rank: option D3 (Grant, 2026-12-12). One big
           number, your place a ribbon on the corner, the race to first as a bar. */}
-      {mine && (
+      {mine && !started && <Kickoff mine={mine} slate={slate} />}
+
+      {mine && started && (
         <section className="st-you" style={{ '--jb-team': panel(mine) }} aria-label="Your spot">
-          <span className="st-you__ribbon">{started ? `${ordinal(mine.rank)} place` : 'Everyone is level'}</span>
+          <span className="st-you__ribbon">{ordinal(mine.rank)} place</span>
           <div className="st-you__line">
             <div className="st-you__who">
               <Avatar name={mine.name} color={mine.color} teamId={mine.team_id} size={50} />
@@ -121,13 +123,11 @@ export default function Standings({ me }) {
           </div>
           <div className="st-you__race">
             <span>
-              {!started
-                ? 'Points start when the first bowl goes final'
-                : mine.points === lead
-                  ? players[1] && players[1].points < lead
-                    ? `You lead by ${lead - players[1].points}`
-                    : 'Tied for 1st'
-                  : `${lead - mine.points} to catch 1st`}
+              {mine.points === lead
+                ? players[1] && players[1].points < lead
+                  ? `You lead by ${lead - players[1].points}`
+                  : 'Tied for 1st'
+                : `${lead - mine.points} to catch 1st`}
             </span>
             <div className="st-you__bar">
               <i style={{ width: `${lead > 0 ? Math.round((mine.points / lead) * 100) : 0}%` }} />
@@ -159,7 +159,7 @@ export default function Standings({ me }) {
               style={{ '--jb-team': panel(p) }}
             >
               <span className="jb-rank num">{p.rank}</span>
-              <Avatar name={p.name} color={p.color} teamId={p.team_id} size={34} />
+              <Avatar name={p.name} color={p.color} teamId={p.team_id} size={46} />
               <span className="jb-who">
                 <b>
                   {p.name}
@@ -197,5 +197,50 @@ function Moved({ n, today = false }) {
       {Math.abs(n)}
       {today && <i> today</i>}
     </b>
+  )
+}
+
+/**
+ * Before the first bowl is final the scores are all zero, so the top card shows what you can
+ * still do something about: how many of your bowls are picked, and when the first one kicks
+ * off (Grant, 2026-12-13: the "everyone is level" card and its 0 were dinky).
+ */
+function Kickoff({ mine, slate }) {
+  const picked = slate.filter((g) => g.my_pick).length
+  const first = slate.map((g) => g.kickoff).filter(Boolean).sort()[0]
+  const ms = first ? new Date(first) - Date.now() : 0
+  const days = Math.floor(ms / 86400000)
+  const hours = Math.floor((ms % 86400000) / 3600000)
+  const when = first
+    ? new Date(first).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })
+    : ''
+  const all = picked === slate.length
+  return (
+    <section className="st-you st-kick" aria-label="Before kickoff">
+      <span className="st-you__ribbon">{all ? 'All picked' : 'Make your picks'}</span>
+      <div className="st-you__line">
+        <div className="st-you__who">
+          <Avatar name={mine.name} color={mine.color} teamId={mine.team_id} size={50} />
+          <div>
+            <b>{mine.name}</b>
+            <span className="num">
+              {picked} of {slate.length} bowls picked
+            </span>
+          </div>
+        </div>
+        {ms > 0 && (
+          <div className="st-kick__clock">
+            <Led className="st-kick__num">{days > 0 ? `${days}d ${hours}h` : `${hours}h`}</Led>
+            <small>to kickoff</small>
+          </div>
+        )}
+      </div>
+      <div className="st-you__race">
+        <span>{first ? `First bowl ${when} ET` : 'Bowls start soon'}</span>
+        <div className="st-you__bar">
+          <i style={{ width: `${slate.length ? Math.round((picked / slate.length) * 100) : 0}%` }} />
+        </div>
+      </div>
+    </section>
   )
 }

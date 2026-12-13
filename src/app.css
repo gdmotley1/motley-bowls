@@ -7109,3 +7109,30 @@ button.jb-row.br-row {
 .st-pod--1 .st-pod__step { height: 92px; background: linear-gradient(#ffe48a, #e9a21c); box-shadow: 0 0 24px rgba(255, 196, 60, 0.5); }
 .st-pod--2 .st-pod__step { height: 66px; background: linear-gradient(#f1f4f8, #9aa5b5); }
 .st-pod--3 .st-pod__step { height: 48px; background: linear-gradient(#f0b27a, #a35a24); }
+
+/* Standings rows are thick, not the Board's crowd rows: those are 48px to fit twenty on two
+   screens, and read thin and dinky on an iPhone (Grant, 2026-12-13). */
+.jb-panel--crowd.st-list .st-row {
+  grid-template-columns: 34px 46px minmax(0, 1fr) auto;
+  column-gap: 10px;
+  min-height: 72px;
+  margin-bottom: 0;
+  padding: 0 14px 0 10px;
+  border-radius: 10px;
+}
+.st-list .st-row .jb-rank { width: 34px; height: 36px; font-size: 24px; border-radius: 6px; }
+.jb-panel--crowd.st-list .jb-who b { font-size: 24px; line-height: 1.05; }
+.jb-panel--crowd.st-list .jb-who .num { font-size: 14px; }
+.jb-panel--crowd.st-list .jb-pts > span { font-size: 42px; }
+.st-list { display: flex; flex-direction: column; gap: 8px; }
+
+.st-kick__clock { justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.st-kick__num { font-size: 44px; line-height: 0.9; color: #ffd25e; text-shadow: 0 0 14px rgba(255, 196, 60, 0.7); white-space: nowrap; }
+.st-kick__clock small {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9aa5b5;
+}
