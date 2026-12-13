@@ -4,7 +4,8 @@ import { motion } from 'framer-motion'
 import * as api from './lib/api.js'
 import { newBuildAvailable } from './lib/version.js'
 import TeamPicker from './components/TeamPicker.jsx'
-import { loadTeams } from './lib/teams.js'
+import { loadTeams, useTeams } from './lib/teams.js'
+import ProfileCard from './components/ProfileCard.jsx'
 import SignIn from './screens/SignIn.jsx'
 import Picks from './screens/Picks.jsx'
 import Board from './screens/Board.jsx'
@@ -38,6 +39,8 @@ export default function App() {
   const [entries, setEntries] = useState(false)
   const [cardSize, setCardSize] = useState(null)
   const [stale, setStale] = useState(false)
+  const teams = useTeams()
+  const myTeam = me && teams?.find((t) => String(t.id) === String(me.team_id))
 
   useEffect(() => {
     loadTeams()
@@ -172,36 +175,50 @@ export default function App() {
         </button>
       )}
 
+      {/* Your trading card, then the choices as real rows; no Done, the X closes it
+          (Grant, 2026-12-13: the old sheet was a logo and three loose lines of text). */}
       <Sheet open={menu} onClose={() => setMenu(false)} label="Account">
-        <div style={{ display: 'grid', placeItems: 'center', gap: 10, marginBottom: 6 }}>
-          <Avatar name={me.name} color={me.color} teamId={me.team_id} size={56} />
-          <h2 className="sheet__title">{me.name}</h2>
-        </div>
-        <p className="sheet__sub">{me.is_admin ? 'Commissioner' : 'In the pool'}</p>
-        <button
-          className="btn btn--ghost"
-          onClick={() => {
-            setMenu(false)
-            setPicker(true)
-          }}
-        >
-          {me.team_id ? 'Change your logo' : 'Pick your logo'}
-        </button>
-        {me.is_admin && (
+        {menu && <ProfileCard me={me} />}
+        <div className="prow-list">
           <button
-            className="btn btn--ghost"
+            className="prow"
             onClick={() => {
               setMenu(false)
-              setEntries(true)
+              setPicker(true)
             }}
           >
-            Manage entries
+            <span className="prow__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z" /></svg>
+            </span>
+            <span className="prow__txt">
+              {me.team_id ? 'Change your logo' : 'Pick your logo'}
+              {myTeam && <small>{myTeam.school}</small>}
+            </span>
+            <span className="prow__chev" aria-hidden="true">›</span>
           </button>
-        )}
-        <button className="btn btn--led" onClick={() => setMenu(false)}>
-          Done
-        </button>
-        <button className="btn btn--ghost" onClick={signOut}>
+          {me.is_admin && (
+            <button
+              className="prow"
+              onClick={() => {
+                setMenu(false)
+                setEntries(true)
+              }}
+            >
+              <span className="prow__ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="9" cy="8" r="3.2" />
+                  <path d="M3 19c.6-3.5 3-5 6-5s5.4 1.5 6 5M16 5.5a3 3 0 010 5.6M18 14.5c1.6.6 2.6 2 3 4.5" />
+                </svg>
+              </span>
+              <span className="prow__txt">
+                Manage entries
+                <small>Everyone in the pool, reset a PIN</small>
+              </span>
+              <span className="prow__chev" aria-hidden="true">›</span>
+            </button>
+          )}
+        </div>
+        <button className="prow-out" onClick={signOut}>
           Sign out and switch player
         </button>
       </Sheet>

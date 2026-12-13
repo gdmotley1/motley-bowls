@@ -334,7 +334,11 @@ def test_bracket_rounds_step_with_arrows_under_the_bracket():
     src = read("src", "screens", "Playoff.jsx")
     assert "<RoundPager" in src and 'className="br-tabs"' not in src
     assert "/${live.length} picked" not in src and "Starts ${ahead}" in src
-    assert src.index("br-hero__pts") < src.index("<RoundPager")
+    # The pager fits the first screen under the bracket on an iPhone: the points line rides
+    # in its sub and the dots sit inside it (Grant, 2026-12-13: "slightly cut off").
+    assert "br-hero__pts" not in src and "pts each" in src
+    pager = src[src.index("function RoundPager"):]
+    assert pager.index("br-pager__dots") < pager.index("</div>\n        <button")
     assert ".br-tabs" not in read("src", "components", "Coach.jsx")
 
 
@@ -405,7 +409,9 @@ def test_nothing_runs_off_a_375px_iphone():
     css = read("src", "app.css")
     games = re.search(r"\.jb-games \{.*?\}", css, re.S).group(0)
     assert "grid-template-columns: minmax(0, 1fr)" in games  # Board tiles stay on screen
-    assert "flex-wrap: wrap" in re.search(r"\.jb-game__hd \{.*?\}", css, re.S).group(0)
+    # The status chip and the spread stack, so the line never runs off the edge and sits
+    # in the same place on every tile (Grant, 2026-12-13: it hopped beside or under).
+    assert "flex-direction: column" in re.search(r"\.jb-game__hd \{.*?\}", css, re.S).group(0)
     assert ".jb-school.is-long" in css and ".jb-school.is-longer" in css  # "North Carolina"
     assert ".done__date" in css  # "over ARMY" was "over ARM"
     assert "grid-template-columns: 26px auto minmax(0, 1fr)" in css  # "38-35" wrapped
@@ -564,3 +570,52 @@ console.log(JSON.stringify(names))
     assert all(n and len(n) <= 28 for n in names), names
     assert "Music City Bowl" in names and "CFP First Round" in names
     assert names[-1] == "Rose Bowl · CFP Quarterfinal"
+
+
+def test_board_and_playoff_polish_from_the_2026_12_13_sweep():
+    # Grant okayed fixes 1-4, 6, 7 and the bowl-name headers off a phone-width sweep.
+    css = read("src", "app.css")
+    board = read("src", "screens", "Board.jsx")
+    picks = read("src", "screens", "Picks.jsx")
+    playoff = read("src", "screens", "Playoff.jsx")
+    # 1. short bowl names on every tile, never the sponsor's full title
+    assert "{bowlName(game)}" in board and "{bowlName(game)}" in picks
+    assert "{game.bowl}" not in board and "{game.bowl}" not in picks
+    # 3. every leaderboard is the thick Standings row
+    crowd = re.search(r"\.jb-panel--crowd \.jb-row \{.*?\}", css, re.S).group(0)
+    assert "min-height: 72px" in crowd
+    assert "size={30}" not in board and "size={30}" not in playoff
+    # 4. podium scores light up
+    assert ".st-pod__pts > span { font-size: 36px; }" in css
+    # 6 and 7. the split is a bar in two distinct colors; your chip and everyone's on one row
+    assert "jb-split__bar" in board and "pairPanels(" in board
+    assert "took {game.away_abbr}" not in board and "no pick)" not in board
+    assert 'className="jb-mine"' in board
+    # the playoff card headline is the bowl, with the time in the Bowls tab's gold box
+    assert "slotTitle(slot)" in playoff and "CFP · {ROUNDS" not in playoff
+    assert 'className="grow__when"' in playoff
+
+
+def test_series_is_a_tug_of_war_and_the_profile_is_a_trading_card():
+    # Grant, 2026-12-13: "Liberty leads 2-0" read as a score; he picked the tug of war (2)
+    # and the trading-card profile sheet (A) off https://claude.ai/artifact/1rMiPM95K93eCKV1NfhACT
+    import subprocess
+    mu = read("src", "components", "Matchup.jsx")
+    assert "pv-tug__bar" in mu and "pairPanels(" in mu
+    js = ("import {seriesLine as f} from './src/lib/previews.js';"
+          "const s=(a,h,m,t=0)=>({meetings:m,away_wins:a,home_wins:h,ties:t});"
+          "console.log(JSON.stringify([f(s(2,0,2),'Liberty','New Mexico'),f(s(22,17,39),'Arizona St','Washington'),"
+          "f(s(0,0,0),'A','B'),f(s(0,1,1),'A','B'),f(s(3,3,6),'A','B'),f(s(5,0,5),'A','B')]))")
+    out = subprocess.run(["node", "--input-type=module", "-e", js], capture_output=True, text=True,
+                         encoding="utf-8", cwd=ROOT).stdout
+    import json
+    lines = json.loads(out)
+    assert lines == ["Liberty has won both meetings", "Arizona St has won 22 of 39", "First ever meeting",
+                     "B won the only meeting", "Series tied, 3 wins each", "A has won all 5 meetings"]
+    assert not any(re.search(r"\d+-\d+", l) for l in lines)  # nothing that reads as a score
+    app = read("src", "App.jsx")
+    sheet = app[app.index('label="Account"'):app.index('label="Manage entries"')]
+    assert "<ProfileCard" in sheet and "prow" in sheet and "prow-out" in sheet
+    assert ">\n          Done" not in sheet and "btn btn--led" not in sheet  # the X closes it
+    card = read("src", "components", "ProfileCard.jsx")
+    assert all(k in card for k in ("'Place'", "'Points'", "'Record'", "overallStandings"))

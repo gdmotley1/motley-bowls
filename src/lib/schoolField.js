@@ -94,3 +94,26 @@ export function schoolPanel(team, fallback = '#28313d', ceiling = 0.2) {
   while (luminance(hex(f)) > ceiling && f > 0.05) f -= 0.04
   return hex(f)
 }
+
+/** Two #rrggbb colors close enough to read as one. */
+export function near(x, y) {
+  const c = (h, i) => parseInt(h.slice(i, i + 2), 16)
+  return [1, 3, 5].reduce((sum, i) => sum + Math.abs(c(x, i) - c(y, i)), 0) < 110
+}
+
+/**
+ * Panel colors for two schools that never read as one. Iowa State and LSU both light gold;
+ * then the second takes its other school color, or steel when that matches too.
+ */
+export function pairPanels(a, b, fallback = '#3a414c', ceiling = 0.35) {
+  const first = schoolPanel(a, fallback, ceiling)
+  let second = schoolPanel(b, fallback, ceiling)
+  if (near(first, second)) {
+    second =
+      [b?.bg, b?.alt]
+        .filter(Boolean)
+        .map((c) => schoolPanel({ bg: c }, fallback, ceiling))
+        .find((c) => !near(c, first)) || '#5b6472'
+  }
+  return [first, second]
+}

@@ -150,7 +150,7 @@ export default function Playoff({ me, onNavigate }) {
                 aria-label={`See ${p.name}'s bracket`}
               >
                 <span className="jb-rank num">{p.rank}</span>
-                <Avatar name={p.name} color={p.color} teamId={p.team_id} size={30} />
+                <Avatar name={p.name} color={p.color} teamId={p.team_id} size={46} />
                 <span className="jb-who">
                   <b>
                     {p.name}
@@ -194,14 +194,14 @@ export default function Playoff({ me, onNavigate }) {
             picks={shown}
             colorOf={(abbr) => schoolPanel(teamOf(TEAMS[abbr]?.id), PANEL, 0.12)}
           />
-          <p className="br-hero__pts">
-            {pts} {pts === 1 ? 'point' : 'points'} for each {meta.title.toLowerCase().replace(/s$/, '')} pick
-          </p>
         </div>
 
         {/* Option D (Grant, 2026-12-13): no row of round tabs; arrows under the bracket step
             round by round, with the round's day and its games, and a dot for each round. */}
-        <RoundPager rounds={ROUNDS} round={round} slots={slots} shown={shown} world={world} onRound={setRound} />
+        {/* The bracket and this pager fit the first screen on an iPhone, so the points line
+            rides in the pager and the dots sit inside it (Grant, 2026-12-13: "slightly cut off"). */}
+        <RoundPager rounds={ROUNDS} round={round} slots={slots} shown={shown} world={world} pts={pts}
+                    onRound={setRound} />
 
         <div className="br-games">
           {games.map((s) => (
@@ -261,20 +261,37 @@ export default function Playoff({ me, onNavigate }) {
   )
 }
 
+/** "Peach Bowl", "First round", "Semifinal", "National Championship". */
+function slotTitle(slot) {
+  const l = slot.label || ''
+  if (/Bowl$/.test(l)) return l
+  if (slot.round === 'R1') return 'First round'
+  return l || ROUNDS.find((r) => r.id === slot.round)?.title || ''
+}
+
+/** The line beside the time: the round under a bowl's name, the host on a campus game. */
+function slotRound(slot) {
+  const l = slot.label || ''
+  if (slot.round === 'R1') return l.replace(/^At /, 'at ')
+  if (/Bowl$/.test(l)) return { QF: 'Quarterfinal', SF: 'Semifinal', F: 'Title game' }[slot.round] || ''
+  return 'CFP'
+}
+
 function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPick, game, onPreview }) {
   const [a, b] = world.teams[slot.slot]
   const pick = picks[slot.slot]
   return (
     <article className={`grow br-game${pick ? ' is-done' : ''}${locked ? ' is-locked' : ''}`}>
+      {/* The bowl is the headline ("Peach Bowl"), the round and the time under it in the
+          Bowls tab's gold box. It said "CFP · Quarterfinals" on every card with the bowl in
+          small grey type (Grant, 2026-12-13). */}
+      <h4 className="grow__bowl br-game__title">{slotTitle(slot)}</h4>
       <div className="br-game__head">
-        <div>
-          <h4 className="br-game__kick">
-            CFP · {ROUNDS.find((r) => r.id === slot.round)?.title}
-          </h4>
-          <p className="br-game__when">
+        <div className="br-game__meta">
+          <span className="grow__when">
             {slot.round === 'SF' && !(a && b) ? 'Jan 14 or 15' : kickoffLabel(slot.locks_at || slot.kickoff)}
-            {slot.label ? ` · ${slot.label.replace(/^At /, 'at ')}` : ''}
-          </p>
+          </span>
+          <span className="br-game__round">{slotRound(slot)}</span>
         </div>
         {mark && <span className={`br-mark br-mark--${mark}`}>{mark === 'right' ? 'Winner' : 'Missed'}</span>}
         {game && (
@@ -471,7 +488,7 @@ function startsOn(iso) {
 }
 
 /** The round you are on between two arrows, its first day and games, and a dot per round. */
-function RoundPager({ rounds, round, slots, shown, world, onRound }) {
+function RoundPager({ rounds, round, slots, shown, world, pts, onRound }) {
   const at = rounds.findIndex((r) => r.id === round)
   const r = rounds[at]
   const these = slots.filter((x) => x.round === r.id)
@@ -480,9 +497,10 @@ function RoundPager({ rounds, round, slots, shown, world, onRound }) {
     ? new Date(first).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })
     : null
   const n = these.length
+  const each = pts ? ` · ${pts} pts each` : ''
   const sub = roundOpen(slots, world, r.id)
-    ? `${n - leftIn(slots, shown, r.id)} of ${n} picked`
-    : `${day ? `${day} · ` : ''}${n} ${n === 1 ? 'game' : 'games'}`
+    ? `${n - leftIn(slots, shown, r.id)} of ${n} picked${each}`
+    : `${day ? `${day} · ` : ''}${n} ${n === 1 ? 'game' : 'games'}${each}`
   const go = (k) => rounds[k] && onRound(rounds[k].id)
   return (
     <nav className="br-pager" aria-label="Rounds">
@@ -493,6 +511,17 @@ function RoundPager({ rounds, round, slots, shown, world, onRound }) {
         <div className="br-pager__mid" aria-live="polite">
           <b>{r.title}</b>
           <small className="num">{sub}</small>
+          <span className="br-pager__dots">
+            {rounds.map((x, k) => (
+              <button
+                key={x.id}
+                className={k === at ? 'is-on' : undefined}
+                onClick={() => go(k)}
+                aria-label={x.title}
+                aria-current={k === at ? 'true' : undefined}
+              />
+            ))}
+          </span>
         </div>
         <button
           className="br-pager__ar"
@@ -502,17 +531,6 @@ function RoundPager({ rounds, round, slots, shown, world, onRound }) {
         >
           &rsaquo;
         </button>
-      </div>
-      <div className="br-pager__dots">
-        {rounds.map((x, k) => (
-          <button
-            key={x.id}
-            className={k === at ? 'is-on' : undefined}
-            onClick={() => go(k)}
-            aria-label={x.title}
-            aria-current={k === at ? 'true' : undefined}
-          />
-        ))}
       </div>
     </nav>
   )

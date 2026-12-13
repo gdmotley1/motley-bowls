@@ -9,9 +9,9 @@ import { withLive } from '../lib/espn.js'
 import { weekScore } from '../lib/weekScore.js'
 import { useLiveScores } from '../lib/useLiveScores.js'
 import { rankOf, useRanks } from '../lib/useRanks.js'
-import { dateRangeLabel, kickoffLabel } from '../lib/format.js'
+import { bowlName, dateRangeLabel, kickoffLabel } from '../lib/format.js'
 import { useTeams } from '../lib/teams.js'
-import { schoolPanel } from '../lib/schoolField.js'
+import { pairPanels, schoolPanel } from '../lib/schoolField.js'
 
 /**
  * Everyone's picks, revealed game by game as each one kicks off, on the jumbotron.
@@ -162,7 +162,7 @@ function Leaderboard({ score, me, teamOf }) {
           style={{ '--jb-team': schoolPanel(teamOf(p.team_id), p.color) }}
         >
           <span className="jb-rank num">{p.rank}</span>
-          <Avatar name={p.name} color={p.color} teamId={p.team_id} size={30} />
+          <Avatar name={p.name} color={p.color} teamId={p.team_id} size={46} />
           <span className="jb-who">
             <b>
               {p.name}
@@ -250,7 +250,7 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
 
   return (
     <article className={`jb-game is-${state}`}>
-      <h4 className="jb-bowl">{game.bowl}</h4>
+      <h4 className="jb-bowl">{bowlName(game)}</h4>
       <header className="jb-game__hd">
         {state === 'final' && <span className="jb-pill is-final">Final</span>}
         {state === 'live' && (
@@ -270,7 +270,8 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
       {team('away')}
       {team('home')}
 
-      <Crowd game={game} picks={picks} roster={roster} me={me} started={started} done={done} leader={leader} />
+      <Crowd game={game} picks={picks} roster={roster} me={me} started={started} done={done} leader={leader}
+             teamOf={teamOf} />
     </article>
   )
 }
@@ -282,7 +283,7 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
  * send them anyway). After kickoff: how the pool split, your chip, and a tap to see
  * everyone's.
  */
-function Crowd({ game, picks, roster, me, started, done, leader }) {
+function Crowd({ game, picks, roster, me, started, done, leader, teamOf }) {
   const [open, setOpen] = useState(false)
   if (!started) {
     return (
@@ -299,25 +300,45 @@ function Crowd({ game, picks, roster, me, started, done, leader }) {
   const stateOf = (p) =>
     done ? (p.correct ? 'won' : 'lost') : leader ? (p.pick_abbr === leader ? 'ahead' : 'behind') : 'open'
 
+  const ts = [teamOf(game.away_id), teamOf(game.home_id)]
+  const colors = pairPanels(ts[0], ts[1])
+  const sides = ['away', 'home'].map((side, i) => ({
+    n: i ? home : away,
+    name: ts[i]?.school || game[`${side}_school`] || game[`${side}_abbr`],
+    color: colors[i],
+  }))
+
   return (
     <div className="jb-crowd">
-      <div className="jb-split num">
-        <span>{away} took {game.away_abbr}</span>
-        <span>{home} took {game.home_abbr}</span>
+      {/* How the pool split, as a bar in the two schools' colors with the count and the
+          school at each end (Grant, 2026-12-13: "2 took ISU" read as tiny shorthand). */}
+      <div className="jb-split">
+        <div className="jb-split__lbl">
+          <span><b className="num">{sides[0].n}</b> picked {sides[0].name}</span>
+          {missing > 0 && <small className="jb-split__miss">{missing} no pick</small>}
+          <span><b className="num">{sides[1].n}</b> picked {sides[1].name}</span>
+        </div>
+        <div className="jb-split__bar" aria-hidden="true">
+          {sides.map((x, i) => (
+            <i key={i} style={{ flexGrow: x.n, background: x.color }} />
+          ))}
+        </div>
       </div>
-      <div className="jb-picks">
+      {/* Your pick and the way to everyone's, on one row. */}
+      <div className="jb-mine">
         {mine ? (
           <Chip name="You" state={stateOf(mine)} abbr={mine.pick_abbr} teamId={idFor(game, mine.pick_abbr)}
                 value={stateOf(mine) === 'won' ? `+${mine.points}` : mine.confidence} />
         ) : (
           <Chip name="You" state="none" />
         )}
+        {picks.length > 0 && (
+          <button className="jb-more" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+            {open ? 'Hide picks' : 'Everyone\u2019s picks'}
+            <span className={`jb-more__chev${open ? ' is-open' : ''}`} aria-hidden="true">›</span>
+          </button>
+        )}
       </div>
-      {picks.length > 0 && (
-        <button className="jb-more" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-          {open ? 'Hide everyone' : `See everyone's pick${missing > 0 ? ` (${missing} no pick)` : ''}`}
-        </button>
-      )}
       {open && (
         <div className="jb-picks jb-picks--all">
           {[...picks]

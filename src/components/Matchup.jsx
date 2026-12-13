@@ -6,7 +6,7 @@ import Led from './Led.jsx'
 import Mark from './Mark.jsx'
 import { Rank, Spinner } from './ui.jsx'
 import { bowlName, kickoffLabel, tvLabel } from '../lib/format.js'
-import { schoolPanel } from '../lib/schoolField.js'
+import { pairPanels, schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
 import { rankOf } from '../lib/useRanks.js'
 
@@ -372,6 +372,7 @@ function Form({ abbr, games }) {
  */
 function Preview({ game }) {
   const [all, setAll] = useState(null)
+  const teams = useTeams()
   useEffect(() => {
     let alive = true
     fetchPreviews().then((d) => alive && setAll(d))
@@ -387,6 +388,9 @@ function Preview({ game }) {
   const series = seriesLine(story.series, name.away, name.home)
   const last = lastMeeting(story.series)
   const bowls = sides.map((s) => lastBowl(story.bowls?.[s]))
+  const ser = story.series
+  const wins = ser ? [ser.away_wins, ser.home_wins] : [0, 0]
+  const colors = pairPanels(...sides.map((s) => teams?.find((t) => t.id === game[`${s}_id`])))
   const tape = p.tape || {}
   const hasTape = sides.every((s) => tape[s]?.games)
 
@@ -402,7 +406,27 @@ function Preview({ game }) {
       {series && (
         <section className="mu__sec">
           <h4 className="mu__h">All-time series</h4>
-          <p className="pv__big">{series}</p>
+          {/* Tug of war: each school's wins at its end over a bar in its colors, so the
+              record can't be mistaken for a score (Grant, 2026-12-13). */}
+          {ser?.meetings > 0 && (
+            <div className="pv-tug">
+              <div className="pv-tug__ends">
+                {sides.map((s, i) => (
+                  <span key={s} className={`pv-tug__end${wins[i] > wins[1 - i] ? ' is-lead' : ''}`}>
+                    <Mark id={game[`${s}_id`]} abbr={game[`${s}_abbr`]} size={40} />
+                    <b className="num">{wins[i]}</b>
+                    <small>{wins[i] === 1 ? 'win' : 'wins'}</small>
+                  </span>
+                ))}
+              </div>
+              <div className="pv-tug__bar" aria-hidden="true">
+                {sides.map((s, i) =>
+                  wins[i] > 0 ? <i key={s} style={{ flexGrow: wins[i], background: colors[i] }} /> : null,
+                )}
+              </div>
+            </div>
+          )}
+          <p className={ser?.meetings > 0 ? 'pv-tug__say' : 'pv__big'}>{series}</p>
           {last && <p className="pv__sub">{last}</p>}
         </section>
       )}

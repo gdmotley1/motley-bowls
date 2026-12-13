@@ -21,12 +21,18 @@ export function fetchPreviews() {
 /** "South Carolina leads 15-5", "Series tied 3-3-1", or "First meeting". */
 export function seriesLine(s, away, home) {
   if (!s) return null
-  if (s.meetings === 0) return 'First meeting'
-  const t = s.ties ? `-${s.ties}` : ''
-  if (s.away_wins === s.home_wins) return `Series tied ${s.away_wins}-${s.home_wins}${t}`
+  if (s.meetings === 0) return 'First ever meeting'
+  const t = s.ties ? ` (${s.ties} tie${s.ties > 1 ? 's' : ''})` : ''
+  if (s.away_wins === s.home_wins) return `Series tied, ${s.away_wins} wins each${t}`
   const [lead, hi, lo] =
     s.away_wins > s.home_wins ? [away, s.away_wins, s.home_wins] : [home, s.home_wins, s.away_wins]
-  return `${lead} leads ${hi}-${lo}${t}`
+  // Never "leads 2-0": it read as a game score (Grant, 2026-12-13).
+  if (lo === 0 && !s.ties) {
+    if (hi === 1) return `${lead} won the only meeting`
+    if (hi === 2) return `${lead} has won both meetings`
+    return `${lead} has won all ${hi} meetings`
+  }
+  return `${lead} has won ${hi} of ${s.meetings}${t}`
 }
 
 /** "Last met in 2021: South Carolina won 20-17" (in the Gator Bowl, when it was one). */

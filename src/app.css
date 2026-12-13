@@ -2184,10 +2184,9 @@
 
 .jb-game__hd {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   margin-bottom: 8px;
 }
 
@@ -6125,24 +6124,58 @@ button.mu__card:focus-visible {
 }
 
 .jb-crowd { display: grid; gap: 8px; margin-top: 10px; }
-.jb-split {
+/* The pool's split: counts and schools over a bar in the schools' colors. */
+.jb-split { display: grid; gap: 6px; }
+.jb-split__lbl {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   font-size: 14px;
-  font-weight: 700;
-  color: #e9eef5;
+  font-weight: 600;
+  color: #c9d1dc;
+}
+.jb-split__lbl span:last-child { text-align: right; }
+.jb-split__lbl b {
+  margin-right: 3px;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+}
+.jb-split__bar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #232934;
+}
+.jb-split__bar i { flex-basis: 0; min-width: 0; }
+.jb-split__lbl { align-items: baseline; }
+.jb-split__miss { flex: none; font-size: 13px; color: var(--jb-dim, #9aa4b2); }
+
+/* Your chip and the button to everyone's, one row. */
+.jb-mine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: stretch;
 }
 .jb-more {
-  justify-self: start;
-  min-height: 36px;
-  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
+  border-radius: 3px;
   background: rgba(255, 255, 255, 0.06);
   color: #e9eef5;
   font: 700 14px/1 var(--sans, Inter, sans-serif);
+  white-space: nowrap;
 }
+.jb-more__chev { font-size: 20px; line-height: 1; transform: rotate(90deg); transition: transform 0.15s; }
+.jb-more__chev.is-open { transform: rotate(-90deg); }
 .jb-picks--all { max-height: none; }
 
 .playoff-link {
@@ -6197,21 +6230,27 @@ button.mu__card:focus-visible {
 .entries__btns { display: flex; gap: 8px; align-items: center; }
 .entries__act { display: grid; gap: 10px; margin-top: 10px; }
 
-/* The leaderboard sized for a crowd: the family app's rows are 70px with a 58px LED, made
-   for four. Here every row is one line high so twenty people fit on two screens. */
+/* Every leaderboard in the app (Board, Playoff, Standings) uses the Standings row: 72px,
+   a 46px logo, 24px names and a 42px LED. The Board's were 48px to fit twenty on two
+   screens and read thin on an iPhone (Grant, 2026-12-13). */
 .jb-panel--crowd .jb-row {
-  grid-template-columns: 30px 30px minmax(0, 1fr) auto;
-  min-height: 48px;
-  margin-bottom: 4px;
+  grid-template-columns: 34px 46px minmax(0, 1fr) auto;
+  column-gap: 10px;
+  min-height: 72px;
+  margin-bottom: 8px;
+  padding: 0 14px 0 10px;
+  border-radius: 10px;
 }
-.jb-panel--crowd .jb-pts > span { font-size: 34px; }
+.jb-panel--crowd .jb-row .jb-rank { width: 34px; height: 36px; font-size: 24px; border-radius: 6px; }
+.jb-panel--crowd .jb-pts > span { font-size: 42px; }
 .jb-panel--crowd .jb-who b {
-  font-size: 19px;
+  font-size: 24px;
+  line-height: 1.05;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.jb-panel--crowd .jb-who .num { font-size: 13px; white-space: nowrap; }
+.jb-panel--crowd .jb-who .num { font-size: 14px; white-space: nowrap; }
 
 /* ===================================================== the Playoff bracket (option 1) */
 
@@ -6230,8 +6269,8 @@ button.mu__card:focus-visible {
 /* Option 1's hero with option B's bracket (Grant, 2026-12-12). */
 .br-hero {
   position: relative;
-  margin-top: 12px;
-  padding: 16px 12px 14px;
+  margin-top: 4px;
+  padding: 14px 12px 10px;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(255, 210, 94, 0.35);
@@ -6309,22 +6348,20 @@ button.mu__card:focus-visible {
   flex: 1;
   min-width: 0;
 }
-.br-game__kick {
-  margin: 0;
-  font-family: 'Big Shoulders Display', var(--display);
-  font-size: 17px;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #ffd25e;
+.br-game__title { font-size: 19px; }
+.br-game__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.br-game__when {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: #aab3c0;
+.br-game__round {
+  font-size: 14px;
+  font-weight: 700;
+  color: #c9d1dc;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 .br-game__head .grow__preview {
   margin-left: 0;
@@ -6642,6 +6679,43 @@ button.jb-row.br-row {
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #ffd65a;
+}
+
+/* The all-time series as a tug of war (Grant, 2026-12-13). */
+.pv-tug__ends { display: flex; justify-content: space-between; align-items: center; }
+.pv-tug__end { display: flex; align-items: baseline; gap: 6px; }
+.pv-tug__end:last-child { flex-direction: row-reverse; }
+.pv-tug__end .wf-mark, .pv-tug__end > :first-child { align-self: center; }
+.pv-tug__end b {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+}
+.pv-tug__end.is-lead b { color: #ffd65a; text-shadow: 0 0 12px rgba(255, 196, 60, 0.5); }
+.pv-tug__end small {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b9c2cf;
+}
+.pv-tug__bar {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  margin: 10px 0 12px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #232934;
+}
+.pv-tug__bar i { flex-basis: 0; min-width: 0; }
+.pv-tug__say {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
 }
 
 .pv__sub {
@@ -7120,8 +7194,10 @@ button.jb-row.br-row {
   text-transform: uppercase;
   color: #fff;
 }
-.st-pod__pts { font-size: 26px; }
-.st-pod__pts.is-gold { color: #ffd25e; text-shadow: 0 0 14px rgba(255, 196, 60, 0.7); }
+.st-pod__pts { margin: 2px 0 4px; color: #fff; }
+/* 26px of LED dots read dim over the podium (Grant, 2026-12-13); 36px lights up. */
+.st-pod__pts > span { font-size: 36px; }
+.st-pod__pts.is-gold { color: #ffd25e; --jb-glow: rgba(255, 196, 60, 0.85); --jb-glow2: rgba(255, 160, 40, 0.45); }
 .st-pod.is-me .avatar { box-shadow: 0 0 0 3px #ffd25e, 0 0 14px rgba(255, 196, 60, 0.6); }
 .st-pod__step {
   display: grid;
@@ -7279,7 +7355,7 @@ button.jb-row.br-row {
 .st-strip__lights i.is-on { background: #ffd25e; box-shadow: 0 0 6px rgba(255, 196, 60, 0.7); }
 
 /* Round pager under the bracket, option D (Grant, 2026-12-13). */
-.br-pager { margin: 12px 0 4px; }
+.br-pager { margin: 10px 0 4px; }
 .br-pager__bar {
   display: flex;
   align-items: center;
@@ -7323,13 +7399,118 @@ button.jb-row.br-row {
   letter-spacing: 0.06em;
   color: #9aa5b5;
 }
-.br-pager__dots { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+.br-pager__dots { display: flex; justify-content: center; gap: 2px; margin-top: 2px; }
 .br-pager__dots button {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 18px;
+  min-height: 0;
+  min-width: 0;
   padding: 0;
   border: 0;
   background: radial-gradient(circle, #2f3640 0 4.5px, transparent 5px);
   cursor: pointer;
 }
 .br-pager__dots button.is-on { background: radial-gradient(circle, #ffd25e 0 5px, transparent 5.5px); }
+
+/* ============================================ the profile sheet (Grant, 2026-12-13, A)
+   Your trading card, the choices as rows with icons, sign out apart in red. */
+.pcard {
+  margin: 4px 0 14px;
+  overflow: hidden;
+  border: 2px solid #ffd25e;
+  border-radius: 16px;
+  box-shadow: 0 0 22px rgba(255, 196, 60, 0.25);
+  background: #0a0c10;
+}
+.pcard__stage {
+  display: grid;
+  place-items: center;
+  height: 132px;
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--jb-team) 70%, #000), #07080b 72%);
+}
+.pcard__stage .avatar { box-shadow: 0 0 0 3px #fff, 0 8px 22px rgba(0, 0, 0, 0.6); }
+.pcard__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 10px 6px;
+  background: var(--jb-team);
+}
+.pcard__bar b {
+  padding-right: 4px;
+  font: italic 900 32px/1 Archivo, var(--display);
+  font-stretch: 118%;
+  text-transform: uppercase;
+  color: #fff;
+}
+.pcard__bar b.is-long { font-size: 25px; }
+.pcard__tag {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #ffd25e;
+  color: #07080b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pcard__foot { display: grid; grid-template-columns: repeat(3, 1fr); }
+.pcard__foot div { padding: 8px 0 10px; text-align: center; }
+.pcard__foot div + div { border-left: 1px solid #232934; }
+.pcard__foot small {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8d97a5;
+}
+.pcard__foot span {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+}
+.pcard__foot span.is-gold { color: #ffd25e; }
+
+.prow-list { display: grid; gap: 8px; }
+.prow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 14px;
+  border: 1px solid #232934;
+  border-radius: 12px;
+  background: #151a22;
+  color: #f4f7fb;
+  font: 700 16px/1.2 var(--ui, Inter, sans-serif);
+  text-align: left;
+}
+.prow:active { background: #1c222c; }
+.prow__ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #232934;
+}
+.prow__ic svg { width: 20px; height: 20px; fill: none; stroke: #ffd25e; stroke-width: 2.2; }
+.prow__txt { flex: 1; min-width: 0; }
+.prow__txt small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #8d97a5; }
+.prow__chev { color: #5b6472; font-size: 24px; font-weight: 700; }
+.prow-out {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 14px;
+  border: 1.5px solid #6a2222;
+  border-radius: 12px;
+  background: transparent;
+  color: #ff6b6b;
+  font: 800 15px/1 var(--ui, Inter, sans-serif);
+}

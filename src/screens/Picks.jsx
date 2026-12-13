@@ -17,7 +17,7 @@ import {
 } from '../components/ui.jsx'
 import Matchup from '../components/Matchup.jsx'
 import Coach from '../components/Coach.jsx'
-import { dayKey, kickoffLabel, timeLabel, tvLabel } from '../lib/format.js'
+import { bowlName, dayKey, kickoffLabel, timeLabel, tvLabel } from '../lib/format.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
 import { rankOf, useRanks } from '../lib/useRanks.js'
@@ -467,7 +467,7 @@ function ChoosePhase({
 function GameRow({ game, picked, onChoose, isLocked = false, ranks, teamOf, onPreview }) {
   return (
     <article className={`grow${picked ? ' is-done' : ''}${isLocked ? ' is-locked' : ''}`}>
-      <h4 className="grow__bowl">{game.bowl}</h4>
+      <h4 className="grow__bowl">{bowlName(game)}</h4>
       <div className="grow__meta">
         <span className="grow__when">
           {isLocked && <IconLock size={14} />}
