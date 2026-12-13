@@ -27,7 +27,8 @@ export default function Standings({ me }) {
   const [bracket, setBracket] = useState(null)
   const [error, setError] = useState(null)
   const teams = useTeams()
-  const teamOf = useCallback((id) => teams?.find((t) => t.id === id), [teams])
+  // String both sides: the library's ids are strings, an entry's team_id may be a number.
+  const teamOf = useCallback((id) => teams?.find((t) => String(t.id) === String(id)), [teams])
 
   useEffect(() => {
     let alive = true
@@ -59,6 +60,20 @@ export default function Standings({ me }) {
     return overallStandings(score.players, br)
   }, [score, bracket, playoff])
 
+  // Where everyone stood before today's finals, for the "up 2 today" on each name: the same
+  // scoring with every game that kicked off today (Eastern) put back to unplayed.
+  const before = useMemo(() => {
+    if (!games || !rows || !roster || !players) return null
+    const today = etDay(new Date().toISOString())
+    const earlier = games.map((g) =>
+      g.winner_abbr && etDay(g.kickoff) === today ? { ...g, winner_abbr: null } : g,
+    )
+    if (earlier.every((g, i) => g === games[i])) return null
+    const br = bracket?.locked ? bracketStandings(bracket.slots, bracket.entries, playoff) : []
+    return new Map(overallStandings(weekScore(earlier, rows, roster).players, br).map((p) => [p.id, p.rank]))
+  }, [games, rows, roster, players, bracket, playoff])
+  const moved = (p) => (before?.has(p.id) ? before.get(p.id) - p.rank : 0)
+
   if (error) return <p className="err">{error}</p>
   if (!score || !players) return <Spinner />
 
@@ -66,13 +81,18 @@ export default function Standings({ me }) {
   const started = score.graded > 0 || playoff.length > 0
   const bracketOn = playoff.length > 0
 
+  const mine = players.find((p) => p.id === me?.id)
+  const podium = started ? players.slice(0, 3) : []
+  const list = started ? players.slice(3) : players
+  const panel = (p) => schoolPanel(teamOf(p.team_id), p.color)
+  const record = (p) => `${p.correct}-${p.played - p.correct}`
+
   return (
     <div className="jb standings">
       <div className="jb-strip">
         <span>Standings</span>
-        <span className="num">
-          {score.graded}/{score.slateSize} final
-        </span>
+        {/* Before the first final this says when it starts, instead of a yellow box. */}
+        <span className="num">{started ? `${score.graded}/${score.slateSize} final` : 'Starts Tuesday'}</span>
       </div>
 
       {/* How the total is made, in one short line (Grant, 2026-12-12). */}
@@ -81,47 +101,101 @@ export default function Standings({ me }) {
         {score.slateSize}. A right bracket pick scores 10, 20, 40 or 80, by round.
       </p>
 
-      {!started && (
-        <p className="notice">
-          Points start counting when the first bowl goes final, Tuesday night. Everyone is
-          level until then.
-        </p>
+      {/* Your spot, pinned on top wherever you rank: option D3 (Grant, 2026-12-12). One big
+          number, your place a ribbon on the corner, the race to first as a bar. */}
+      {mine && (
+        <section className="st-you" style={{ '--jb-team': panel(mine) }} aria-label="Your spot">
+          <span className="st-you__ribbon">{started ? `${ordinal(mine.rank)} place` : 'Everyone is level'}</span>
+          <div className="st-you__line">
+            <div className="st-you__who">
+              <Avatar name={mine.name} color={mine.color} teamId={mine.team_id} size={50} />
+              <div>
+                <b>{mine.name}</b>
+                <span className="num">
+                  {record(mine)}
+                  <Moved n={moved(mine)} today />
+                </span>
+              </div>
+            </div>
+            <Led className="st-you__pts">{mine.points}</Led>
+          </div>
+          <div className="st-you__race">
+            <span>
+              {!started
+                ? 'Points start when the first bowl goes final'
+                : mine.points === lead
+                  ? players[1] && players[1].points < lead
+                    ? `You lead by ${lead - players[1].points}`
+                    : 'Tied for 1st'
+                  : `${lead - mine.points} to catch 1st`}
+            </span>
+            <div className="st-you__bar">
+              <i style={{ width: `${lead > 0 ? Math.round((mine.points / lead) * 100) : 0}%` }} />
+            </div>
+          </div>
+        </section>
       )}
 
-      {/* A list, not cards, so it still reads with thirty entries (Grant, 2026-12-11). The
-          rows are the Board's leaderboard rows, with the record and how far behind under
-          the name. */}
-      <section className="jb-panel jb-panel--crowd st-list" aria-label="Standings">
-        {players.map((p) => (
-          <div
-            key={p.id}
-            className={`jb-row st-row${started && p.points === lead ? ' is-lead' : ''}${p.id === me?.id ? ' is-me' : ''}`}
-            style={{ '--jb-team': schoolPanel(teamOf(p.team_id), p.color) }}
-          >
-            <span className="jb-rank num">{p.rank}</span>
-            <Avatar name={p.name} color={p.color} teamId={p.team_id} size={34} />
-            <span className="jb-who">
-              <b>
-                {p.name}
-                {p.id === me?.id && <i className="jb-you">You</i>}
-              </b>
-              <span className="num">
-                {p.correct}-{p.played - p.correct}
-                {' · '}
-                {/* Once the Playoff is being played the line carries the bracket points
-                    instead of the gap, which the rank and the LED already show; both would
-                    run under the number on a phone. "Leader", never "0 behind". */}
-                {bracketOn
-                  ? `+${p.bracket} bracket`
-                  : p.points === lead
-                    ? 'Leader'
-                    : `${lead - p.points} behind`}
+      {podium.length === 3 && (
+        <section className="st-podium" aria-label="Top three">
+          {[podium[1], podium[0], podium[2]].map((p, k) => (
+            <div key={p.id} className={`st-pod st-pod--${[2, 1, 3][k]}${p.id === me?.id ? ' is-me' : ''}`}>
+              <Avatar name={p.name} color={p.color} teamId={p.team_id} size={k === 1 ? 64 : 52} />
+              <b>{p.name}</b>
+              <Led className={`st-pod__pts${k === 1 ? ' is-gold' : ''}`}>{p.points}</Led>
+              <div className="st-pod__step num">{p.rank}</div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {/* A list, not cards, so it still reads with thirty entries (Grant, 2026-12-11). */}
+      {list.length > 0 && (
+        <section className="jb-panel jb-panel--crowd st-list" aria-label="Standings">
+          {list.map((p) => (
+            <div
+              key={p.id}
+              className={`jb-row st-row${started && p.points === lead ? ' is-lead' : ''}${p.id === me?.id ? ' is-me' : ''}`}
+              style={{ '--jb-team': panel(p) }}
+            >
+              <span className="jb-rank num">{p.rank}</span>
+              <Avatar name={p.name} color={p.color} teamId={p.team_id} size={34} />
+              <span className="jb-who">
+                <b>
+                  {p.name}
+                  {p.id === me?.id && <i className="jb-you">You</i>}
+                </b>
+                <span className="num">
+                  {record(p)}
+                  {bracketOn && ` · +${p.bracket} bracket`}
+                  <Moved n={moved(p)} />
+                </span>
               </span>
-            </span>
-            <Led className="jb-pts">{p.points}</Led>
-          </div>
-        ))}
-      </section>
+              <Led className="jb-pts">{p.points}</Led>
+            </div>
+          ))}
+        </section>
+      )}
     </div>
+  )
+}
+
+const etDay = (iso) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+
+function ordinal(n) {
+  const t = n % 100
+  if (t >= 11 && t <= 13) return `${n}th`
+  return `${n}${['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`
+}
+
+/** Places gained or lost since this morning, green up or red down. Nothing when unchanged. */
+function Moved({ n, today = false }) {
+  if (!n) return null
+  return (
+    <b className={`st-move ${n > 0 ? 'is-up' : 'is-down'}`}>
+      {n > 0 ? '▲' : '▼'}
+      {Math.abs(n)}
+      {today && <i> today</i>}
+    </b>
   )
 }

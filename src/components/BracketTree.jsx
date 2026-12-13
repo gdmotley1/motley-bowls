@@ -24,7 +24,7 @@ const base = import.meta.env.BASE_URL
 // Quarterfinal order, each with the first-round game that feeds it.
 const QF = ['QFA', 'QFB', 'QFC', 'QFD']
 
-export default function BracketTree({ slots, world, picks }) {
+export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2027' }) {
   if (!world) return null
   const bySlot = Object.fromEntries(slots.map((s) => [s.slot, s]))
   const winner = world.winner
@@ -70,9 +70,10 @@ export default function BracketTree({ slots, world, picks }) {
     spots.push(
       <g key={k} opacity={lost.has(abbr) ? 0.38 : 1}>
         {ring && <circle cx={x} cy={y} r={R + 3.5} fill="none" stroke={GOLD} strokeWidth="2" filter="url(#br-glow)" />}
-        <circle cx={x} cy={y} r={R} fill={ring ? '#fff' : '#1c2027'} stroke={ring ? 'none' : '#333a45'} strokeWidth="1.5" />
+        {/* A pick fills with its school's color, never white: white washed the logo out. */}
+        <circle cx={x} cy={y} r={R} fill={ring ? colorOf(abbr) : '#1c2027'} stroke={ring ? 'none' : '#333a45'} strokeWidth="1.5" />
         <image
-          href={`${base}logos/${t.id}${ring ? '' : '-dark'}.png`}
+          href={`${base}logos/${t.id}-dark.png`}
           x={x - R * 0.78}
           y={y - R * 0.78}
           width={R * 1.56}

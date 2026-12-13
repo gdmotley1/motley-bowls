@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import { markUrl, teamById } from '../lib/teams.js'
+import { schoolPanel } from '../lib/schoolField.js'
 
 const EXIT_MS = 200
 
@@ -170,21 +171,25 @@ export function Chevron({ dir = 'left', size = 16 }) {
  * disappears on a disc of that same colour.
  */
 export function Avatar({ name, color, teamId, size = 26 }) {
-  const [failed, setFailed] = useState(false)
-  const team = failed ? undefined : teamById(teamId)
+  // 0: the dark-ground logo, 1: the school's own pick of logo, 2: initials.
+  const [step, setStep] = useState(0)
+  const team = step > 1 ? undefined : teamById(teamId)
   const box = { width: size, height: size }
 
   if (team) {
+    // The school's color, darkened so it is never a white disc (Rutgers and Miami list white
+    // as their background, and the logo washed out on it: Grant, 2026-12-12).
     return (
-      <span className="avatar avatar--team" style={{ ...box, background: team.bg }}>
+      <span className="avatar avatar--team" style={{ ...box, background: schoolPanel(team, '#28313d', 0.12) }}>
         <img
-          src={markUrl(team)}
+          key={step}
+          src={step === 0 ? `${import.meta.env.BASE_URL}logos/${team.id}-dark.png` : markUrl(team)}
           alt=""
           width={Math.round(size * 0.72)}
           height={Math.round(size * 0.72)}
           loading="lazy"
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() => setStep((n) => n + 1)}
         />
       </span>
     )

@@ -227,7 +227,12 @@ export default function Playoff({ me, onNavigate }) {
                     ? 'Pick your national champion. It locks at kickoff.'
                     : 'Pick the winner of each game. Each one locks at kickoff.'}
           </p>
-          <BracketTree slots={slots} world={world} picks={shown} />
+          <BracketTree
+            slots={slots}
+            world={world}
+            picks={shown}
+            colorOf={(abbr) => schoolPanel(teamOf(TEAMS[abbr]?.id), PANEL, 0.12)}
+          />
           <p className="br-hero__pts">
             {pts} {pts === 1 ? 'point' : 'points'} for each {meta.title.toLowerCase().replace(/s$/, '')} pick
           </p>
@@ -253,15 +258,20 @@ export default function Playoff({ me, onNavigate }) {
         </div>
 
         {open && !whose && stillOpen.length > 0 && (
-          <div className="br-foot">
-            {left > 0 ? (
-              <p className="br-left">{left} still to pick in this round</p>
-            ) : (
-              <p className="br-done">All picked. You can change a pick until its game kicks off.</p>
-            )}
-            <p className="br-status" aria-live="polite">
-              {status === 'saving' ? 'Saving…' : status === 'saved' ? 'Saved' : status}
-            </p>
+          <div className={`br-foot${left > 0 ? '' : ' is-done'}`} aria-live="polite">
+            <span className="br-foot__count num">
+              {games.length - stillOpen.length + stillOpen.filter((x) => picks[x.slot]).length}/{games.length}
+            </span>
+            <span className="br-foot__text">
+              {left > 0 ? `${left} to pick` : 'All picked'}
+              <small>
+                {status === 'saving'
+                  ? 'Saving…'
+                  : status && status !== 'saved'
+                    ? status
+                    : 'Saved. Change any pick until kickoff.'}
+              </small>
+            </span>
           </div>
         )}
 
@@ -286,14 +296,9 @@ export default function Playoff({ me, onNavigate }) {
   )
 }
 
-function SlotCard({ slot, picks, world, open, mark, locked, teamOf, onPick, game, onPreview }) {
+function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPick, game, onPreview }) {
   const [a, b] = world.teams[slot.slot]
   const pick = picks[slot.slot]
-  const name = (abbr) => teamOf(TEAMS[abbr]?.id)?.school || TEAMS[abbr]?.school || abbr
-  const feederLabel = (feed) => {
-    const [x, y] = world.teams[feed] || []
-    return x && y ? `Winner of ${name(x)} vs ${name(y)}` : 'Winner of the round before'
-  }
   return (
     <article className={`grow br-game${pick ? ' is-done' : ''}${locked ? ' is-locked' : ''}`}>
       <div className="br-game__head">
@@ -335,10 +340,11 @@ function SlotCard({ slot, picks, world, open, mark, locked, teamOf, onPick, game
               teamOf={teamOf}
               onClick={() => onPick(slot, abbr)}
             />
+          ) : abbr ? (
+            // A round still to open shows its teams the way you will pick them, just not yet.
+            <TeamButton key={i} abbr={abbr} ahead disabled teamOf={teamOf} onClick={() => {}} />
           ) : (
-            <div key={i} className="br-tbd">
-              {abbr ? name(abbr) : feederLabel(feed)}
-            </div>
+            <Ahead key={i} feed={feed} slots={slots} world={world} teamOf={teamOf} />
           ),
         )}
       </div>
@@ -346,34 +352,72 @@ function SlotCard({ slot, picks, world, open, mark, locked, teamOf, onPick, game
   )
 }
 
-function TeamButton({ abbr, selected, dimmed, mark, disabled, teamOf, onClick }) {
+/** Everyone who could still reach a slot: its winner once known, else both sides' hopefuls. */
+function hopefuls(slotId, slots, world) {
+  if (world.winner[slotId]) return [world.winner[slotId]]
+  const s = slots.find((x) => x.slot === slotId)
+  if (!s) return []
+  const [a, b] = world.teams[slotId] || []
+  return [...(a ? [a] : hopefuls(s.feed_a, slots, world)), ...(b ? [b] : hopefuls(s.feed_b, slots, world))]
+}
+
+/* A side not settled yet: the schools that could fill it, as a panel the size of a team's,
+   "Indiana or BYU" in both colors, or "Peach Bowl winner" with every logo still alive. */
+function Ahead({ feed, slots, world, teamOf }) {
+  const who = hopefuls(feed, slots, world)
+  const school = (abbr) => teamOf(TEAMS[abbr]?.id)?.school || TEAMS[abbr]?.school || abbr
+  const color = (abbr) => schoolPanel(teamOf(TEAMS[abbr]?.id), PANEL)
+  // A semifinal is named by its two bowls, so the title game's sides read differently.
+  const f = slots.find((x) => x.slot === feed)
+  const bowl = (id) => (slots.find((x) => x.slot === id)?.label || '').replace(/ Bowl$/, '')
+  const label =
+    who.length === 2
+      ? `${school(who[0])} or ${school(who[1])}`
+      : f?.round === 'SF'
+        ? `${bowl(f.feed_a)}/${bowl(f.feed_b)} winner`
+        : `${f?.label || 'Earlier'} winner`
+  return (
+    <div
+      className={`tpick br-ahead${who.length === 2 ? ' br-ahead--two' : ''}`}
+      style={{ '--ah-a': color(who[0]), '--ah-b': color(who[1] || who[0]) }}
+    >
+      <span className="br-ahead__logos">
+        {who.slice(0, 4).map((abbr) => (
+          <Mark key={abbr} id={TEAMS[abbr]?.id} abbr={abbr} size={who.length > 2 ? 24 : 30} />
+        ))}
+      </span>
+      <span className="tpick__name br-ahead__name">
+        <span className="tpick__label">{label}</span>
+      </span>
+    </div>
+  )
+}
+
+function TeamButton({ abbr, selected, dimmed, mark, disabled, teamOf, onClick, ahead = false }) {
   const t = TEAMS[abbr] || {}
   const team = teamOf(t.id)
   const school = team?.school || t.school || abbr
   return (
     <button
-      className={`tpick${selected ? ' is-picked' : ''}${dimmed ? ' is-other' : ''}${mark ? ` is-${mark}` : ''}`}
+      className={`tpick${selected ? ' is-picked' : ''}${dimmed ? ' is-other' : ''}${mark ? ` is-${mark}` : ''}${ahead ? ' br-soon' : ''}`}
       style={{ '--jb-team': schoolPanel(team, PANEL) }}
       onClick={onClick}
       disabled={disabled}
       aria-pressed={selected}
       aria-label={`Pick ${school}`}
     >
-      {selected && <span className="br-yours">Your pick</span>}
-      {/* Picked, the school's own logo sits on a white disc so it reads on its color. */}
-      {selected && t.id ? (
-        <span className="br-disc">
-          <img src={`${import.meta.env.BASE_URL}logos/${t.id}.png`} width={30} height={30} alt="" />
-        </span>
-      ) : (
-        <Mark id={t.id} abbr={abbr} size={36} />
-      )}
+      {/* The logo as it is, never on a white disc: that washed it out (Grant, 2026-12-12).
+          A pick plays a gold sweep across the panel once, keyed so each new pick replays it. */}
+      <Mark id={t.id} abbr={abbr} size={selected ? 42 : 36} />
+      {selected && <span className="br-sweep" key={abbr} aria-hidden="true" />}
       <span className="tpick__name">
         <Rank n={t.seed} />
         <span className="tpick__label">{school}</span>
       </span>
-      {selected ? (
-        <span className="tpick__lamp">{mark === 'right' ? '✓' : mark === 'wrong' ? '✗' : '✓'}</span>
+      {ahead ? (
+        <span className="br-soon__tag">Soon</span>
+      ) : selected ? (
+        <span className="tpick__lamp">{mark === 'right' ? '✓' : mark === 'wrong' ? '✗' : 'Pick'}</span>
       ) : (
         <span className="tpick__slot" aria-hidden="true" />
       )}

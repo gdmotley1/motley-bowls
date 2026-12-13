@@ -505,8 +505,21 @@ def test_playoff_tab_is_option_b_with_the_cfp_logo_and_matchups():
     # each game, "College Football Playoff" on each, and a pick in its school's color.
     src = read("src", "screens", "Playoff.jsx")
     assert "<BracketTree" in src and "College Football Playoff" in src and "CFP ·" in src
-    assert "<Matchup" in src and "usePlayoffGames" in src and "Your pick" in src
+    assert "<Matchup" in src and "usePlayoffGames" in src and "br-yours" not in src and ": 'Pick'}" in src
     assert "String(t.id) === String(id)" in src
     tree = read("src", "components", "BracketTree.jsx")
     assert "cfp-mark.svg" in tree and "GAP = 38" in tree and "<path d=\"M" not in tree
     assert os.path.exists(os.path.join(ROOT, "static", "cfp-mark.svg"))
+
+
+def test_standings_pin_your_spot_on_top_with_one_big_number_and_a_podium():
+    # Grant, 2026-12-12: option D3, "slide the number over ... equal amount of space on either
+    # side"; podium of the top three; the yellow "points start counting" box gone.
+    st = read("src", "screens", "Standings.jsx")
+    assert 'className="st-you"' in st and "st-you__ribbon" in st and "st-you__bar" in st
+    assert "st-podium" in st and 'className="notice"' not in st
+    css = read("src", "app.css")
+    assert "justify-self: center" in re.search(r"\.st-you__pts \{(.*?)\}", css, re.S).group(1)
+    assert "0 0 0 2.5px #ffd25e" in re.search(r"\.st-row\.is-me \{(.*?)\}", css, re.S).group(1)
+    # never a white logo circle: the shared avatar takes the darkened school color
+    assert "schoolPanel(team" in read("src", "components", "ui.jsx")
