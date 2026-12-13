@@ -513,11 +513,11 @@ def test_playoff_tab_is_option_b_with_the_cfp_logo_and_matchups():
 
 
 def test_standings_pin_your_spot_on_top_as_a_scorebug_with_the_strip_as_the_break():
-    # Grant, 2026-12-13: option B, a TV lower third, with "standings 9/36" between it and
-    # the leaderboard; a podium of the top three; no yellow notice; thick rows.
+    # Grant, 2026-12-13: option B, a TV lower third; a podium of the top three; no yellow notice; thick rows.
     st = read("src", "screens", "Standings.jsx")
     assert "<ScoreBug" in st and "st-bug__slab" in st and "st-bug__stats" in st
-    assert st.index("<ScoreBug") < st.index('className="jb-strip st-strip"') < st.index("st-podium")
+    # strip on top, then the scorebug, then the points note as the break (Grant, 2026-12-13)
+    assert st.index('className="jb-strip st-strip"') < st.index("<ScoreBug") < st.index("st-how") < st.index("st-podium")
     assert "st-podium" in st and 'className="notice"' not in st
     css = read("src", "app.css")
     assert "0 0 0 2.5px #ffd25e" in re.search(r"\.st-row\.is-me \{(.*?)\}", css, re.S).group(1)

@@ -89,8 +89,13 @@ export default function Standings({ me }) {
 
   return (
     <div className="jb standings">
-      {/* Your scorebug on top: option B, a TV lower third (Grant, 2026-12-13). The strip
-          under it is the break between you and the leaderboard ("put standings 9/36 there"). */}
+      <div className="jb-strip st-strip">
+        <span>Standings</span>
+        <span className="num">{started ? `${score.graded}/${score.slateSize} final` : 'Starts Tuesday'}</span>
+      </div>
+
+      {/* Your scorebug: option B, a TV lower third (Grant, 2026-12-13). The strip sits above
+          it as before, and the points note under it is the break before the leaderboard. */}
       {mine && (
         <ScoreBug
           mine={mine}
@@ -109,11 +114,6 @@ export default function Standings({ me }) {
           }
         />
       )}
-
-      <div className="jb-strip st-strip">
-        <span>Standings</span>
-        <span className="num">{started ? `${score.graded}/${score.slateSize} final` : 'Starts Tuesday'}</span>
-      </div>
 
       {/* How the total is made, in one short line (Grant, 2026-12-12). */}
       <p className="intro__p st-how">
