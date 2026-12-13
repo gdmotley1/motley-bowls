@@ -89,9 +89,29 @@ export default function Standings({ me }) {
 
   return (
     <div className="jb standings">
-      <div className="jb-strip">
+      {/* Your scorebug on top: option B, a TV lower third (Grant, 2026-12-13). The strip
+          under it is the break between you and the leaderboard ("put standings 9/36 there"). */}
+      {mine && (
+        <ScoreBug
+          mine={mine}
+          color={panel(mine)}
+          stats={
+            started
+              ? [
+                  ['Place', ordinal(mine.rank).toUpperCase()],
+                  ['Points', mine.points, true],
+                  ['Record', record(mine)],
+                  mine.points === lead
+                    ? ['Lead', players[1] ? `+${lead - players[1].points}` : '—']
+                    : ['Back', lead - mine.points],
+                ]
+              : kickoffStats(slate)
+          }
+        />
+      )}
+
+      <div className="jb-strip st-strip">
         <span>Standings</span>
-        {/* Before the first final this says when it starts, instead of a yellow box. */}
         <span className="num">{started ? `${score.graded}/${score.slateSize} final` : 'Starts Tuesday'}</span>
       </div>
 
@@ -100,41 +120,6 @@ export default function Standings({ me }) {
         Your total is bowl points plus bracket points. A right bowl pick scores its rank, 1 to{' '}
         {score.slateSize}. A right bracket pick scores 10, 20, 40 or 80, by round.
       </p>
-
-      {/* Your spot, pinned on top wherever you rank: option D3 (Grant, 2026-12-12). One big
-          number, your place a ribbon on the corner, the race to first as a bar. */}
-      {mine && !started && <Kickoff mine={mine} slate={slate} />}
-
-      {mine && started && (
-        <section className="st-you" style={{ '--jb-team': panel(mine) }} aria-label="Your spot">
-          <span className="st-you__ribbon">{ordinal(mine.rank)} place</span>
-          <div className="st-you__line">
-            <div className="st-you__who">
-              <Avatar name={mine.name} color={mine.color} teamId={mine.team_id} size={50} />
-              <div>
-                <b>{mine.name}</b>
-                <span className="num">
-                  {record(mine)}
-                  <Moved n={moved(mine)} today />
-                </span>
-              </div>
-            </div>
-            <Led className="st-you__pts">{mine.points}</Led>
-          </div>
-          <div className="st-you__race">
-            <span>
-              {mine.points === lead
-                ? players[1] && players[1].points < lead
-                  ? `You lead by ${lead - players[1].points}`
-                  : 'Tied for 1st'
-                : `${lead - mine.points} to catch 1st`}
-            </span>
-            <div className="st-you__bar">
-              <i style={{ width: `${lead > 0 ? Math.round((mine.points / lead) * 100) : 0}%` }} />
-            </div>
-          </div>
-        </section>
-      )}
 
       {podium.length === 3 && (
         <section className="st-podium" aria-label="Top three">
@@ -200,46 +185,45 @@ function Moved({ n, today = false }) {
   )
 }
 
-/**
- * Before the first bowl is final the scores are all zero, so the top card shows what you can
- * still do something about: how many of your bowls are picked, and when the first one kicks
- * off (Grant, 2026-12-13: the "everyone is level" card and its 0 were dinky).
- */
-function Kickoff({ mine, slate }) {
+/** Before the first final: your picks made, time to the first kickoff, and its day. */
+function kickoffStats(slate) {
   const picked = slate.filter((g) => g.my_pick).length
   const first = slate.map((g) => g.kickoff).filter(Boolean).sort()[0]
   const ms = first ? new Date(first) - Date.now() : 0
   const days = Math.floor(ms / 86400000)
   const hours = Math.floor((ms % 86400000) / 3600000)
-  const when = first
-    ? new Date(first).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })
-    : ''
-  const all = picked === slate.length
+  const day = first
+    ? new Date(first).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'America/New_York' }).toUpperCase()
+    : '—'
+  return [
+    ['Picked', `${picked}/${slate.length}`, true],
+    ['Kickoff', ms > 0 ? (days > 0 ? `${days}D ${hours}H` : `${hours}H`) : 'NOW'],
+    ['First bowl', day],
+  ]
+}
+
+/**
+ * A broadcast lower third: your name on a slab in your school's color with the logo breaking
+ * out of its top, and one gold strip of equal stats under it. No giant numbers stacked on
+ * each other (Grant, 2026-12-13, option B).
+ */
+function ScoreBug({ mine, color, stats }) {
+  const long = mine.name.length > 9
   return (
-    <section className="st-you st-kick" aria-label="Before kickoff">
-      <span className="st-you__ribbon">{all ? 'All picked' : 'Make your picks'}</span>
-      <div className="st-you__line">
-        <div className="st-you__who">
-          <Avatar name={mine.name} color={mine.color} teamId={mine.team_id} size={50} />
-          <div>
-            <b>{mine.name}</b>
-            <span className="num">
-              {picked} of {slate.length} bowls picked
-            </span>
-          </div>
-        </div>
-        {ms > 0 && (
-          <div className="st-kick__clock">
-            <Led className="st-kick__num">{days > 0 ? `${days}d ${hours}h` : `${hours}h`}</Led>
-            <small>to kickoff</small>
-          </div>
-        )}
+    <section className="st-bug" style={{ '--jb-team': color }} aria-label="Your spot">
+      <div className="st-bug__slab">
+        <span className="st-bug__logo">
+          <Avatar name={mine.name} color={mine.color} teamId={mine.team_id} size={66} />
+        </span>
+        <b className={long ? 'is-long' : ''}>{mine.name}</b>
       </div>
-      <div className="st-you__race">
-        <span>{first ? `First bowl ${when} ET` : 'Bowls start soon'}</span>
-        <div className="st-you__bar">
-          <i style={{ width: `${slate.length ? Math.round((picked / slate.length) * 100) : 0}%` }} />
-        </div>
+      <div className="st-bug__stats">
+        {stats.map(([label, value, gold]) => (
+          <div key={label}>
+            <small>{label}</small>
+            <b className={`num${gold ? ' is-gold' : ''}`}>{value}</b>
+          </div>
+        ))}
       </div>
     </section>
   )

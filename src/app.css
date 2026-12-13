@@ -7136,3 +7136,75 @@ button.jb-row.br-row {
   text-transform: uppercase;
   color: #9aa5b5;
 }
+
+/* ---- Standings scorebug, option B (Grant, 2026-12-13) ---- */
+.st-bug {
+  margin: 22px 2px 14px;
+}
+.st-bug__slab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  padding-left: 92px;
+  border-radius: 12px 12px 0 0;
+  transform: skewX(-8deg);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--jb-team) 100%, #fff 8%), color-mix(in srgb, var(--jb-team) 45%, #000));
+}
+.st-bug__logo {
+  position: absolute;
+  left: 14px;
+  top: -16px;
+  transform: skewX(8deg);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ffd25e, 0 6px 14px rgba(0, 0, 0, 0.6);
+}
+.st-bug__slab b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 10px 0 2px;
+  transform: skewX(8deg);
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 44px;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+.st-bug__slab b.is-long { font-size: 34px; }
+.st-bug__stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-radius: 0 0 12px 12px;
+  transform: skewX(-8deg);
+  background: #ffd25e;
+}
+.st-bug__stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px 7px;
+  transform: skewX(8deg);
+}
+.st-bug__stats > div + div { border-left: 1px solid rgba(0, 0, 0, 0.18); }
+.st-bug__stats small {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a4410;
+}
+.st-bug__stats b {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  color: #1a1204;
+}
+.st-bug__stats b.is-gold { font-size: 30px; }

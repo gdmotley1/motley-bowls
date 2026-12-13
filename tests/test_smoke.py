@@ -512,14 +512,15 @@ def test_playoff_tab_is_option_b_with_the_cfp_logo_and_matchups():
     assert os.path.exists(os.path.join(ROOT, "static", "cfp-mark.svg"))
 
 
-def test_standings_pin_your_spot_on_top_with_one_big_number_and_a_podium():
-    # Grant, 2026-12-12: option D3, "slide the number over ... equal amount of space on either
-    # side"; podium of the top three; the yellow "points start counting" box gone.
+def test_standings_pin_your_spot_on_top_as_a_scorebug_with_the_strip_as_the_break():
+    # Grant, 2026-12-13: option B, a TV lower third, with "standings 9/36" between it and
+    # the leaderboard; a podium of the top three; no yellow notice; thick rows.
     st = read("src", "screens", "Standings.jsx")
-    assert 'className="st-you"' in st and "st-you__ribbon" in st and "st-you__bar" in st
+    assert "<ScoreBug" in st and "st-bug__slab" in st and "st-bug__stats" in st
+    assert st.index("<ScoreBug") < st.index('className="jb-strip st-strip"') < st.index("st-podium")
     assert "st-podium" in st and 'className="notice"' not in st
     css = read("src", "app.css")
-    assert "justify-self: center" in re.search(r"\.st-you__pts \{(.*?)\}", css, re.S).group(1)
     assert "0 0 0 2.5px #ffd25e" in re.search(r"\.st-row\.is-me \{(.*?)\}", css, re.S).group(1)
+    assert "min-height: 72px" in css
     # never a white logo circle: the shared avatar takes the darkened school color
     assert "schoolPanel(team" in read("src", "components", "ui.jsx")
