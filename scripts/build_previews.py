@@ -169,6 +169,26 @@ def problems(r: dict) -> list[str]:
     return bad
 
 
+# Fun facts ship only when they are genuinely interesting (Grant, 2026-12-13: "you don't
+# have to have fun facts unless they're genuinely interesting"). A fact is kept by the start
+# of its text; everything else researched stays in inputs/previews/ but never ships. Cut:
+# plain bowl-record lines ("is 1-1 in the X Bowl") and anything the series line already says.
+FACTS_KEPT = (
+    "Texas State's three bowl wins all came in Texas",
+    'Jacksonville State joins Marshall as the only programs',
+    'North Carolina won the 2015 and 2016 meetings by the same 48 points',
+    'Marshall won this game twice as the GMAC Bowl',
+    'Northwestern has won six straight bowl games',
+    'Stanford made a school-record 10 consecutive bowl appearances',
+    'Oklahoma State beat Virginia Tech 30-21 in the 2017 Camping World Bowl',
+    'LSU lost its two earlier Liberty Bowls',
+)
+
+
+def kept_facts(r: dict) -> list[str]:
+    return [f['text'] for f in r.get('facts') or [] if f['text'].startswith(FACTS_KEPT)]
+
+
 def shipped(r: dict) -> dict:
     """What the app needs from a researched game: no sources, no notes."""
     def last(x):
@@ -192,7 +212,7 @@ def shipped(r: dict) -> dict:
             'home_wins': s['home_wins'], 'ties': s['ties'], 'last': last(s.get('last')),
         },
         'bowls': {side: bowl((r.get('bowls') or {}).get(side)) for side in ('away', 'home')},
-        'facts': [f['text'] for f in r.get('facts') or []],
+        'facts': kept_facts(r),
     }
 
 

@@ -115,7 +115,20 @@
         ]
       }
     ],
-    "series": null,
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://college-football-results.com/f/buffalo.htm",
+        "https://college-football-results.com/f/nthtexas.htm",
+        "https://www.jhowell.net/cf/scores/Buffalo.htm",
+        "https://www.jhowell.net/cf/scores/NorthTexas.htm",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2084/schedule?season=YYYY"
+      ]
+    },
     "bowls": {
       "away": {
         "w": 4,
@@ -153,7 +166,7 @@
       }
     },
     "facts": [],
-    "notes": "Buffalo's declined 1958 Tangerine Bowl invitation is not counted. AHSFHS lists Buffalo's 2024 Bahamas Bowl as 0-0 (a placeholder); ESPN and Wikipedia both have the 26-7 win. North Texas: AHSFHS 3-12 through 2024 plus the 2025 New Mexico Bowl win equals Wikipedia's 4-12. Review 2026-12-12 (main session): series and 'never met' cut: both AHSFHS pages are one site and ESPN only covers 2001 on."
+    "notes": "Buffalo's declined 1958 Tangerine Bowl invitation is not counted. AHSFHS lists Buffalo's 2024 Bahamas Bowl as 0-0 (a placeholder); ESPN and Wikipedia both have the 26-7 win. North Texas: AHSFHS 3-12 through 2024 plus the 2025 New Mexico Bowl win equals Wikipedia's 4-12. Review 2026-12-12 (main session): series and 'never met' cut: both AHSFHS pages are one site and ESPN only covers 2001 on. Series restored 2026-12-13: Buffalo and North Texas have never met: no meeting in CFR (both opponent tables), Howell (both teams), ESPN 2001-2025, or Wikipedia season pages (main session, 2026-12-13)."
   },
   {
     "id": "401932016",

@@ -127,7 +127,13 @@
   },
   "story": {
    "blurb": "Buffalo carries a four-game bowl winning streak into Frisco, while North Texas returns to the Frisco Football Classic, which it lost to Miami (Ohio) in 2021, after winning last season's New Mexico Bowl 49-47.",
-   "series": null,
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
    "bowls": {
     "away": {
      "season": 2024,
@@ -923,7 +929,13 @@
   },
   "story": {
    "blurb": "Delaware and Miami (Ohio) meet in the inaugural Puerto Rico Bowl. Delaware won its first FBS bowl game in 2025, beating Louisiana 20-13.",
-   "series": null,
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
    "bowls": {
     "away": {
      "season": 2025,
@@ -940,9 +952,7 @@
      "score": "18-3"
     }
    },
-   "facts": [
-    "Miami's bowl streak began with the LendingTree Bowl after the 2019 season, followed by the 2021 Frisco Football Classic, 2022 Bahamas Bowl, 2023 Cure Bowl and the 2024 and 2025 Arizona Bowls."
-   ]
+   "facts": []
   }
  },
  "401874410": {
@@ -996,7 +1006,13 @@
   },
   "story": {
    "blurb": "Two conference champions meet in Orlando, with MAC champion Toledo facing Sun Belt champion Georgia Southern. Toledo is bowling for a sixth straight season, and Georgia Southern for a fifth.",
-   "series": null,
+   "series": {
+    "meetings": 0,
+    "away_wins": 0,
+    "home_wins": 0,
+    "ties": 0,
+    "last": null
+   },
    "bowls": {
     "away": {
      "season": 2025,
@@ -1013,9 +1029,7 @@
      "score": "29-10"
     }
    },
-   "facts": [
-    "Georgia Southern has played in the Cure Bowl once before, losing 23-16 to Liberty in 2019."
-   ]
+   "facts": []
   }
  },
  "401874411": {
@@ -1069,7 +1083,18 @@
   },
   "story": {
    "blurb": "Former Pac-12 rivals Arizona State and Washington meet for the first time since 2023 in the 50th Independence Bowl. Washington returns to Shreveport for the first time since beating Tulane 24-12 in 1987, while Arizona State plays in the game for the first time.",
-   "series": null,
+   "series": {
+    "meetings": 39,
+    "away_wins": 22,
+    "home_wins": 17,
+    "ties": 0,
+    "last": {
+     "season": 2023,
+     "winner": "Washington",
+     "score": "15-7",
+     "bowl": null
+    }
+   },
    "bowls": {
     "away": {
      "season": 2025,
@@ -1086,9 +1111,7 @@
      "score": "38-10"
     }
    },
-   "facts": [
-    "Washington beat Arizona State 15-7 in Seattle in their last meeting, in October 2023."
-   ]
+   "facts": []
   }
  },
  "401874412": {
@@ -1171,8 +1194,7 @@
     }
    },
    "facts": [
-    "Jacksonville State joins Marshall as the only programs to play in a bowl in each of their first four FBS seasons.",
-    "The first meeting was in 2000, a 28-14 Jacksonville State win."
+    "Jacksonville State joins Marshall as the only programs to play in a bowl in each of their first four FBS seasons."
    ]
   }
  },
@@ -1250,9 +1272,7 @@
      "score": "31-21"
     }
    },
-   "facts": [
-    "UTSA reached its first bowl, the 2016 New Mexico Bowl, in only its sixth season of play."
-   ]
+   "facts": []
   }
  },
  "401915245": {
@@ -1390,7 +1410,18 @@
   },
   "story": {
    "blurb": "Liberty meets New Mexico, fresh off the Lobos' first Mountain West championship, with both programs making their Frisco Bowl debut.",
-   "series": null,
+   "series": {
+    "meetings": 2,
+    "away_wins": 2,
+    "home_wins": 0,
+    "ties": 0,
+    "last": {
+     "season": 2019,
+     "winner": "Liberty",
+     "score": "17-10",
+     "bowl": null
+    }
+   },
    "bowls": {
     "away": {
      "season": 2024,
@@ -1484,9 +1515,7 @@
      "score": "33-8"
     }
    },
-   "facts": [
-    "Wyoming is 1-1 in the New Mexico Bowl, beating Fresno State 35-28 in double overtime in 2009 and losing 37-15 to Temple in 2011."
-   ]
+   "facts": []
   }
  },
  "401874416": {
@@ -1568,9 +1597,7 @@
      "score": "17-10"
     }
    },
-   "facts": [
-    "San Diego State is 1-1 in the Hawaii Bowl, beating Cincinnati 42-7 in 2015 and losing 25-23 to Middle Tennessee in 2022."
-   ]
+   "facts": []
   }
  },
  "401874417": {
@@ -1648,7 +1675,6 @@
     }
    },
    "facts": [
-    "Northwestern beat Pitt 31-24 in the 2016 Pinstripe Bowl, its only previous game at Yankee Stadium.",
     "Northwestern has won six straight bowl games, starting with that 2016 Pinstripe Bowl."
    ]
   }
@@ -1727,9 +1753,7 @@
      "score": "23-17"
     }
    },
-   "facts": [
-    "James Madison's only bowl win came in the 2024 Boca Raton Bowl, 27-17 over Western Kentucky."
-   ]
+   "facts": []
   }
  },
  "401874419": {
@@ -1896,8 +1920,7 @@
     }
    },
    "facts": [
-    "Marshall won this game twice as the GMAC Bowl, beating East Carolina 64-61 in double overtime in 2001 and Louisville 38-15 in 2002.",
-    "Central Michigan won the GMAC Bowl to cap the 2009 season, 44-41 in double overtime over Troy."
+    "Marshall won this game twice as the GMAC Bowl, beating East Carolina 64-61 in double overtime in 2001 and Louisville 38-15 in 2002."
    ]
   }
  },
@@ -1975,9 +1998,7 @@
      "score": "30-17"
     }
    },
-   "facts": [
-    "UCF beat Baylor 52-42 in the Fiesta Bowl to cap the 2013 season."
-   ]
+   "facts": []
   }
  },
  "401874423": {
@@ -1986,17 +2007,17 @@
     {
      "kind": "Passing",
      "name": "Cale Hellums",
-     "line": "574 yds, 4 TD, 4 INT"
+     "line": "642 yds, 6 TD, 4 INT"
     },
     {
      "kind": "Rushing",
      "name": "Cale Hellums",
-     "line": "1,071 yds, 20 TD"
+     "line": "1,107 yds, 20 TD"
     },
     {
      "kind": "Receiving",
      "name": "Brady Anderson",
-     "line": "172 yds"
+     "line": "206 yds, 1 TD"
     }
    ],
    "home": [
@@ -2019,8 +2040,8 @@
   },
   "tape": {
    "away": {
-    "games": 11,
-    "ppg": 30.1,
+    "games": 12,
+    "ppg": 29.8,
     "papg": 23.2
    },
    "home": {
@@ -2059,9 +2080,7 @@
      "score": "24-10"
     }
    },
-   "facts": [
-    "Virginia Tech is 2-1 in the Military Bowl: wins over Cincinnati in 2014 and Tulane in 2023, and a loss to Cincinnati in 2018."
-   ]
+   "facts": []
   }
  },
  "401915453": {
@@ -2138,9 +2157,7 @@
      "score": "24-19"
     }
    },
-   "facts": [
-    "Arizona's only Holiday Bowl win came against Nebraska in the 1998 game, 23-20."
-   ]
+   "facts": []
   }
  },
  "401874424": {
@@ -2222,9 +2239,7 @@
      "score": "21-17"
     }
    },
-   "facts": [
-    "South Carolina beat East Carolina five straight times from 2011 to 2021, the first of them 56-37 in Charlotte."
-   ]
+   "facts": []
   }
  },
  "401874425": {
@@ -2385,9 +2400,7 @@
      "score": "56-22"
     }
    },
-   "facts": [
-    "Oregon is 1-2 in the Alamo Bowl, beating Texas after the 2013 season and losing to TCU and Oklahoma."
-   ]
+   "facts": []
   }
  },
  "401874427": {
@@ -2551,9 +2564,7 @@
      "score": "38-35"
     }
    },
-   "facts": [
-    "Penn State beat Kentucky 26-14 in the Outback Bowl after the 1998 season."
-   ]
+   "facts": []
   }
  },
  "401874429": {
@@ -2717,9 +2728,7 @@
      "score": "35-22"
     }
    },
-   "facts": [
-    "SMU's Holiday Bowl win over Arizona was its first bowl win since the 2012 Hawaii Bowl."
-   ]
+   "facts": []
   }
  },
  "401874430": {
@@ -2796,9 +2805,7 @@
      "score": "31-27"
     }
    },
-   "facts": [
-    "USC beat Texas A&M 35-31 in its last Las Vegas Bowl trip, after the 2024 season."
-   ]
+   "facts": []
   }
  },
  "401874431": {
@@ -3044,9 +3051,7 @@
      "score": "23-14"
     }
    },
-   "facts": [
-    "Memphis beat Utah State 38-10 in its only previous First Responder Bowl, after the 2022 season."
-   ]
+   "facts": []
   }
  },
  "401923399": {
@@ -3119,9 +3124,7 @@
      "label": "No FBS bowl yet"
     }
    },
-   "facts": [
-    "Ohio beat Wyoming 30-27 in overtime in its only previous Arizona Bowl, after the 2022 season."
-   ]
+   "facts": []
   }
  },
  "401874395": {

@@ -404,19 +404,24 @@ function Preview({ game }) {
       {bowls.some(Boolean) && (
         <section className="mu__sec">
           <h4 className="mu__h">Last bowl game</h4>
-          <div className="pv__leaders">
+          {/* One grid for both teams, so the bowl names share a row and the results share
+              the next, however long either name runs (Grant, 2026-12-13). */}
+          <div className="mu__bowls">
             {sides.map((s, i) => (
-              <div key={s} className="pv__col">
-                <span className="pv__team">{name[s]}</span>
-                {bowls[i] ? (
-                  <div className="pv__leader">
-                    <b className="pv__name">{bowls[i].title}</b>
-                    {bowls[i].result && <span className="pv__line num">{bowls[i].result}</span>}
-                  </div>
-                ) : (
-                  <span className="pv__line">-</span>
-                )}
-              </div>
+              <span key={`t${s}`} className="pv__team" style={{ gridColumn: i + 1, gridRow: 1 }}>
+                {name[s]}
+              </span>
+            ))}
+            {sides.map((s, i) => (
+              <b key={`b${s}`} className="pv__name" style={{ gridColumn: i + 1, gridRow: 2 }}>
+                {bowls[i] ? bowls[i].title : '-'}
+              </b>
+            ))}
+            {sides.map((s, i) => (
+              <span key={`r${s}`} className="pv__line num" style={{ gridColumn: i + 1, gridRow: 3 }}>
+                {/* the score never splits across lines: "30-" / "17" read as broken */}
+                {(bowls[i]?.result || '').replace(/ (\d+)-(\d+)$/, '\u00a0$1\u2011$2')}
+              </span>
             ))}
           </div>
         </section>

@@ -3858,18 +3858,28 @@ button.mu__card:focus-visible {
   color: #6d7582;
 }
 
+/* VS is a badge on the seam between the cards, not lettering squeezed into the 22px gap
+   (Grant, 2026-12-13: "the VS is squished"). */
 .mu__at {
   position: absolute;
   top: 89px;
   left: 50%;
-  z-index: 1;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
   transform: translate(-50%, -50%);
+  background: #0b0d11;
+  box-shadow: 0 0 0 2.5px #ffd25e, 0 4px 12px rgba(0, 0, 0, 0.7);
   font-family: 'Big Shoulders Display', var(--display);
-  font-size: 26px;
+  font-size: 18px;
   font-weight: 900;
   line-height: 1;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: #6d7582;
+  color: #ffd25e;
 }
 
 /* --- TV, the spread and the total ------------------------------------------- */
@@ -7208,3 +7218,13 @@ button.jb-row.br-row {
   color: #1a1204;
 }
 .st-bug__stats b.is-gold { font-size: 30px; }
+
+/* Last bowl game: both teams on one grid, so names and results line up row by row. */
+.mu__bowls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: start;
+}
+.mu__bowls .pv__team { margin-bottom: 4px; }

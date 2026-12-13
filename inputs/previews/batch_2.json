@@ -131,7 +131,18 @@
         ]
       }
     ],
-    "series": null,
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://college-football-results.com/f/delaware.htm",
+        "https://college-football-results.com/f/miamioh.htm",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/48/schedule?season=YYYY"
+      ]
+    },
     "bowls": {
       "away": {
         "w": 1,
@@ -178,7 +189,7 @@
         ]
       }
     ],
-    "notes": "Delaware w/l counts FBS bowls only (1-0). Delaware's own release calls the 2025 game its 'first FBS bowl'; Wikipedia also lists 11 pre-Division I bowls (Cigar, Refrigerator, Boardwalk, etc.) at 8-3, giving 9-3 overall. I found no Delaware statement of an all-time total. First meeting: fbschedules states it and ESPN's API shows no meeting 2001-2026; no second explicit statement for pre-2001 years, so treat the zero as strong but not school-confirmed. Review 2026-12-12 (main session): series cut: one written source plus ESPN from 2001 only; bowl-count clause cut."
+    "notes": "Delaware w/l counts FBS bowls only (1-0). Delaware's own release calls the 2025 game its 'first FBS bowl'; Wikipedia also lists 11 pre-Division I bowls (Cigar, Refrigerator, Boardwalk, etc.) at 8-3, giving 9-3 overall. I found no Delaware statement of an all-time total. First meeting: fbschedules states it and ESPN's API shows no meeting 2001-2026; no second explicit statement for pre-2001 years, so treat the zero as strong but not school-confirmed. Review 2026-12-12 (main session): series cut: one written source plus ESPN from 2001 only; bowl-count clause cut. Series restored 2026-12-13: Never met: CFR both opponent tables (from ~1930), ESPN 2001-2025, Wikipedia season pages for both schools back to 1888/1889 (main session, 2026-12-13)."
   },
   {
     "id": "401874410",
@@ -216,7 +227,20 @@
         ]
       }
     ],
-    "series": null,
+    "series": {
+      "meetings": 0,
+      "away_wins": 0,
+      "home_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://college-football-results.com/f/toledo.htm",
+        "https://college-football-results.com/f/gasouth.htm",
+        "https://www.jhowell.net/cf/scores/Toledo.htm",
+        "https://www.jhowell.net/cf/scores/GeorgiaSouthern.htm",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2649/schedule?season=YYYY"
+      ]
+    },
     "bowls": {
       "away": {
         "w": 12,
@@ -269,7 +293,7 @@
         ]
       }
     ],
-    "notes": "Toledo's 2026 release says 12-11, matching Wikipedia. Toledo's own 2025 Boca Raton Bowl release listed 'Bowl Record: 13-9' before that game, which would make it 13-10 now; the difference is the 1984 California Bowl, which UNLV later forfeited (the NCAA does not recognize the forfeit). Used the current 12-11. Georgia Southern 4-4 is from Wikipedia plus ESPN's results for every one of its eight FBS bowls (2015-2025); no school statement of the total found. First meeting: Toledo's release plus ESPN 2001-2026. Review 2026-12-12 (main session): series cut: one written source plus ESPN from 2001 only; bowl count cut."
+    "notes": "Toledo's 2026 release says 12-11, matching Wikipedia. Toledo's own 2025 Boca Raton Bowl release listed 'Bowl Record: 13-9' before that game, which would make it 13-10 now; the difference is the 1984 California Bowl, which UNLV later forfeited (the NCAA does not recognize the forfeit). Used the current 12-11. Georgia Southern 4-4 is from Wikipedia plus ESPN's results for every one of its eight FBS bowls (2015-2025); no school statement of the total found. First meeting: Toledo's release plus ESPN 2001-2026. Review 2026-12-12 (main session): series cut: one written source plus ESPN from 2001 only; bowl count cut. Series restored 2026-12-13: Never met: CFR, Howell, ESPN 2001-2025, Wikipedia season pages (main session, 2026-12-13)."
   },
   {
     "id": "401874411",
@@ -308,7 +332,25 @@
         ]
       }
     ],
-    "series": null,
+    "series": {
+      "meetings": 39,
+      "away_wins": 22,
+      "home_wins": 17,
+      "ties": 0,
+      "last": {
+        "season": 2023,
+        "winner": "Washington",
+        "score": "15-7",
+        "bowl": null
+      },
+      "sources": [
+        "https://college-football-results.com/f/arzstate.htm",
+        "https://college-football-results.com/f/washiton.htm",
+        "https://www.jhowell.net/cf/scores/ArizonaState.htm",
+        "https://www.jhowell.net/cf/scores/Washington.htm",
+        "https://thesundevils.com/news/2023/10/21/game-notes-sun-devil-football-faces-no-5-washington"
+      ]
+    },
     "bowls": {
       "away": {
         "w": 15,
@@ -354,7 +396,7 @@
         ]
       }
     ],
-    "notes": "Series set to null: sources disagree on the all-time count. UW's release and Fox 13 say ASU leads 21-18; ASU's own postgame notes said 22-16 after the 2022 game, which with UW's 2023 win makes 22-17; Wikipedia's UW page (via Winsipedia) has 22-18. The gap appears to involve ASU's forfeited 1979 games. Last meeting is solid: 2023, Washington 15-7, not a bowl. ASU's 15-18-1 is its official count, excluding the vacated 2021 Las Vegas Bowl; Wikipedia's list page shows that game, giving 15-19-1. UW's 22-21-1 is its official count of 44 prior bowls; Wikipedia's infobox shows 22-22-1 because it also counts the 2024 CFP National Championship game. ESPN's 2024 Sun Bowl recap gives UW at 21-21-1 after that game, consistent with 22-21-1 after the 2025 LA Bowl win."
+    "notes": "Series set to null: sources disagree on the all-time count. UW's release and Fox 13 say ASU leads 21-18; ASU's own postgame notes said 22-16 after the 2022 game, which with UW's 2023 win makes 22-17; Wikipedia's UW page (via Winsipedia) has 22-18. The gap appears to involve ASU's forfeited 1979 games. Last meeting is solid: 2023, Washington 15-7, not a bowl. ASU's 15-18-1 is its official count, excluding the vacated 2021 Las Vegas Bowl; Wikipedia's list page shows that game, giving 15-19-1. UW's 22-21-1 is its official count of 44 prior bowls; Wikipedia's infobox shows 22-22-1 because it also counts the 2024 CFP National Championship game. ESPN's 2024 Sun Bowl recap gives UW at 21-21-1 after that game, consistent with 22-21-1 after the 2025 LA Bowl win. Series restored 2026-12-13: Series is the on-field record, 22-17 ASU, used by ASU and neutral record books (CFR, Howell). Washington counts ASU's 12-7 win in 1979 as a forfeit and says 21-18 (Fox 13). See the 1979 ASU and UW Wikipedia pages (main session, 2026-12-13)."
   },
   {
     "id": "401874412",
@@ -697,7 +739,25 @@
         ]
       }
     ],
-    "series": null,
+    "series": {
+      "meetings": 2,
+      "away_wins": 2,
+      "home_wins": 0,
+      "ties": 0,
+      "last": {
+        "season": 2019,
+        "winner": "Liberty",
+        "score": "17-10",
+        "bowl": null
+      },
+      "sources": [
+        "https://college-football-results.com/f/liberty.htm",
+        "https://college-football-results.com/f/nwmexico.htm",
+        "https://www.jhowell.net/cf/scores/Liberty.htm",
+        "https://www.jhowell.net/cf/scores/NewMexico.htm",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2335/schedule?season=YYYY"
+      ]
+    },
     "bowls": {
       "away": {
         "w": 3,
@@ -735,7 +795,7 @@
       }
     },
     "facts": [],
-    "notes": "Series: ESPN shows the only meetings 2001-2026 were 2018 and 2019; Liberty was not FBS before 2018, so earlier meetings are unlikely but not confirmed by a written series record. New Mexico 4-9-1: Wikipedia's list; New Mexico's release says this game is for its 'fifth-ever bowl victory', confirming four wins, but no school figure for losses and the 1947 Harbor Bowl tie was found. New Mexico's 2025 Rate Bowl loss went to overtime. Review 2026-12-12 (main session): series cut: the meetings before 2018 rest on ESPN from 2001 only."
+    "notes": "Series: ESPN shows the only meetings 2001-2026 were 2018 and 2019; Liberty was not FBS before 2018, so earlier meetings are unlikely but not confirmed by a written series record. New Mexico 4-9-1: Wikipedia's list; New Mexico's release says this game is for its 'fifth-ever bowl victory', confirming four wins, but no school figure for losses and the 1947 Harbor Bowl tie was found. New Mexico's 2025 Rate Bowl loss went to overtime. Review 2026-12-12 (main session): series cut: the meetings before 2018 rest on ESPN from 2001 only. Series restored 2026-12-13: Liberty won 52-43 at New Mexico in 2018 and 17-10 at home in 2019; CFR covers all of Liberty's history from 1973 (main session, 2026-12-13)."
   },
   {
     "id": "401874415",

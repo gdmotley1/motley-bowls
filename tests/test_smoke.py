@@ -524,3 +524,18 @@ def test_standings_pin_your_spot_on_top_as_a_scorebug_with_the_strip_as_the_brea
     assert "min-height: 72px" in css
     # never a white logo circle: the shared avatar takes the darkened school color
     assert "schoolPanel(team" in read("src", "components", "ui.jsx")
+
+
+def test_every_matchup_has_the_all_time_series_and_only_kept_facts():
+    # Grant, 2026-12-13: "I'd like to have the all-time record for everybody", and fun facts
+    # only when genuinely interesting (the builder's FACTS_KEPT list).
+    import json
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    import build_previews
+    previews = json.loads(read('static', 'data', 'previews.json'))
+    missing = [gid for gid, p in previews.items() if not (p.get('story') or {}).get('series')]
+    assert not missing, missing
+    for p in previews.values():
+        for fact in p['story'].get('facts') or []:
+            assert fact.startswith(build_previews.FACTS_KEPT), fact
