@@ -328,14 +328,14 @@ def test_the_playoff_screen_shows_one_open_round():
     assert "choose(" not in src
 
 
-def test_bracket_round_tabs_are_one_size_and_centred():
-    css = read("src", "app.css")
-    tab = re.search(r"\.br-tab \{(.*?)\}", css, re.S).group(1)
-    assert "height: 76px" in tab and "justify-content: center" in tab and "text-align: center" in tab
-    assert "repeat(4, minmax(0, 1fr))" in re.search(r"\.br-tabs \{(.*?)\}", css, re.S).group(1)
-    assert "white-space: nowrap" in re.search(r"\.br-tab__name \{(.*?)\}", css, re.S).group(1)
-    src = read("src", "lib", "bracket.js")
-    assert all(len(w) <= 7 for w in re.findall(r"(?:top|bottom): '([^']+)'", src))
+def test_bracket_rounds_step_with_arrows_under_the_bracket():
+    # Grant, 2026-12-13, option D: no row of round tabs and no "4/4 picked" strip; arrows
+    # under the bracket, and a later round's team says when it starts rather than "Soon".
+    src = read("src", "screens", "Playoff.jsx")
+    assert "<RoundPager" in src and 'className="br-tabs"' not in src
+    assert "/${live.length} picked" not in src and "Starts ${ahead}" in src
+    assert src.index("br-hero__pts") < src.index("<RoundPager")
+    assert ".br-tabs" not in read("src", "components", "Coach.jsx")
 
 
 def test_no_back_button_on_the_playoff_tab():

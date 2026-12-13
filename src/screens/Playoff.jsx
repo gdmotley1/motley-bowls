@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as api from '../lib/api.js'
 import { friendly } from '../lib/errors.js'
-import { Avatar, IconLock, Portal, Rank, Sheet, Spinner } from '../components/ui.jsx'
+import { Avatar, Portal, Rank, Sheet, Spinner } from '../components/ui.jsx'
 import Matchup from '../components/Matchup.jsx'
 import BracketTree from '../components/BracketTree.jsx'
 import Led from '../components/Led.jsx'
@@ -133,22 +133,7 @@ export default function Playoff({ me, onNavigate }) {
         />
       )}
       <div className="jb-wall">
-        <div className="jb-strip">
-          <span>Bracket</span>
-          <span className="num">
-            {slots.every((x) => slotLocked(x)) ? (
-              <>
-                <IconLock size={13} /> Locked
-              </>
-            ) : (
-              (() => {
-                // Out of the games you can pick so far: the rounds that have opened.
-                const live = slots.filter((x) => roundOpen(slots, world, x.round))
-                return `${live.filter((x) => picks[x.slot]).length}/${live.length} picked`
-              })()
-            )}
-          </span>
-        </div>
+        {/* No "Bracket 4/4 picked" strip: the bracket is the star (Grant, 2026-12-13). */}
 
         {locked && standings && (
           <section className="jb-panel jb-panel--crowd" aria-label="Bracket leaderboard">
@@ -187,30 +172,6 @@ export default function Playoff({ me, onNavigate }) {
           </section>
         )}
 
-        <div className="br-tabs" role="tablist" aria-label="Rounds">
-          {ROUNDS.map((r) => {
-            const n = slots.filter((s) => s.round === r.id).length
-            const done = n - leftIn(slots, shown, r.id)
-            const isOpen = roundOpen(slots, world, r.id)
-            return (
-              <button
-                key={r.id}
-                role="tab"
-                aria-selected={round === r.id}
-                className={`br-tab${round === r.id ? ' is-on' : ''}`}
-                onClick={() => setRound(r.id)}
-              >
-                <span className="br-tab__name">
-                  {r.top}
-                  <br />
-                  {r.bottom}
-                </span>
-                <span className="br-tab__count num">{isOpen ? `${done} of ${n}` : 'Soon'}</span>
-              </button>
-            )
-          })}
-        </div>
-
         {/* Option 1's hero with option B's bracket, the lines your picks travel lit gold,
             running into the Playoff's own logo (Grant, 2026-12-12: "Definitely B"). */}
         <div className="br-hero">
@@ -237,6 +198,10 @@ export default function Playoff({ me, onNavigate }) {
             {pts} {pts === 1 ? 'point' : 'points'} for each {meta.title.toLowerCase().replace(/s$/, '')} pick
           </p>
         </div>
+
+        {/* Option D (Grant, 2026-12-13): no row of round tabs; arrows under the bracket step
+            round by round, with the round's day and its games, and a dot for each round. */}
+        <RoundPager rounds={ROUNDS} round={round} slots={slots} shown={shown} world={world} onRound={setRound} />
 
         <div className="br-games">
           {games.map((s) => (
@@ -342,7 +307,14 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
             />
           ) : abbr ? (
             // A round still to open shows its teams the way you will pick them, just not yet.
-            <TeamButton key={i} abbr={abbr} ahead disabled teamOf={teamOf} onClick={() => {}} />
+            <TeamButton
+              key={i}
+              abbr={abbr}
+              ahead={startsOn(slot.locks_at || slot.kickoff)}
+              disabled
+              teamOf={teamOf}
+              onClick={() => {}}
+            />
           ) : (
             <Ahead key={i} feed={feed} slots={slots} world={world} teamOf={teamOf} />
           ),
@@ -415,7 +387,7 @@ function TeamButton({ abbr, selected, dimmed, mark, disabled, teamOf, onClick, a
         <span className="tpick__label">{school}</span>
       </span>
       {ahead ? (
-        <span className="br-soon__tag">Soon</span>
+        <span className="br-soon__tag">{ahead === true ? 'Soon' : `Starts ${ahead}`}</span>
       ) : selected ? (
         <span className="tpick__lamp">{mark === 'right' ? '✓' : mark === 'wrong' ? '✗' : 'Pick'}</span>
       ) : (
@@ -489,5 +461,59 @@ function Champion({ abbr, teamOf, onClose, onStandings }) {
         </div>
       </div>
     </Portal>
+  )
+}
+
+/** "12/27", the day a game kicks off in Eastern time; "Soon" stands in when it is not set. */
+function startsOn(iso) {
+  if (!iso) return true
+  return new Date(iso).toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', timeZone: 'America/New_York' })
+}
+
+/** The round you are on between two arrows, its first day and games, and a dot per round. */
+function RoundPager({ rounds, round, slots, shown, world, onRound }) {
+  const at = rounds.findIndex((r) => r.id === round)
+  const r = rounds[at]
+  const these = slots.filter((x) => x.round === r.id)
+  const first = these.map((x) => x.locks_at || x.kickoff).filter(Boolean).sort()[0]
+  const day = first
+    ? new Date(first).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })
+    : null
+  const n = these.length
+  const sub = roundOpen(slots, world, r.id)
+    ? `${n - leftIn(slots, shown, r.id)} of ${n} picked`
+    : `${day ? `${day} · ` : ''}${n} ${n === 1 ? 'game' : 'games'}`
+  const go = (k) => rounds[k] && onRound(rounds[k].id)
+  return (
+    <nav className="br-pager" aria-label="Rounds">
+      <div className="br-pager__bar">
+        <button className="br-pager__ar" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous round">
+          &lsaquo;
+        </button>
+        <div className="br-pager__mid" aria-live="polite">
+          <b>{r.title}</b>
+          <small className="num">{sub}</small>
+        </div>
+        <button
+          className="br-pager__ar"
+          onClick={() => go(at + 1)}
+          disabled={at === rounds.length - 1}
+          aria-label="Next round"
+        >
+          &rsaquo;
+        </button>
+      </div>
+      <div className="br-pager__dots">
+        {rounds.map((x, k) => (
+          <button
+            key={x.id}
+            className={k === at ? 'is-on' : undefined}
+            onClick={() => go(k)}
+            aria-label={x.title}
+            aria-current={k === at ? 'true' : undefined}
+          />
+        ))}
+      </div>
+    </nav>
   )
 }

@@ -73,7 +73,7 @@ const TOURS = {
   ],
   playoff: [
     {
-      target: '.br-tabs',
+      target: '.br-pager',
       title: 'One round at a time',
       body: 'Each Playoff round opens once the one before it is final. A right pick is worth 10, 20, 40, then 80.',
     },

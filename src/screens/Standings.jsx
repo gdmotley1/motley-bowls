@@ -89,9 +89,22 @@ export default function Standings({ me }) {
 
   return (
     <div className="jb standings">
+      {/* Option B (Grant, 2026-12-13): a title, not a boxed strip, over one light per bowl
+          that fills in gold as each goes final. */}
       <div className="jb-strip st-strip">
-        <span>Standings</span>
-        <span className="num">{started ? `${score.graded}/${score.slateSize} final` : 'Starts Tuesday'}</span>
+        <div className="st-strip__top">
+          <h2>Standings</h2>
+          <span className="num">{started ? `${score.graded} of ${score.slateSize} final` : 'Starts Tuesday'}</span>
+        </div>
+        <div
+          className="st-strip__lights"
+          style={{ gridTemplateColumns: `repeat(${score.slateSize}, 1fr)` }}
+          aria-hidden="true"
+        >
+          {Array.from({ length: score.slateSize }, (_, k) => (
+            <i key={k} className={k < score.graded ? 'is-on' : undefined} />
+          ))}
+        </div>
       </div>
 
       {/* Your scorebug: option B, a TV lower third (Grant, 2026-12-13). The strip sits above

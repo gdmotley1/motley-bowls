@@ -6167,33 +6167,6 @@ button.mu__card:focus-visible {
 
 /* Four tabs, one size, everything centred (Grant, 2026-12-11). Two-word names on two
    lines so "First round" and "Title game" take the same room. */
-.br-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  margin: 12px 0 4px;
-}
-.br-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  height: 76px;
-  padding: 0 2px;
-  border: 0;
-  border-radius: 8px;
-  background: #11151b;
-  color: #c9d1dc;
-  text-align: center;
-  cursor: pointer;
-  font: inherit;
-}
-.br-tab.is-on {
-  background: #ffd65a;
-  color: #1a1300;
-  box-shadow: 0 0 16px rgba(255, 214, 90, 0.45);
-}
 .br-tab__name {
   font-family: 'Big Shoulders Display', var(--display);
   font-size: 17px;
@@ -6202,12 +6175,6 @@ button.mu__card:focus-visible {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
-}
-.br-tab__count {
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-  opacity: 0.8;
 }
 
 /* Option 1's hero with option B's bracket (Grant, 2026-12-12). */
@@ -7149,7 +7116,7 @@ button.jb-row.br-row {
 
 /* ---- Standings scorebug, option B (Grant, 2026-12-13) ---- */
 .st-bug {
-  margin: 26px 2px 12px;
+  margin: 32px 2px 12px;
 }
 .st-bug__slab {
   position: relative;
@@ -7228,3 +7195,91 @@ button.jb-row.br-row {
   align-items: start;
 }
 .mu__bowls .pv__team { margin-bottom: 4px; }
+
+/* Standings title over 36 lights, option B (Grant, 2026-12-13): no box, so no second thin
+   line stacked under the header's. */
+.jb-strip.st-strip {
+  display: block;
+  margin: 14px 2px 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.st-strip__top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.st-strip__top h2 {
+  margin: 0;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.st-strip__top .num {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd25e;
+}
+.st-strip__lights { display: grid; grid-template-columns: repeat(36, 1fr); gap: 3px; margin-top: 10px; }
+.st-strip__lights i { height: 9px; border-radius: 2px; background: #1f252e; }
+.st-strip__lights i.is-on { background: #ffd25e; box-shadow: 0 0 6px rgba(255, 196, 60, 0.7); }
+
+/* Round pager under the bracket, option D (Grant, 2026-12-13). */
+.br-pager { margin: 12px 0 4px; }
+.br-pager__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #11151b;
+  box-shadow: inset 0 0 0 1px #232a34;
+}
+.br-pager__ar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffd25e;
+  color: #1a1204;
+  font: 900 32px/1 var(--ui);
+  box-shadow: 0 0 14px rgba(255, 214, 90, 0.4);
+  cursor: pointer;
+}
+.br-pager__ar:disabled { background: #1b2129; color: #4a525e; box-shadow: none; cursor: default; }
+.br-pager__mid { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.br-pager__mid b {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #ffd25e;
+}
+.br-pager__mid small {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #9aa5b5;
+}
+.br-pager__dots { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+.br-pager__dots button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle, #2f3640 0 4.5px, transparent 5px);
+  cursor: pointer;
+}
+.br-pager__dots button.is-on { background: radial-gradient(circle, #ffd25e 0 5px, transparent 5.5px); }
