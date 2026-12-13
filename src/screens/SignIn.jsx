@@ -218,7 +218,7 @@ function SeatForm({ seat, onClose, onDone, onClaimed }) {
               className="field"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="First name, plus a last initial if it's common"
+              placeholder="First name"
               maxLength={24}
               autoComplete="off"
               enterKeyHint="next"
