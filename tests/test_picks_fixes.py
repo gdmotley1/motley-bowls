@@ -39,3 +39,8 @@ def test_bottom_button_is_pinned_not_sticky():
 def test_day_headings_are_not_spread_out():
     body = re.search(r"\n\.games__dayname \{(.*?)\}", CSS, re.S).group(1)
     assert float(re.search(r"letter-spacing: ([\d.]+)em", body).group(1)) <= 0.06
+
+
+def test_missed_bowls_sit_under_your_picks():
+    wall = PICKS[PICKS.index('<div className="jb-wall rank__wall">'):]
+    assert wall.index("rank__list--locked") > wall.index("</ul>")

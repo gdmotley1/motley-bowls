@@ -651,44 +651,6 @@ function RankPhase({
       </div>
 
       <div className="jb-wall rank__wall">
-        {locked.length > 0 && (
-          <div className="rank__list rank__list--locked">
-            {locked.map((g) => {
-              const side = g.my_pick ? sideOf(g, g.my_pick) : 'home'
-              return (
-                <div
-                  className="rankrow rankrow--locked"
-                  key={g.game_id}
-                  style={{ '--jb-team': schoolPanel(teamOf(g[`${side}_id`]), PANEL) }}
-                >
-                  <Led className="rankrow__pts">{g.my_confidence ?? '–'}</Led>
-                  <Mark id={g.my_pick ? g[`${side}_id`] : null} abbr={g.my_pick || '–'} size={30} />
-                  {/* "No pick" has nothing to be over. Until apply_auto_picks() runs, up
-                      to five minutes after kickoff, a locked game can genuinely have no
-                      pick, and this read "no pick over MIZ". */}
-                  <span className="rankrow__team">
-                    {g.my_pick || 'No pick'}
-                    {g.my_pick && (
-                      <span className="rankrow__opp">
-                        over {g.my_pick === g.home_abbr ? g.away_abbr : g.home_abbr}
-                      </span>
-                    )}
-                    {!g.my_pick && (
-                      <span className="rankrow__opp">
-                        {g.away_abbr} at {g.home_abbr}
-                      </span>
-                    )}
-                  </span>
-                  <span className="rankrow__cue">
-                    <IconLock size={15} />
-                    Locked
-                  </span>
-                </div>
-              )
-            })}
-          </div>
-        )}
-
         <ul className={`rank__list${lifted ? ' is-moving' : ''}`}>
           {order.map((id, i) => {
             const game = byId[id]
@@ -734,6 +696,46 @@ function RankPhase({
             )
           })}
         </ul>
+
+        {/* Bowls that already kicked off sit under your picks, not over them: the list
+            opens on your surest pick rather than on games you missed (Grant, 2026-12-14). */}
+        {locked.length > 0 && (
+          <div className="rank__list rank__list--locked">
+            {locked.map((g) => {
+              const side = g.my_pick ? sideOf(g, g.my_pick) : 'home'
+              return (
+                <div
+                  className="rankrow rankrow--locked"
+                  key={g.game_id}
+                  style={{ '--jb-team': schoolPanel(teamOf(g[`${side}_id`]), PANEL) }}
+                >
+                  <Led className="rankrow__pts">{g.my_confidence ?? '–'}</Led>
+                  <Mark id={g.my_pick ? g[`${side}_id`] : null} abbr={g.my_pick || '–'} size={30} />
+                  {/* "No pick" has nothing to be over. Until apply_auto_picks() runs, up
+                      to five minutes after kickoff, a locked game can genuinely have no
+                      pick, and this read "no pick over MIZ". */}
+                  <span className="rankrow__team">
+                    {g.my_pick || 'No pick'}
+                    {g.my_pick && (
+                      <span className="rankrow__opp">
+                        over {g.my_pick === g.home_abbr ? g.away_abbr : g.home_abbr}
+                      </span>
+                    )}
+                    {!g.my_pick && (
+                      <span className="rankrow__opp">
+                        {g.away_abbr} at {g.home_abbr}
+                      </span>
+                    )}
+                  </span>
+                  <span className="rankrow__cue">
+                    <IconLock size={15} />
+                    Locked
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        )}
       </div>
 
       {error && <p className="err">{error}</p>}
