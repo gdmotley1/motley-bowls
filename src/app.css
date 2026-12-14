@@ -6383,9 +6383,34 @@ button.mu__card:focus-visible {
 }
 .br-mark--right { background: #1f6f4a; color: #fff; }
 .br-mark--wrong { background: #8a1b22; color: #fff; }
-.tpick.is-wrong .tpick__lamp { background: #ff6b6b; box-shadow: 0 0 14px rgba(255, 107, 107, 0.6); }
 .tpick.is-wrong .tpick__label { text-decoration: line-through; }
-.tpick.is-right .tpick__lamp { background: #5be39a; box-shadow: 0 0 14px rgba(91, 227, 154, 0.6); }
+
+/* The playoff pick: the empty .tpick__slot circle, filled. Same 26px spot, so nothing moves. */
+.br-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffd65a;
+  box-shadow: 0 0 12px rgba(255, 214, 90, 0.7);
+  animation: br-dot-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+.br-dot svg {
+  fill: none;
+  stroke: #1a1300;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tpick.is-right .br-dot { background: #5be39a; box-shadow: 0 0 12px rgba(91, 227, 154, 0.6); }
+.tpick.is-wrong .br-dot { background: #ff6b6b; box-shadow: 0 0 12px rgba(255, 107, 107, 0.6); }
+.tpick.is-wrong .br-dot svg { stroke: #2a0606; }
+@keyframes br-dot-in {
+  from { transform: scale(0.4); }
+  to { transform: scale(1); }
+}
 
 /* One clean line under the round: the count in LED, what is left, and that it saved. */
 .br-foot {

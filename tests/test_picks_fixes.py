@@ -44,3 +44,19 @@ def test_day_headings_are_not_spread_out():
 def test_missed_bowls_sit_under_your_picks():
     wall = PICKS[PICKS.index('<div className="jb-wall rank__wall">'):]
     assert wall.index("rank__list--locked") > wall.index("</ul>")
+
+
+def test_playoff_pick_fills_the_circle_not_a_pill():
+    """Grant, 2026-12-14: the yellow PICK pill on a playoff team "sucks". The empty circle
+    fills gold with a check instead; green check or red X once the game is played."""
+    src = (ROOT / "src/screens/Playoff.jsx").read_text(encoding="utf-8")
+    button = src[src.index("function TeamButton"):]
+    button = button[: button.index("\n}\n")]
+    assert "tpick__lamp" not in button
+    assert "'Pick'" not in button and ">Pick<" not in button
+    assert 'className="br-dot"' in button
+    css = (ROOT / "src/app.css").read_text(encoding="utf-8")
+    dot = css[css.index(".br-dot {"):]
+    dot = dot[: dot.index("}")]
+    assert "width: 26px" in dot and "height: 26px" in dot and "border-radius: 50%" in dot
+    assert ".tpick.is-right .br-dot" in css and ".tpick.is-wrong .br-dot" in css

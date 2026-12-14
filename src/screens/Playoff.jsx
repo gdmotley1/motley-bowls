@@ -406,7 +406,15 @@ function TeamButton({ abbr, selected, dimmed, mark, disabled, teamOf, onClick, a
       {ahead ? (
         <span className="br-soon__tag">{ahead === true ? 'Soon' : `Starts ${ahead}`}</span>
       ) : selected ? (
-        <span className="tpick__lamp">{mark === 'right' ? '✓' : mark === 'wrong' ? '✗' : 'Pick'}</span>
+        // The empty circle fills in: gold with a dark check, then green or red once the
+        // game is played. No word, no pill (Grant, 2026-12-14: "Build 1").
+        <span className="br-dot" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16">
+            {mark === 'wrong'
+              ? <path d="M6 6 L18 18 M18 6 L6 18" />
+              : <path d="M5 12.5 L10 17.5 L19 7" />}
+          </svg>
+        </span>
       ) : (
         <span className="tpick__slot" aria-hidden="true" />
       )}

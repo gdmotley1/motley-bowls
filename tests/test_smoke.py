@@ -528,7 +528,7 @@ def test_playoff_tab_is_option_b_with_the_cfp_logo_and_matchups():
     # each game, "College Football Playoff" on each, and a pick in its school's color.
     src = read("src", "screens", "Playoff.jsx")
     assert "<BracketTree" in src and "College Football Playoff" in src and "CFP ·" in src
-    assert "<Matchup" in src and "usePlayoffGames" in src and "br-yours" not in src and ": 'Pick'}" in src
+    assert "<Matchup" in src and "usePlayoffGames" in src and "br-yours" not in src and 'className="br-dot"' in src  # the gold circle, not the old Pick pill (2026-12-14)
     assert "String(t.id) === String(id)" in src
     tree = read("src", "components", "BracketTree.jsx")
     assert "cfp-mark.svg" in tree and "GAP = 38" in tree and "<path d=\"M" not in tree
