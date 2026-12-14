@@ -400,7 +400,7 @@ def test_named_motley_posada_with_the_bracket_climb_icon():
     assert "<title>Motley/Posada</title>" in html and 'content="Motley/Posada"' in html
     assert "Motley/Posada" in read("src", "App.jsx")
     # two lines on sign-in, like MOTLEY / PICK'EM: on one line it ran off a 375px iPhone
-    assert re.search(r"Motley/\s*<br />\s*Posada", read("src", "screens", "SignIn.jsx"))
+    assert re.search(r"Motley<span className=\"wm-slash\">/</span>\s*<br />\s*Posada", read("src", "screens", "SignIn.jsx"))
     for src in ("index.html", "src/App.jsx", "src/screens/SignIn.jsx", "static/manifest.webmanifest"):
         assert "Bowl Pick" not in re.sub(r"/\*.*?\*/|<!--.*?-->", "", read(*src.split("/")), flags=re.S), src
     out = subprocess.run(["python", "scripts/build_icons.py", "--check"], cwd=ROOT, capture_output=True, text=True)
