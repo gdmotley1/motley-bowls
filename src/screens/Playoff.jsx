@@ -29,8 +29,9 @@ import { ROUNDS, TEAMS, bracketStandings, bracketWorld, leftIn, roundOpen, score
 const PANEL = '#2a2f37'
 
 export default function Playoff({ me, onNavigate }) {
-  const [data, setData] = useState(null)
-  const [picks, setPicks] = useState({})
+  // Open on the bracket as last seen (api.peek), then the server's (2026-12-14).
+  const [data, setData] = useState(() => api.peek('bracket') ?? null)
+  const [picks, setPicks] = useState(() => api.peek('bracket')?.mine || {})
   const [round, setRound] = useState('R1')
   const [viewing, setViewing] = useState(null) // an entry id, once locked
   const [status, setStatus] = useState(null) // 'saving' | 'saved' | error text
@@ -39,6 +40,7 @@ export default function Playoff({ me, onNavigate }) {
   const [champ, setChamp] = useState(null) // the abbr just picked to win it all
   const timer = useRef(null)
   const pending = useRef({}) // picks waiting to be sent
+  const tapped = useRef({}) // every pick made on this visit, so a late refresh cannot undo one
   const teams = useTeams()
   // String both sides: the library's ids are strings and TEAMS' are numbers, and a strict
   // match found nothing, so every picked panel fell back to grey (Grant, 2026-12-12).
@@ -53,7 +55,8 @@ export default function Playoff({ me, onNavigate }) {
       .then((d) => {
         if (!alive) return
         setData(d)
-        setPicks(d.mine || {})
+        // A tap made in the moment before this answered is already on its way up; keep it.
+        setPicks({ ...(d.mine || {}), ...pending.current, ...tapped.current })
       })
       .catch((e) => alive && setError(friendly(e)))
     return () => {
@@ -112,6 +115,7 @@ export default function Playoff({ me, onNavigate }) {
   const onPick = (slot, abbr) => {
     if (slotLocked(slot) || !open) return
     const next = { ...picks, [slot.slot]: abbr }
+    tapped.current = { ...tapped.current, [slot.slot]: abbr }
     setPicks(next)
     save(slot.slot, abbr)
     // Picking the title game crowns your champion. Tapping the same team again keeps it,

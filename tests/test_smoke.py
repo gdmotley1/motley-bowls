@@ -149,7 +149,7 @@ def test_thirty_six_bowls_and_the_playoff_kept_apart():
 def test_every_bowl_has_a_logo_and_a_favourite():
     for g in GAMES:
         for side in ("home", "away"):
-            assert os.path.exists(os.path.join(ROOT, "static", "logos", f"{g[side + '_id']}.png")), g[side + "_abbr"]
+            assert os.path.exists(os.path.join(ROOT, "static", "logos", f"{g[side + '_id']}.webp")), g[side + "_abbr"]
     assert all(g["favorite_abbr"] in (g["home_abbr"], g["away_abbr"]) for g in BOWLS)
 
 

@@ -1,0 +1,60 @@
+/*
+ * The app's four typefaces, shipped with the app instead of fetched from Google Fonts
+ * (2026-12-14). The Google stylesheet held up the first paint on a slow signal, its files
+ * were cross-origin so the service worker never kept them, and text could flash in a
+ * system font first. These files are bundled by Vite with hashed names, so the worker
+ * caches them like the rest of the app, and index.html preloads them (vite.config.js).
+ *
+ * Latin only, the same faces and ranges the Google request asked for, under the same
+ * family names, so not one font-family rule in the app had to change. The woff2 files come
+ * from the Fontsource packages in package.json (all SIL Open Font License).
+ */
+
+/* Archivo: weight 600 to 900 and width 62% to 125% on two axes, upright and italic. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-italic.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: url('@fontsource/big-shoulders-display/files/big-shoulders-display-latin-900-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');
+}

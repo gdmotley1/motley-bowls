@@ -32,9 +32,10 @@ import { pairPanels, schoolPanel } from '../lib/schoolField.js'
  * own when the tab changes, because App unmounts the screen.
  */
 export default function Board({ me, onNavigate }) {
-  const [slate, setSlate] = useState(null)
-  const [rows, setRows] = useState(null)
-  const [roster, setRoster] = useState(null)
+  // Open on what this tab last showed, then refresh it (api.peek, 2026-12-14).
+  const [slate, setSlate] = useState(() => api.peek('slate') ?? null)
+  const [rows, setRows] = useState(() => api.peek('board') ?? null)
+  const [roster, setRoster] = useState(() => api.peek('entries') ?? null)
   const [error, setError] = useState(null)
   const teams = useTeams()
 

@@ -1,4 +1,5 @@
 import { TEAMS } from '../lib/bracket.js'
+import { logoSrc } from '../lib/logoSrc.js'
 
 /**
  * The whole Playoff as a bracket drawn in lines, left to right into the CFP logo: option B
@@ -73,7 +74,7 @@ export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2
         {/* A pick fills with its school's color, never white: white washed the logo out. */}
         <circle cx={x} cy={y} r={R} fill={ring ? colorOf(abbr) : '#1c2027'} stroke={ring ? 'none' : '#333a45'} strokeWidth="1.5" />
         <image
-          href={`${base}logos/${t.id}-dark.png`}
+          href={logoSrc(`${t.id}-dark`)}
           x={x - R * 0.78}
           y={y - R * 0.78}
           width={R * 1.56}

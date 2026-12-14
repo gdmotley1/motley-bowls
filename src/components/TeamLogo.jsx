@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { logoSrc } from '../lib/logoSrc.js'
 
 /**
  * Logos are vendored per ESPN team id under static/logos. If one is missing we fall
@@ -25,9 +26,8 @@ export default function TeamLogo({ teamId, abbr, size = 40 }) {
     <img
       className="logo"
       style={px}
-      src={`${import.meta.env.BASE_URL}logos/${teamId}.png`}
+      src={logoSrc(teamId)}
       alt=""
-      loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
     />

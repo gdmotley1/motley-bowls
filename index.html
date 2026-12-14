@@ -14,12 +14,8 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icons/icon-180.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,600..900;1,62..125,600..900&family=Big+Shoulders+Display:wght@800;900&family=Inter:wght@400;500;600;700;800&family=Anton&display=swap"
-      rel="stylesheet"
-    />
+    <!-- The fonts ship with the app (src/fonts.css); vite.config.js preloads the main ones
+         here at build time. No Google Fonts request: it held up the first paint. -->
   </head>
   <body>
     <!--

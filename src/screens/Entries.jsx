@@ -9,7 +9,7 @@ import { Avatar, Spinner } from '../components/ui.jsx'
  * is_admin on both, so this screen being reachable is not what protects them.
  */
 export default function Entries({ me }) {
-  const [list, setList] = useState(null)
+  const [list, setList] = useState(() => api.peek('entries') ?? null)
   const [error, setError] = useState(null)
   const [open, setOpen] = useState(null) // { id, mode: 'pin' | 'remove' }
   const [pin, setPin] = useState('')

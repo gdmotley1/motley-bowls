@@ -12,7 +12,7 @@ const PIN_LENGTH = 4
  * extended family is an unknown number of people.
  */
 export default function SignIn({ onSignedIn }) {
-  const [seats, setSeats] = useState(null)
+  const [seats, setSeats] = useState(() => api.peek('entries') ?? null)
   const [active, setActive] = useState(null)
   const [error, setError] = useState(null)
   // Keep the last opened seat around while the sheet slides out, so it does not go

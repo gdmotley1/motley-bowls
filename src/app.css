@@ -4564,6 +4564,11 @@ button.mu__card:focus-visible {
   flex: none;
   object-fit: contain;
 }
+/* The spot a logo will fill, until it does: a faint disc, never a blank or a white box. */
+.wf-mark.is-loading {
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0 60%, rgba(255, 255, 255, 0) 62%);
+}
 
 .wf-mark--text {
   display: grid;

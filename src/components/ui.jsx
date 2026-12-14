@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 
 import { markUrl, teamById } from '../lib/teams.js'
 import { schoolPanel } from '../lib/schoolField.js'
+import { logoSrc } from '../lib/logoSrc.js'
 
 const EXIT_MS = 200
 
@@ -183,11 +184,10 @@ export function Avatar({ name, color, teamId, size = 26 }) {
       <span className="avatar avatar--team" style={{ ...box, background: schoolPanel(team, '#28313d', 0.12) }}>
         <img
           key={step}
-          src={step === 0 ? `${import.meta.env.BASE_URL}logos/${team.id}-dark.png` : markUrl(team)}
+          src={step === 0 ? logoSrc(`${team.id}-dark`) : markUrl(team)}
           alt=""
           width={Math.round(size * 0.72)}
           height={Math.round(size * 0.72)}
-          loading="lazy"
           decoding="async"
           onError={() => setStep((n) => n + 1)}
         />

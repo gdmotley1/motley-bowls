@@ -32,6 +32,10 @@ npm run build
 # (kickoffs, lines, scores, finals) with the service key from ../cfb-pickem/.env.
 python scripts/sync_bowls.py --sql migrations/002_bowl_games.sql --json tests/fixtures/bowls_2026.json
 python scripts/sync_bowls.py --push
+
+# logos: masters are inputs/logos/*.png (500px); the app ships 256px WebP. The gate runs
+# --check, so re-run this after adding or replacing a logo. URLs live in src/lib/logoSrc.js.
+python scripts/build_logos.py
 ```
 
 Then copy `tests/fixtures/bowls_2026.json` to `static/data/bowls.json` (the demo data);
@@ -61,7 +65,7 @@ bowl-pickem/
   src/                  <- React app: screens/ Picks, Board, Playoff, SignIn, Entries
   migrations/           <- 001 schema and RPCs, 002 the bowl games (generated),
                            003-005 the bracket, 006 favorite auto-picks on pg_cron
-  static/               <- logos, icons, manifest, sw.js, data/bowls.json (demo)
+  static/               <- logos (built WebP), icons, manifest, sw.js, data/bowls.json (demo)
   scripts/              <- sync_bowls.py, fetch_slate.py (ESPN helpers, from the family app)
   tests/                <- the gate; fixtures/bowls_2026.json is the saved ESPN pull
 ```

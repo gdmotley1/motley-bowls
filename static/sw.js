@@ -36,12 +36,15 @@ const ASSETS = `bowl-assets-${VERSION}`
 /**
  * Logos are NOT versioned with the rest.
  *
- * A team's mark does not change when the app deploys, and there are 276 of them at about
- * 12MB. Tying them to VERSION would re-download a week's worth on every deploy for no
+ * A team's mark does not change when the app deploys, and there are 367 of them at about
+ * 4MB. Tying them to VERSION would re-download a week's worth on every deploy for no
  * reason. They are also never precached: only about 40 teams appear in a given week, so
  * they arrive on first use and stay.
  */
-const LOGOS = 'bowl-logos'
+// Renamed 2026-12-14 when the logos went from 500px PNG to 256px WebP: the old name's
+// cache then falls out in activate (it starts with bowl- and is not in KEEP), so a phone
+// does not carry 12MB of PNGs the app no longer asks for.
+const LOGOS = 'bowl-logos-webp'
 
 const KEEP = new Set([SHELL, ASSETS, LOGOS])
 

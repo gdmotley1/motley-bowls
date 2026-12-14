@@ -14,6 +14,7 @@
  */
 import { createClient } from '@supabase/supabase-js'
 import * as mock from './mock.js'
+import { logoSrc, warmLogos } from './logoSrc.js'
 
 const URL = import.meta.env.VITE_SUPABASE_URL
 const ANON = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -40,7 +41,65 @@ const setToken = (t) => {
   } catch {
     /* the session just will not persist */
   }
+  forget() // a different person on this phone never sees the last one's card
 }
+
+/* ------------------------------------------------------------------ last seen
+
+   What each read last returned, so a tab opens on it at once and the network refreshes
+   it underneath, instead of a spinner on every tab switch (Grant, 2026-12-14: "never show
+   white or blank"). It holds only what this session was already sent, keyed to its
+   token, so it can never show a pick RLS had not revealed: the lock and the reveal stay
+   in Postgres, and every screen still asks the server each time it opens.
+
+   Kept in localStorage so a cold launch opens on the last Board too. Bump CACHE_V if a
+   read's shape changes, or a new build would draw the old shape for a second. The demo
+   keeps nothing, so ?at= dates never bleed into each other. */
+const CACHE_KEY = 'bowl.lastSeen'
+const CACHE_V = 1
+let lastSeen = null
+function shelf() {
+  if (lastSeen) return lastSeen
+  lastSeen = { v: CACHE_V, owner: null, data: {} }
+  if (MOCK) return lastSeen
+  try {
+    const raw = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null')
+    if (raw && raw.v === CACHE_V && raw.data) lastSeen = raw
+  } catch {
+    /* unreadable: start empty */
+  }
+  return lastSeen
+}
+function forget() {
+  lastSeen = { v: CACHE_V, owner: null, data: {} }
+  try {
+    localStorage.removeItem(CACHE_KEY)
+  } catch {
+    /* nothing kept */
+  }
+}
+/** The last answer to a read, for this signed-in person, or undefined. */
+export function peek(name) {
+  const s = shelf()
+  return s.owner === getToken() ? s.data[name] : undefined
+}
+function remember(name, value) {
+  const s = shelf()
+  if (s.owner !== getToken()) {
+    s.owner = getToken()
+    s.data = {}
+  }
+  s.data[name] = value
+  if (!MOCK) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(s))
+    } catch {
+      /* full or private mode: the memory copy still serves this session */
+    }
+  }
+  return value
+}
+const kept = (name, promise) => promise.then((v) => remember(name, v))
 
 function unwrap({ data, error }) {
   if (error) {
@@ -58,7 +117,7 @@ const withToken = (args) => ({ p_token: getToken(), ...args })
 
 /* ------------------------------------------------------------------ identity */
 
-export const listEntries = () => rpc('bowl_list_entries', {})
+export const listEntries = () => kept('entries', rpc('bowl_list_entries', {}))
 /** The family app's name for the same list; the copied Board still calls it. */
 export const listSeats = listEntries
 
@@ -107,21 +166,45 @@ export const setMyTeam = (teamId) => rpc('bowl_set_my_team', withToken({ p_team_
 
 /* ------------------------------------------------------------------ the card */
 
-export const getSlate = () => rpc('bowl_get_slate', withToken({}))
-export const getBoard = () => rpc('bowl_get_board', withToken({}))
+export const getSlate = () =>
+  kept('slate', rpc('bowl_get_slate', withToken({}))).then((rows) => {
+    warmLogos(rows)
+    return rows
+  })
+export const getBoard = () => kept('board', rpc('bowl_get_board', withToken({})))
 
 /**
  * picks: [{ game_id, pick, confidence }]: every game still open, plus locked picks
  * unchanged. The server rejects anything short of that.
  */
-export const savePicks = (_week, picks) => rpc('bowl_save_picks', withToken({ p_picks: picks }))
+export async function savePicks(_week, picks) {
+  const out = await rpc('bowl_save_picks', withToken({ p_picks: picks }))
+  // What was just saved is what the next visit should open on, not the card from before.
+  const slate = peek('slate')
+  if (slate) {
+    const by = new Map(picks.map((p) => [p.game_id, p]))
+    remember(
+      'slate',
+      slate.map((g) => {
+        const p = by.get(g.game_id)
+        return p && !g.locked ? { ...g, my_pick: p.pick, my_confidence: p.confidence } : g
+      }),
+    )
+  }
+  return out
+}
 
 /* ------------------------------------------------------------------ the bracket */
 
 /** { lock_at, locked, slots, mine, entries (others, only once locked), results } */
-export const getBracket = () => rpc('bowl_get_bracket', withToken({}))
+export const getBracket = () => kept('bracket', rpc('bowl_get_bracket', withToken({})))
 /** picks: { R1A: 'BYU', QFA: 'UGA', ... }. Partial is fine; it replaces what was saved. */
-export const saveBracket = (picks) => rpc('bowl_save_bracket', withToken({ p_picks: picks }))
+export async function saveBracket(picks) {
+  const out = await rpc('bowl_save_bracket', withToken({ p_picks: picks }))
+  const b = peek('bracket')
+  if (b) remember('bracket', { ...b, mine: { ...(b.mine || {}), ...picks } })
+  return out
+}
 
 /* ------------------------------------------------------------------ admin */
 
@@ -131,7 +214,7 @@ export const resetPin = (entryId, pin) =>
 
 /* ------------------------------------------------------------------ helpers */
 
-export const logoUrl = (teamId) => `${import.meta.env.BASE_URL}logos/${teamId}.png`
+export const logoUrl = (teamId) => logoSrc(teamId)
 
 export function spreadLabel(game) {
   if (game.spread_line === null || game.spread_line === undefined) {

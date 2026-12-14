@@ -21,10 +21,11 @@ import { usePlayoffResults } from '../lib/usePlayoffResults.js'
  * a rank and the gold row: the pool has no tiebreaker.
  */
 export default function Standings({ me }) {
-  const [slate, setSlate] = useState(null)
-  const [rows, setRows] = useState(null)
-  const [roster, setRoster] = useState(null)
-  const [bracket, setBracket] = useState(null)
+  // Open on what this tab last showed, then refresh it (api.peek, 2026-12-14).
+  const [slate, setSlate] = useState(() => api.peek('slate') ?? null)
+  const [rows, setRows] = useState(() => api.peek('board') ?? null)
+  const [roster, setRoster] = useState(() => api.peek('entries') ?? null)
+  const [bracket, setBracket] = useState(() => api.peek('bracket') ?? null)
   const [error, setError] = useState(null)
   const teams = useTeams()
   // String both sides: the library's ids are strings, an entry's team_id may be a number.

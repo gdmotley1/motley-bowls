@@ -75,7 +75,7 @@ function Block({ p, size = 24, skeleton }) {
           style={{ width: size, height: size, background: team.bg }}
         >
           <img src={markUrl(team)} alt="" width={Math.round(size * 0.72)}
-               height={Math.round(size * 0.72)} loading="lazy" decoding="async" />
+               height={Math.round(size * 0.72)} decoding="async" />
         </span>
       ) : (
         <span

@@ -16,6 +16,7 @@
  *   `useTeams` is the hook the picker uses, and it re-renders when the file arrives.
  */
 import { useEffect, useState } from 'react'
+import { logoSrc } from './logoSrc.js'
 
 let cache = null
 let inFlight = null
@@ -89,7 +90,7 @@ export function useTeams() {
 /** Path to the cut of the mark that was chosen for this team's background. */
 export function markUrl(team) {
   const file = team.cut === 'dark' ? `${team.id}-dark` : team.id
-  return `${import.meta.env.BASE_URL}logos/${file}.png`
+  return logoSrc(file)
 }
 
 /**

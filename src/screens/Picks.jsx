@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import * as api from '../lib/api.js'
 import { friendly } from '../lib/errors.js'
@@ -57,58 +57,71 @@ export default function Picks({ me, weekId, onNavigate }) {
 
   /* ------------------------------------------------------------------ load */
 
+  // Set by any tap. Once you have touched the card, a refresh may move the locks and the
+  // scores under you but never your picks or your order.
+  const touched = useRef(false)
+
   useEffect(() => {
     let alive = true
+    // The card opens on what it last showed (api.peek) and the server's answer replaces
+    // it a moment later, so a tab switch is never a spinner (2026-12-14).
+    const adopt = (rows) => {
+      setGames(rows)
+      const draft = readDraft(me.id)
+      const seeded = {}
+      for (const g of rows) if (g.my_pick) seeded[g.game_id] = g.my_pick
+      const w = { ...(draft?.winners || {}), ...seeded }
+      setWinners(w)
+
+      const editable = rows.filter((g) => !g.locked)
+
+      // The ranking is rebuilt from the server first, then a local draft on top.
+      //
+      // This used to read the draft alone, and submitting clears the draft, so
+      // reopening the app fell back to spread order and every point value looked
+      // wrong. The confidence numbers were saved correctly the whole time; the
+      // client was throwing them away on load.
+      const fromServer = editable
+        .filter((g) => g.my_confidence != null)
+        .sort((a, b) => b.my_confidence - a.my_confidence)
+        .map((g) => g.game_id)
+      const fromDraft = (draft?.order || []).filter((id) =>
+        editable.some((g) => g.game_id === id),
+      )
+      // Once you have submitted, the server is the only version that counts. Letting a
+      // leftover draft win here dropped you back into a freely movable list with no sign
+      // of what was actually saved, which is the opposite of locked in.
+      //
+      // The exception is a card you deliberately reopened with Change. That flag is what
+      // keeps a half-finished edit alive across a tab switch, without the list quietly
+      // unlocking itself every time you come back to it.
+      // Late joiners can have kicked-off bowls they never picked, so "submitted" is
+      // every OPEN bowl picked, not every bowl.
+      const submitted =
+        rows.some((g) => g.my_pick) && rows.filter((g) => !g.locked).every((g) => g.my_pick)
+      const resuming = submitted && !!draft?.editing
+      setEditing(resuming)
+      const base =
+        submitted && !resuming ? fromServer : fromDraft.length ? fromDraft : fromServer
+      const missing = editable
+        .map((g) => g.game_id)
+        .filter((id) => !base.includes(id))
+      setOrder([...base, ...missing])
+      // A saved ranking counts as deliberate, so the spread sort must not stomp it.
+      setOrderTouched(!!draft?.touched || fromServer.length > 0)
+
+      if (submitted && !resuming) setPhase('locked')
+      else if (editable.length && editable.every((g) => w[g.game_id])) setPhase('rank')
+      else setPhase('choose')
+    }
+    const cached = api.peek('slate')
+    if (cached) adopt(cached)
     api
       .getSlate(weekId)
       .then((rows) => {
         if (!alive) return
-        setGames(rows)
-        const draft = readDraft(me.id)
-        const seeded = {}
-        for (const g of rows) if (g.my_pick) seeded[g.game_id] = g.my_pick
-        const w = { ...(draft?.winners || {}), ...seeded }
-        setWinners(w)
-
-        const editable = rows.filter((g) => !g.locked)
-
-        // The ranking is rebuilt from the server first, then a local draft on top.
-        //
-        // This used to read the draft alone, and submitting clears the draft, so
-        // reopening the app fell back to spread order and every point value looked
-        // wrong. The confidence numbers were saved correctly the whole time; the
-        // client was throwing them away on load.
-        const fromServer = editable
-          .filter((g) => g.my_confidence != null)
-          .sort((a, b) => b.my_confidence - a.my_confidence)
-          .map((g) => g.game_id)
-        const fromDraft = (draft?.order || []).filter((id) =>
-          editable.some((g) => g.game_id === id),
-        )
-        // Once you have submitted, the server is the only version that counts. Letting a
-        // leftover draft win here dropped you back into a freely movable list with no sign
-        // of what was actually saved, which is the opposite of locked in.
-        //
-        // The exception is a card you deliberately reopened with Change. That flag is what
-        // keeps a half-finished edit alive across a tab switch, without the list quietly
-        // unlocking itself every time you come back to it.
-        // Late joiners can have kicked-off bowls they never picked, so "submitted" is
-        // every OPEN bowl picked, not every bowl.
-        const submitted =
-          rows.some((g) => g.my_pick) && rows.filter((g) => !g.locked).every((g) => g.my_pick)
-        const resuming = submitted && !!draft?.editing
-        setEditing(resuming)
-        const base =
-          submitted && !resuming ? fromServer : fromDraft.length ? fromDraft : fromServer
-        const missing = editable
-          .map((g) => g.game_id)
-          .filter((id) => !base.includes(id))
-        setOrder([...base, ...missing])
-        // A saved ranking counts as deliberate, so the spread sort must not stomp it.
-        setOrderTouched(!!draft?.touched || fromServer.length > 0)
-
-        if (submitted && !resuming) setPhase('locked')
-        else if (editable.length && editable.every((g) => w[g.game_id])) setPhase('rank')
+        if (touched.current) setGames(rows)
+        else adopt(rows)
       })
       .catch((e) => alive && setError(friendly(e)))
     return () => {
@@ -142,6 +155,7 @@ export default function Picks({ me, weekId, onNavigate }) {
   /* --------------------------------------------------------------- actions */
 
   const choose = useCallback((game, abbr) => {
+    touched.current = true
     setWinners((w) => ({ ...w, [game.game_id]: abbr }))
     navigator.vibrate?.(8)
   }, [])
@@ -174,6 +188,7 @@ export default function Picks({ me, weekId, onNavigate }) {
   }, [phase, orderTouched, order.length, spreadOrder])
 
   const resetOrder = useCallback(() => {
+    touched.current = true
     setOrder((cur) => spreadOrder(cur))
     setOrderTouched(false)
     navigator.vibrate?.(14)
@@ -182,12 +197,14 @@ export default function Picks({ me, weekId, onNavigate }) {
 
   /* Reopening a submitted card. Nothing is saved again until Lock in my picks. */
   const reopen = useCallback(() => {
+    touched.current = true
     setEditing(true)
     setPhase('rank')
     navigator.vibrate?.(10)
   }, [])
 
   const moveTo = useCallback((id, index) => {
+    touched.current = true
     setOrder((cur) => {
       const from = cur.indexOf(id)
       if (from === -1 || from === index) return cur
@@ -201,6 +218,7 @@ export default function Picks({ me, weekId, onNavigate }) {
   }, [])
 
   async function submit() {
+    touched.current = true
     setSaving(true)
     setError(null)
     try {
@@ -280,7 +298,7 @@ export default function Picks({ me, weekId, onNavigate }) {
         availableValues={availableValues}
         onReset={resetOrder}
         onMove={moveTo}
-        onBack={() => setPhase('choose')}
+        onBack={() => { touched.current = true; setPhase('choose') }}
         onSubmit={submit}
         saving={saving}
         error={error}
@@ -297,7 +315,7 @@ export default function Picks({ me, weekId, onNavigate }) {
       onChoose={choose}
       chosenCount={chosenCount}
       allChosen={allChosen}
-      onDone={() => setPhase('rank')}
+      onDone={() => { touched.current = true; setPhase('rank') }}
       onSeeBoard={() => onNavigate?.('board')}
       onPlayoff={() => onNavigate?.('playoff')}
     />

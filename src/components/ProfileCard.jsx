@@ -16,7 +16,10 @@ import { usePlayoffResults } from '../lib/usePlayoffResults.js'
  * is open, so the live-score poll runs only then.
  */
 export default function ProfileCard({ me }) {
-  const [data, setData] = useState(null)
+  const [data, setData] = useState(() => {
+    const slate = api.peek('slate'), rows = api.peek('board'), roster = api.peek('entries')
+    return slate && rows && roster ? { slate, rows, roster, bracket: api.peek('bracket') ?? null } : null
+  })
   const teams = useTeams()
   useEffect(() => {
     let alive = true
