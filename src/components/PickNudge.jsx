@@ -10,39 +10,12 @@
  * off, because that one is gone and telling you about it is only a reproach. And it never
  * appears once you are done, so finishing your card is what makes it disappear.
  */
-import { useEffect, useRef, useState } from 'react'
-import { IconClock } from './ui.jsx'
-import { kickoffLabel, untilLabel } from '../lib/format.js'
+import { useEffect, useState } from 'react'
+import { untilLabel } from '../lib/format.js'
 
-/* Dismissal is remembered against the DEADLINE, not the week. Saying "not now" to a
-   Thursday game should not also silence Saturday morning: the next kickoff is a new
-   deadline and re-arms the nudge on its own. Per device, like every other preference
-   here. */
-const SNOOZE_KEY = 'pickem.nudge.snoozed'
-
-/* Under this the nudge switches to the urgent treatment and counts in minutes. Two hours
+/* Under this the bar switches to the urgent treatment and counts in minutes. Two hours
    is roughly "you could still be doing something else"; below it, you cannot. */
 const URGENT_MS = 2 * 60 * 60 * 1000
-
-/* Long enough to read as a collapse rather than a disappearance, short enough that
-   nobody waits for it. Must match .nudge.is-going in app.css. */
-const EXIT_MS = 260
-
-const read = () => {
-  try {
-    return localStorage.getItem(SNOOZE_KEY)
-  } catch {
-    return null // private mode: the nudge simply always shows, which is the safe way round
-  }
-}
-
-const write = (v) => {
-  try {
-    localStorage.setItem(SNOOZE_KEY, v)
-  } catch {
-    /* nothing to do; it reappears next launch, which is better than swallowing the tap */
-  }
-}
 
 /**
  * The soonest kickoff among games you can still pick, and how many there are.
@@ -64,17 +37,19 @@ export function pendingPicks(games) {
   return { count: open.length, deadline, started: all.some((g) => g.locked) }
 }
 
+/**
+ * Since 2026-12-14 (Grant picked option 1 of four, "Build 1"): a black bar inside the
+ * scoreboard, built like the rest of the Board, in place of the pale gold card that sat
+ * above it. The count is in big letters, the kickoff line is readable, and the only
+ * control is the gold Pick button. No icon and no X: it goes away when your card is full.
+ */
 export default function PickNudge({ games, onGo }) {
   const pending = pendingPicks(games)
   const deadline = pending?.deadline ?? null
 
-  const [snoozed, setSnoozed] = useState(read)
-  const [going, setGoing] = useState(false)
-  const timer = useRef(null)
-
   /* Re-render on a timer so the countdown is alive rather than fixed at whatever it said
      when the screen mounted. Thirty seconds is under the resolution of every label it can
-     produce, so the text is never more than a moment stale, and it costs nothing. */
+     produce. */
   const [, tick] = useState(0)
   useEffect(() => {
     if (!deadline) return undefined
@@ -82,59 +57,25 @@ export default function PickNudge({ games, onGo }) {
     return () => clearInterval(id)
   }, [deadline])
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+  if (!pending) return null
 
-  if (!pending || going === 'gone') return null
-  if (snoozed === deadline) return null
-
-  const left = new Date(deadline).getTime() - Date.now()
-  const urgent = left <= URGENT_MS
-
-  function dismiss() {
-    setGoing(true)
-    write(deadline)
-    /* Unmounted on a timeout rather than on transitionend. A backgrounded tab pauses
-       transitions, and an element waiting on an event that never fires would sit there
-       half-collapsed forever. The timer fires either way. */
-    timer.current = setTimeout(() => {
-      setSnoozed(deadline)
-      setGoing('gone')
-    }, EXIT_MS)
-  }
+  const urgent = new Date(deadline).getTime() - Date.now() <= URGENT_MS
 
   return (
-    <div
-      className={`nudge${urgent ? ' nudge--urgent' : ''}${going === true ? ' is-going' : ''}`}
-      role="status"
-    >
-      <span className="nudge__icon" aria-hidden="true">
-        <IconClock />
-      </span>
-
+    <div className={`nudge${urgent ? ' nudge--urgent' : ''}`} role="status">
       <span className="nudge__text">
         <span className="nudge__head">
-          {pending.count} {pending.count === 1 ? 'game' : 'games'} to pick
+          {pending.count} {pending.count === 1 ? 'bowl' : 'bowls'} to pick
         </span>
         <span className="nudge__sub num">
+          {/* The countdown only. The clock time wrapped onto a second line on a 375px
+              phone, and the first tile right underneath already shows it. */}
           {urgent ? 'Locks' : pending.started ? 'Next kickoff' : 'First kickoff'}{' '}
-          {kickoffLabel(deadline)}
-          <span className="nudge__dot">·</span>
           <b>{untilLabel(deadline)}</b>
         </span>
       </span>
-
       <button className="nudge__go" onClick={onGo}>
         Pick
-      </button>
-      <button className="nudge__x" onClick={dismiss} aria-label="Hide until the next kickoff">
-        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-          <path
-            d="M7 7l10 10M17 7L7 17"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
       </button>
     </div>
   )

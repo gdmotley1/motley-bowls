@@ -4,7 +4,7 @@ import { friendly } from '../lib/errors.js'
 import PickNudge from '../components/PickNudge.jsx'
 import Led from '../components/Led.jsx'
 import Mark from '../components/Mark.jsx'
-import { Avatar, IconLock, Rank, Spinner } from '../components/ui.jsx'
+import { IconLock, Rank, Spinner } from '../components/ui.jsx'
 import { withLive } from '../lib/espn.js'
 import { weekScore } from '../lib/weekScore.js'
 import { useLiveScores } from '../lib/useLiveScores.js'
@@ -78,8 +78,6 @@ export default function Board({ me, onNavigate }) {
     [games, rows, roster],
   )
 
-  const showScore = !!score && games.some((g) => g.locked)
-
   if (error) return <p className="err">{error}</p>
   if (!games || !rows || !roster) return <Spinner />
 
@@ -106,9 +104,8 @@ export default function Board({ me, onNavigate }) {
 
   return (
     <div className="jb">
-      <PickNudge games={games} onGo={() => onNavigate?.('picks')} />
-
       <div className="jb-wall">
+        <PickNudge games={games} onGo={() => onNavigate?.('picks')} />
         <div className="jb-strip">
           <span>{dates || 'Bowl season'}</span>
           {score.playing > 0 && (
@@ -121,15 +118,6 @@ export default function Board({ me, onNavigate }) {
             {score.graded}/{score.slateSize} final
           </span>
         </div>
-
-        {showScore ? (
-          <Leaderboard score={score} me={me} teamOf={teamOf} />
-        ) : (
-          <section className="jb-panel" aria-label="In the pool">
-            <h2 className="jb-title">{roster.length} in the pool</h2>
-            <p className="jb-names">{roster.map((p) => p.name).join(', ')}</p>
-          </section>
-        )}
 
         <section className="jb-games" aria-label="Games">
           {ordered.map((g) => (
@@ -148,34 +136,6 @@ export default function Board({ me, onNavigate }) {
 
       {finals.length > 0 && <Crawl games={finals} />}
     </div>
-  )
-}
-
-function Leaderboard({ score, me, teamOf }) {
-  return (
-    <section className="jb-panel jb-panel--crowd" aria-label="Leaderboard">
-      <h2 className="jb-title">Leaderboard</h2>
-      {score.players.map((p) => (
-        <div
-          key={p.id}
-          className={`jb-row${p.rank === 1 && score.best > 0 ? ' is-lead' : ''}`}
-          style={{ '--jb-team': schoolPanel(teamOf(p.team_id), p.color) }}
-        >
-          <span className="jb-rank num">{p.rank}</span>
-          <Avatar name={p.name} color={p.color} teamId={p.team_id} size={46} />
-          <span className="jb-who">
-            <b>
-              {p.name}
-              {p.id === me?.id && <i className="jb-you">You</i>}
-            </b>
-            <span className="num">
-              {p.correct}-{p.played - p.correct} · {p.max} max
-            </span>
-          </span>
-          <Led className="jb-pts">{p.points}</Led>
-        </div>
-      ))}
-    </section>
   )
 }
 

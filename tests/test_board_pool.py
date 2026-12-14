@@ -1,0 +1,58 @@
+"""The top of the Board (Grant, 2026-12-14).
+
+No leaderboard and no "in the pool" section on the Board, before or after kickoff: both
+repeat the Standings tab ("there is literally a standings tab for that", then "we dont
+need that section there at all"). The date strip leads straight into the games.
+"""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BOARD = (ROOT / "src/screens/Board.jsx").read_text(encoding="utf-8")
+
+
+def test_board_has_no_leaderboard():
+    assert "Leaderboard" not in BOARD
+    assert "jb-panel--crowd" not in BOARD
+
+
+def test_board_has_no_pool_section():
+    assert not re.search(r"in the pool", BOARD, re.I)
+    assert "jb-chip" not in BOARD
+    assert "jb-names" not in BOARD
+
+
+def test_strip_leads_into_the_games():
+    games = BOARD.index('<section className="jb-games"')
+    strip = BOARD.rindex('className="jb-strip"', 0, games)
+    assert "<section" not in BOARD[strip:games]
+
+
+# The pick bar, option 1 (Grant, 2026-12-14): black, inside the wall, no icon, no X,
+# nothing under 13px.
+NUDGE = (ROOT / "src/components/PickNudge.jsx").read_text(encoding="utf-8")
+CSS = (ROOT / "src/app.css").read_text(encoding="utf-8")
+
+
+def test_pick_bar_sits_inside_the_wall():
+    games = BOARD.index('<section className="jb-games"')
+    wall = BOARD.rindex('<div className="jb-wall">', 0, games)
+    strip = BOARD.rindex('className="jb-strip"', 0, games)
+    assert BOARD.count("<PickNudge") == 1
+    assert wall < BOARD.index("<PickNudge") < strip
+
+
+def test_pick_bar_is_dark_with_one_control():
+    assert "IconClock" not in NUDGE
+    assert "nudge__x" not in NUDGE
+    assert NUDGE.count("<button") == 1
+    rule = re.search(r"\n\.nudge \{(.*?)\}", CSS, re.S).group(1)
+    assert "jb-black" in rule
+    assert "gradient" not in rule
+
+
+def test_pick_bar_type_is_not_tiny():
+    for sel in (".nudge__head", ".nudge__sub", ".nudge__go"):
+        body = re.search(re.escape(sel) + r" \{(.*?)\}", CSS, re.S).group(1)
+        size = float(re.search(r"font-size: ([\d.]+)px", body).group(1))
+        assert size >= 13, sel
