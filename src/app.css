@@ -1043,12 +1043,24 @@
    NOTHING HERE IS UNDER 13PX; tests/test_picks_jumbo.py counts. */
 
 /* Shared with Setup's publish button, which is why it sits outside the picks rules. */
+/* Pinned just above the tab bar, on the tab bar's centred column. Portalled to <body>,
+   because sticky never pins here and fixed inside the animated screen wrapper anchors to
+   the wrapper (memory/traps.md in the family app). The fade lets the list read through
+   at the top edge rather than being cut by a hard line. */
 .stickycta {
-  position: sticky;
-  bottom: calc(78px + var(--safe-bottom));
-  padding: 14px 14px 6px;
-  margin-top: 8px;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(70px + var(--safe-bottom));
+  z-index: 35;
+  width: 100%;
+  max-width: 460px;
+  padding: 18px 14px 8px;
+  background: linear-gradient(to bottom, rgba(7, 8, 11, 0), rgba(7, 8, 11, 0.92) 40%);
 }
+
+/* Room at the end of the list so the pinned button never covers the last row. */
+.stickycta-space { height: 84px; }
 
 .stickycta .btn {
   box-shadow: var(--sh-3);

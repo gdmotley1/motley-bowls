@@ -125,7 +125,11 @@ export default function Picks({ me, weekId, onNavigate }) {
     const used = new Set(locked.map((g) => g.my_confidence).filter(Boolean))
     const out = []
     for (let v = games.length; v >= 1; v -= 1) if (!used.has(v)) out.push(v)
-    return out // descending: the top of the ranked list gets the biggest number
+    /* Only as many as there are bowls left to rank: the highest ones. A late joiner with 5
+       bowls gone ranks 31 for 36 down to 6, and the lowest go unused. Without the slice
+       the list ran to 1, and "the bottom" read 1 while the last pick was worth 6
+       (2026-12-14). Every reader takes values from the top, so what is saved is unchanged. */
+    return out.slice(0, games.length - locked.length) // descending: biggest on top
   }, [games, locked])
 
   const chosenCount = editable.filter((g) => winners[g.game_id]).length
@@ -287,6 +291,7 @@ export default function Picks({ me, weekId, onNavigate }) {
     <ChoosePhase
       games={editable}
       locked={locked}
+      availableValues={availableValues}
       winners={winners}
       onChoose={choose}
       chosenCount={chosenCount}
@@ -344,7 +349,7 @@ const Check = () => (
  * heading.
  */
 function ChoosePhase({
-  games, locked, winners, chosenCount, allChosen, onChoose, onDone, onSeeBoard, onPlayoff,
+  games, locked, availableValues, winners, chosenCount, allChosen, onChoose, onDone, onSeeBoard, onPlayoff,
 }) {
   const total = games.length
   /* Every game has kicked off. Reachable in the ordinary way: open Picks on a Sunday.
@@ -365,7 +370,8 @@ function ChoosePhase({
         <header className="intro">
           <h2 className="intro__h">Make your picks</h2>
           <p className="intro__p">
-            Tap who wins each bowl, then rank them {total} to 1 by how sure you are.
+            Tap who wins each bowl, then rank them {availableValues[0]} to{' '}
+            {availableValues[availableValues.length - 1]} by how sure you are.
           </p>
         </header>
       )}
@@ -435,6 +441,11 @@ function ChoosePhase({
         )}
       </div>
 
+      {/* Fixed above the tab bar through a Portal. It was position: sticky, which can never
+          pin anything in this app (the document scrolls, not .app__body), so it sat at the
+          end of an 8,000px list and "Rank my picks" was off-screen when you finished. */}
+      <div className="stickycta-space" aria-hidden="true" />
+      <Portal>
       <div className="stickycta">
         {closed ? (
           <button className="btn btn--led" onClick={onSeeBoard}>
@@ -446,6 +457,7 @@ function ChoosePhase({
           </button>
         )}
       </div>
+      </Portal>
 
       {/* Keyed on the game so switching previews refetches, rather than showing the last
           one's numbers under the new one's teams. */}
@@ -726,12 +738,15 @@ function RankPhase({
 
       {error && <p className="err">{error}</p>}
 
+      <div className="stickycta-space" aria-hidden="true" />
       {!lifted && (
-        <div className="stickycta">
-          <button className="btn btn--led" onClick={onSubmit} disabled={saving}>
-            {saving ? 'Saving…' : 'Lock in my picks'}
-          </button>
-        </div>
+        <Portal>
+          <div className="stickycta">
+            <button className="btn btn--led" onClick={onSubmit} disabled={saving}>
+              {saving ? 'Saving…' : 'Lock in my picks'}
+            </button>
+          </div>
+        </Portal>
       )}
 
       {/* Fixed, not sticky: with twenty rows a sticky bar sits at the end of the list and

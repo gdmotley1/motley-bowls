@@ -1,0 +1,36 @@
+"""Two Bowls-tab bugs fixed 2026-12-14.
+
+1. The point range a late joiner sees. With 5 bowls kicked off, picks are worth 36 down
+   to 6, but the screen said "rank them 31 to 1" and "the bottom 1".
+2. The bottom button ("N still to pick", "Rank my N picks", "Lock in my picks") was
+   position: sticky, which never pins in this app because the document scrolls, not
+   .app__body. It sat at the end of an 8,000px list.
+"""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PICKS = (ROOT / "src/screens/Picks.jsx").read_text(encoding="utf-8")
+CSS = (ROOT / "src/app.css").read_text(encoding="utf-8")
+
+
+def test_values_stop_at_the_number_of_bowls_left():
+    block = PICKS[PICKS.index("const availableValues = useMemo"):]
+    block = block[: block.index("}, [games, locked])")]
+    assert "slice(0, games.length - locked.length)" in block
+
+
+def test_intro_reads_the_real_range():
+    assert "rank them {total} to 1" not in PICKS
+    assert re.search(r"rank them \{availableValues\[0\]\} to", PICKS)
+
+
+def test_bottom_button_is_pinned_not_sticky():
+    body = re.search(r"\n\.stickycta \{(.*?)\}", CSS, re.S).group(1)
+    assert "position: fixed" in body
+    assert "sticky" not in body
+    # Every use goes through a Portal, so the animated screen wrapper cannot anchor it.
+    for m in re.finditer(r'<div className="stickycta">', PICKS):
+        before = PICKS[: m.start()]
+        assert before.rfind("<Portal>") > before.rfind("</Portal>")
+    assert PICKS.count('className="stickycta-space"') == PICKS.count('<div className="stickycta">')
