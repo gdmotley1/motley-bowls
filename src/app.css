@@ -1165,10 +1165,12 @@
   gap: 12px;
   margin: 10px 4px 8px;
   font-family: 'Big Shoulders Display', var(--display);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 900;
   line-height: 1;
-  letter-spacing: 0.2em;
+  /* Was 0.2em, which spread "MONDAY, DEC 21" into separate letters on an iPhone
+     (Grant, 2026-12-14: tighten it like the old "in the pool" heading). */
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #ffffff;
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.45);

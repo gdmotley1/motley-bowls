@@ -34,3 +34,8 @@ def test_bottom_button_is_pinned_not_sticky():
         before = PICKS[: m.start()]
         assert before.rfind("<Portal>") > before.rfind("</Portal>")
     assert PICKS.count('className="stickycta-space"') == PICKS.count('<div className="stickycta">')
+
+
+def test_day_headings_are_not_spread_out():
+    body = re.search(r"\n\.games__dayname \{(.*?)\}", CSS, re.S).group(1)
+    assert float(re.search(r"letter-spacing: ([\d.]+)em", body).group(1)) <= 0.06
