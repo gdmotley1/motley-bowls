@@ -57,6 +57,25 @@ function fillBracket(r) {
   return p
 }
 
+/* The demo's stand-in for bowl_apply_auto_picks() (migration 006): any entry that existed
+   at kickoff and has no pick on a bowl that has started gets the favourite, at the lowest
+   value it has not used. Seeded entries count as having joined before everything. */
+function autoFill(s) {
+  const n = s.games.length
+  for (const g of [...s.games].sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff))) {
+    if (new Date(g.kickoff).getTime() > now()) continue
+    for (const e of s.entries) {
+      if (e.created_at && e.created_at > new Date(g.kickoff).getTime()) continue
+      if (s.picks.some((p) => p.entry_id === e.id && p.game_id === g.id)) continue
+      const used = new Set(s.picks.filter((p) => p.entry_id === e.id).map((p) => p.confidence))
+      let v = 1
+      while (v <= n && used.has(v)) v += 1
+      if (v > n) continue
+      s.picks.push({ entry_id: e.id, game_id: g.id, pick_abbr: g.favorite_abbr || g.home_abbr, confidence: v, auto: true })
+    }
+  }
+}
+
 async function load() {
   if (state) return state
   const res = await fetch(`${import.meta.env.BASE_URL}data/bowls.json`)
@@ -207,7 +226,7 @@ const HANDLERS = {
     if (s.entries.some((e) => e.name.toLowerCase() === name.toLowerCase()))
       fail('That name is taken. Tap it to sign in, or add a last initial.')
     const id = Math.max(0, ...s.entries.map((e) => e.id)) + 1
-    s.entries.push({ id, name, pin: p_pin, is_admin: false, color: COLORS[id % COLORS.length], team_id: null })
+    s.entries.push({ id, name, pin: p_pin, is_admin: false, color: COLORS[id % COLORS.length], team_id: null, created_at: now() })
     return session(s, id)
   },
 
@@ -234,6 +253,7 @@ const HANDLERS = {
 
   bowl_get_slate: (s, { p_token }) => {
     const e = me(s, p_token)
+    autoFill(s)
     return s.games.map((g) => {
       const pk = s.picks.find((p) => p.entry_id === e.id && p.game_id === g.id)
       return {
@@ -243,13 +263,14 @@ const HANDLERS = {
         neutral_site: g.neutral_site, tv: g.tv, venue: g.venue, spread_line: g.spread_line,
         over_under: g.over_under, favorite_abbr: g.favorite_abbr, underdog_abbr: g.underdog_abbr,
         state: g.state, status_detail: g.status_detail, winner_abbr: g.winner_abbr,
-        my_pick: pk?.pick_abbr ?? null, my_confidence: pk?.confidence ?? null, my_auto: false,
+        my_pick: pk?.pick_abbr ?? null, my_confidence: pk?.confidence ?? null, my_auto: !!pk?.auto,
       }
     })
   },
 
   bowl_get_board: (s, { p_token }) => {
     me(s, p_token)
+    autoFill(s)
     const out = []
     for (const g of s.games) {
       if (!locked(g)) continue
@@ -259,7 +280,7 @@ const HANDLERS = {
         const correct = g.winner_abbr ? p.pick_abbr === g.winner_abbr : null
         out.push({
           game_id: g.id, player_id: e.id, player_name: e.name, player_color: e.color,
-          pick_abbr: p.pick_abbr, confidence: p.confidence, auto: false, correct,
+          pick_abbr: p.pick_abbr, confidence: p.confidence, auto: !!p.auto, correct,
           points: correct == null ? null : correct ? p.confidence : 0,
         })
       }

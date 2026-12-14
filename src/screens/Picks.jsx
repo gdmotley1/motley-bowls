@@ -209,7 +209,8 @@ export default function Picks({ me, weekId, onNavigate }) {
         conf[id] = availableValues[i]
       })
       const payload = [
-        // A bowl that kicked off before you picked it is simply not sent: no auto-fill.
+        // A bowl that kicked off before you picked it goes back exactly as stored, which is
+        // the favourite the server filled in (migration 006), or is not sent if not filled yet.
         ...locked.filter((g) => g.my_pick).map((g) => ({
           game_id: g.game_id,
           pick: g.my_pick,
@@ -701,7 +702,8 @@ function RankPhase({
             opens on your surest pick rather than on games you missed (Grant, 2026-12-14). */}
         {locked.length > 0 && (
           <div className="rank__list rank__list--locked">
-            {locked.map((g) => {
+            {/* Highest first, so the count keeps running down from your last pick. */}
+            {[...locked].sort((a, b) => (b.my_confidence ?? 0) - (a.my_confidence ?? 0)).map((g) => {
               const side = g.my_pick ? sideOf(g, g.my_pick) : 'home'
               return (
                 <div
@@ -719,6 +721,7 @@ function RankPhase({
                     {g.my_pick && (
                       <span className="rankrow__opp">
                         over {g.my_pick === g.home_abbr ? g.away_abbr : g.home_abbr}
+                        {g.my_auto && ' · auto'}
                       </span>
                     )}
                     {!g.my_pick && (

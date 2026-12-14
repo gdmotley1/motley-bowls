@@ -288,7 +288,7 @@ function Crowd({ game, picks, roster, me, started, done, leader, teamOf }) {
       <div className="jb-mine">
         {mine ? (
           <Chip name="You" state={stateOf(mine)} abbr={mine.pick_abbr} teamId={idFor(game, mine.pick_abbr)}
-                value={stateOf(mine) === 'won' ? `+${mine.points}` : mine.confidence} />
+                value={stateOf(mine) === 'won' ? `+${mine.points}` : mine.confidence} auto={mine.auto} />
         ) : (
           <Chip name="You" state="none" />
         )}
@@ -306,7 +306,7 @@ function Crowd({ game, picks, roster, me, started, done, leader, teamOf }) {
             .sort((a, b) => b.confidence - a.confidence)
             .map((p) => (
               <Chip key={p.player_id} name={p.player_name} state={stateOf(p)} abbr={p.pick_abbr}
-                    teamId={idFor(game, p.pick_abbr)}
+                    teamId={idFor(game, p.pick_abbr)} auto={p.auto}
                     value={stateOf(p) === 'won' ? `+${p.points}` : p.confidence} />
             ))}
         </div>

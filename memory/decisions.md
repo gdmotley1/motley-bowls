@@ -25,16 +25,24 @@ spacing. Admins (Grant and James) can reset a PIN or remove an entry. Grant, 202
 **How to apply:** `is_admin` is set by hand in SQL after they join, never by the join flow:
 `update bowl_entries set is_admin = true where name in ('Grant', 'James');`
 
-## Picks lock per bowl at kickoff, and there are no auto-picks
+## Picks lock per bowl at kickoff; a missed bowl gets the favorite at your lowest value
 
-Enforced in Postgres (`bowl_save_picks`, `bowl_get_board`), the same rule that outranks
-everything in Motley Pick'em. A bowl you did not pick before kickoff scores 0. Grant, 2026-12-10.
+Locking is enforced in Postgres (`bowl_save_picks`, `bowl_get_board`), the same rule that
+outranks everything in Motley Pick'em. Since 2026-12-14, a bowl you have not picked by
+kickoff is filled with the favorite (home team if there is no line) at the LOWEST point
+value you have not used. Grant: "if someone joined and hasnt made picks they get the
+favorite w least amount of points they have available each time". This reverses his
+2026-12-10 call of no auto-picks, and matches the family pool.
 
-**Why:** people join late. Filling in picks they never made would be wrong for strangers'
-cards in a way it is not for four family seats.
+**Why:** the family pool works this way, and an empty card for someone who joined and
+forgot is worse than a cheap favorite.
 
-**How to apply:** a late joiner ranks only the open bowls and gets the highest values not
-already spent; the lowest values go unused. Never add `apply_auto_picks` here.
+**How to apply:** `bowl_apply_auto_picks()` in `migrations/006_bowl_autopick.sql`, on
+pg_cron every five minutes as job `bowl-autopick-at-kickoff` (never touch the family job
+`autopick-at-kickoff`). It fills only entries that existed when that bowl kicked off:
+someone who joins after a bowl starts gets nothing on it, so nobody banks points on a game
+that may be over, and their lowest values go unused. The app marks these picks "auto".
+The Playoff bracket has no auto-picks (fixed points a round, nothing to rank).
 
 ## Same Supabase project as Motley Pick'em, everything prefixed bowl_
 

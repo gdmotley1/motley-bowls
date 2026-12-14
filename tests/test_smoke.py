@@ -88,8 +88,25 @@ def test_the_playoff_is_never_on_the_card():
     assert "where not playoff" in f["_bowl_card_size"]
 
 
-def test_no_auto_picks_in_the_bowl_pool():
-    assert "apply_auto_picks" not in INIT and "cron" not in INIT.lower()
+def test_missed_bowls_get_the_favorite_at_the_lowest_value_left():
+    # Grant, 2026-12-14, reversing 2026-12-10: "if someone joined and hasnt made picks
+    # they get the favorite w least amount of points they have available each time".
+    assert "apply_auto_picks" not in INIT  # 001 stays as it was; 006 adds the rule
+    sql = read("migrations", "006_bowl_autopick.sql")
+    body = re.search(r"create or replace function bowl_apply_auto_picks\(\).*?\$\$;", sql, re.S).group(0)
+    assert "coalesce(g.favorite_abbr, g.home_abbr)" in body
+    assert "select min(c) into v_conf" in body          # the LOWEST value not used
+    assert "continue when v_conf is null" in body       # never EXIT: one entry cannot stop all
+    assert "not g.playoff" in body and "g.kickoff <= now()" in body
+    assert "e.created_at <= g.kickoff" in body          # only entries that existed at kickoff
+    assert "revoke all on function bowl_apply_auto_picks() from public, anon, authenticated" in sql
+    assert "cron.schedule('bowl-autopick-at-kickoff'" in sql
+    assert "cron.schedule('autopick-at-kickoff'" not in sql  # never replace the family pool's job
+    assert "cron.unschedule" not in sql
+    # Both readers report the flag, and the board keeps its visibility rule.
+    assert "coalesce(pk.auto, false)" in sql
+    assert "pk.pick_abbr, pk.confidence, pk.auto," in sql
+    assert sql.count("g.kickoff <= now()") >= 3
 
 
 def test_admin_rpcs_check_is_admin():
