@@ -2328,12 +2328,13 @@
 }
 
 .jb-pick__who {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
+  /* Block, not flex: an ellipsis only works on text in a block box. A flex row cut
+     "Cousin Jake" to "COUSIN JAK" with no dots (Grant, 2026-12-14). */
+  display: block;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -2342,6 +2343,7 @@
 }
 
 .jb-auto {
+  margin-left: 5px;
   font-family: var(--ui);
   font-size: 13px;
   font-style: normal;
@@ -6064,6 +6066,11 @@ button.mu__card:focus-visible {
 .jb-more__chev { font-size: 20px; line-height: 1; transform: rotate(90deg); transition: transform 0.15s; }
 .jb-more__chev.is-open { transform: rotate(-90deg); }
 .jb-picks--all { max-height: none; }
+/* Two across, a "+36" beside it left a name 66px, and "Cousin Jake" needs 80 at the
+   old size. Smaller name, score and gaps here only, so long names fit whole. */
+.jb-picks--all .jb-pick { column-gap: 5px; padding-right: 8px; }
+.jb-picks--all .jb-pick__who { font-size: 16px; letter-spacing: 0.02em; }
+.jb-picks--all .jb-pick b { font-size: 21px; }
 
 .playoff-link {
   display: grid;

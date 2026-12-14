@@ -56,3 +56,12 @@ def test_pick_bar_type_is_not_tiny():
         body = re.search(re.escape(sel) + r" \{(.*?)\}", CSS, re.S).group(1)
         size = float(re.search(r"font-size: ([\d.]+)px", body).group(1))
         assert size >= 13, sel
+
+
+def test_pick_names_ellipsize_instead_of_clipping():
+    # "Cousin Jake" showed as "COUSIN JAK" with no dots: a flex box cannot ellipsize.
+    body = re.search(r"\n\.jb-pick__who \{(.*?)\}", CSS, re.S).group(1)
+    assert "display: block" in body
+    assert "text-overflow: ellipsis" in body
+    size = float(re.search(r"\.jb-picks--all \.jb-pick__who \{[^}]*font-size: ([\d.]+)px", CSS).group(1))
+    assert 13 <= size < 19
