@@ -74,3 +74,11 @@ def test_picked_counts_are_one_font_one_line():
     assert "white-space: nowrap" in lbl
     b = re.search(r"\.jb-split__lbl b \{[^}]*\}", css).group(0)
     assert "font: inherit" in b and "font-size" not in b and "Big Shoulders" not in b
+
+
+def test_team_bars_keep_their_color_until_a_score_shows():
+    # Grant, 2026-12-14: the right side "is very dark" before kickoff; he chose option 1.
+    assert "scored && started ? '' : ' is-pre'" in BOARD
+    css = (ROOT / "src/app.css").read_text(encoding="utf-8")
+    pre = re.search(r"\.jb-team\.is-pre \{[^}]*\}", css).group(0)
+    assert "#07080b" not in pre and "70%, #000)" in pre

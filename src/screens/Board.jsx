@@ -194,7 +194,7 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
     const fit = len >= 15 ? ' is-longer' : len >= 11 ? ' is-long' : ''
     return (
       <div
-        className={`jb-team${lead ? ' is-lead' : ''}${done && !lead ? ' is-loser' : ''}`}
+        className={`jb-team${lead ? ' is-lead' : ''}${done && !lead ? ' is-loser' : ''}${scored && started ? '' : ' is-pre'}`}
         style={{ '--jb-team': schoolPanel(t, '#2a2f37') }}
       >
         <Mark id={id} abbr={abbr} size={38} />

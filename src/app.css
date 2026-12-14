@@ -2263,6 +2263,12 @@
   background: linear-gradient(90deg, color-mix(in srgb, var(--jb-team) 90%, #000), color-mix(in srgb, var(--jb-team) 35%, #000) 60%, #07080b);
 }
 
+/* With no score to show yet, the school color runs the whole bar; it only fades to black
+   once a score needs the room (Grant, 2026-12-14, option 1: "Build 1"). */
+.jb-team.is-pre {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--jb-team) 92%, #000), color-mix(in srgb, var(--jb-team) 70%, #000));
+}
+
 .jb-team .wf-mark {
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
 }
