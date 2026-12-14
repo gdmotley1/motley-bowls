@@ -1122,27 +1122,28 @@
   box-shadow: 0 0 8px rgba(255, 214, 90, 0.75);
 }
 
+/* A dark bar like the Board's pick bar, not a pale gold box (Grant, 2026-12-14). */
 .notice {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 10px 8px 0;
-  padding: 10px 14px;
-  border-radius: 4px;
-  background: #251a04;
-  box-shadow: inset 0 0 0 1px rgba(255, 176, 32, 0.45);
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--jb-black, #0b0d11);
+  box-shadow: inset 0 0 0 1px #3a4250;
   font-family: var(--ui);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
-  color: #ffd27a;
+  color: #c9d1dc;
 }
 
 .notice svg {
   flex: none;
   width: 20px;
   height: 20px;
-  color: var(--jb-amber);
+  color: #9aa4b2;
 }
 
 /* A kickoff day, lettered on the wall with a row of amber bulbs running off it. */
@@ -2004,10 +2005,12 @@
   }
 }
 
+/* Solid numbers with a soft glow (Grant, 2026-12-14, "Both"). They were cut into LED
+   dots by a mask; the same type without it reads cleaner at every size. Still called
+   .jb-led so every call site keeps its color and size. */
 .jb-led {
   display: inline-block;
-  filter: drop-shadow(0 0 5px var(--jb-glow, rgba(255, 255, 255, 0.75)))
-    drop-shadow(0 0 14px var(--jb-glow2, rgba(160, 200, 255, 0.35)));
+  filter: drop-shadow(0 0 8px var(--jb-glow2, rgba(160, 200, 255, 0.35)));
 }
 
 .jb-led > span {
@@ -2015,10 +2018,6 @@
   font-weight: 900;
   line-height: 0.9;
   letter-spacing: 0.02em;
-  -webkit-mask-image: radial-gradient(circle, #000 1.15px, transparent 1.45px);
-  mask-image: radial-gradient(circle, #000 1.15px, transparent 1.45px);
-  -webkit-mask-size: 3.2px 3.2px;
-  mask-size: 3.2px 3.2px;
 }
 
 .jb-panel {
