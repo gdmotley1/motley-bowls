@@ -93,3 +93,15 @@ def test_logos_load_at_once_with_a_disc_until_they_do():
     rule = rule[: rule.index("}")]
     assert "radial-gradient" in rule and "opacity" not in rule
     assert "warmLogos(rows)" in read("src", "lib", "api.js")
+
+
+def test_the_slash_in_motley_posada_has_room():
+    """Grant, 2026-12-14: "the / in between the last names is squished". It touched the Y."""
+    assert 'Motley<span class="wm-slash">/</span>' in read("index.html")
+    assert 'Motley<span className="wm-slash">/</span>' in read("src", "screens", "SignIn.jsx")
+    css = read("src", "app.css")
+    rule = css[css.index(".wm-slash {"):]
+    assert "margin-left: 0.14em" in rule[: rule.index("}")]
+    splash = css[css.index(".splash__wm .wm-slash {"):]
+    splash = splash[: splash.index("}")]
+    assert "width: 0" in splash and "margin-right: -0.14em" in splash  # MOTLEY stays centred

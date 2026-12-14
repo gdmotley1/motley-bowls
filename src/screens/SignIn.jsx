@@ -40,7 +40,7 @@ export default function SignIn({ onSignedIn }) {
     <div className="signin">
       <p className="signin__kicker">College Football Postseason</p>
       <h1 className="signin__title">
-          Motley/
+          Motley<span className="wm-slash">/</span>
           <br />
           Posada
         </h1>

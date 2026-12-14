@@ -692,6 +692,20 @@
   text-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
 }
 
+/* The slash in Motley/Posada. In Big Shoulders at 56px it touched the Y and its tail ran
+   down into POSADA (Grant, 2026-12-14: "the / in between the last names is squished").
+   It gets air on the left and sits a touch higher. On the centred splash it takes no width,
+   so MOTLEY centres over POSADA and the slash hangs off to the right. */
+.wm-slash {
+  display: inline-block;
+  margin-left: 0.14em;
+  transform: translateY(-0.06em);
+}
+.splash__wm .wm-slash {
+  width: 0;
+  margin-right: -0.14em; /* cancels the left air too, so the line is MOTLEY's width alone */
+}
+
 .signin__sub {
   color: var(--on-field-2);
   font-size: 16px;
