@@ -65,3 +65,12 @@ def test_pick_names_ellipsize_instead_of_clipping():
     assert "text-overflow: ellipsis" in body
     size = float(re.search(r"\.jb-picks--all \.jb-pick__who \{[^}]*font-size: ([\d.]+)px", CSS).group(1))
     assert 13 <= size < 19
+
+
+def test_picked_counts_are_one_font_one_line():
+    # Grant, 2026-12-14: "10 picked x and 2 picked y ... uniform and on one line".
+    css = (ROOT / "src/app.css").read_text(encoding="utf-8")
+    lbl = re.search(r"\.jb-split__lbl \{[^}]*\}", css).group(0)
+    assert "white-space: nowrap" in lbl
+    b = re.search(r"\.jb-split__lbl b \{[^}]*\}", css).group(0)
+    assert "font: inherit" in b and "font-size" not in b and "Big Shoulders" not in b

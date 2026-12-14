@@ -6028,20 +6028,24 @@ button.mu__card:focus-visible {
 .jb-crowd { display: grid; gap: 8px; margin-top: 10px; }
 /* The pool's split: counts and schools over a bar in the schools' colors. */
 .jb-split { display: grid; gap: 6px; }
+/* One font, one size, one line: the count is just the bold white word in the sentence,
+   so it sits on the same line as "picked" (Grant, 2026-12-14: "the number is off line"). */
 .jb-split__lbl {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 14px;
+  font-family: var(--ui);
+  font-size: 15px;
+  line-height: 20px;
   font-weight: 600;
   color: #c9d1dc;
+  white-space: nowrap;
 }
+.jb-split__lbl span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .jb-split__lbl span:last-child { text-align: right; }
 .jb-split__lbl b {
-  margin-right: 3px;
-  font-family: 'Big Shoulders Display', var(--display);
-  font-size: 20px;
-  font-weight: 900;
+  font: inherit;
+  font-weight: 800;
   color: #fff;
 }
 .jb-split__bar {
@@ -6054,6 +6058,7 @@ button.mu__card:focus-visible {
 }
 .jb-split__bar i { flex-basis: 0; min-width: 0; }
 .jb-split__lbl { align-items: baseline; }
+.jb-split__miss { line-height: 20px; }
 .jb-split__miss { flex: none; font-size: 13px; color: var(--jb-dim, #9aa4b2); }
 
 /* Your chip and the button to everyone's, one row. */
