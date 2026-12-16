@@ -2006,6 +2006,41 @@
   color: var(--jb-dim);
 }
 
+/* Next game, in the strip once a bowl is final (option 2B, 2026-12-16). Gold is the
+   selection colour and always carries dark lettering. 36px tall inside the strip's own
+   padding, so the tap area is the full 44+. */
+.jb-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #ffc83d;
+  color: #1a1300;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.jb-next:active {
+  transform: scale(0.97);
+}
+
+.jb-next svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .jb-onair {
   display: inline-flex;
   align-items: center;

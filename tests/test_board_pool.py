@@ -82,3 +82,18 @@ def test_team_bars_keep_their_color_until_a_score_shows():
     css = (ROOT / "src/app.css").read_text(encoding="utf-8")
     pre = re.search(r"\.jb-team\.is-pre \{[^}]*\}", css).group(0)
     assert "#07080b" not in pre and "70%, #000)" in pre
+
+
+# Option 2B (Grant, 2026-12-16): once a bowl is final, the strip carries the count on the
+# left and a gold Next game button on the right that scrolls to the first unfinished bowl.
+def test_strip_has_a_next_game_button_once_a_bowl_is_final():
+    games = BOARD.index('<section className="jb-games"')
+    strip = BOARD[BOARD.rindex('className="jb-strip"', 0, games):games]
+    assert 'className="jb-next"' in strip and "Next game" in strip
+    assert strip.index("{next ? (") < strip.index("{score.graded}/{score.slateSize} final") < strip.index("jb-next")
+    assert "finals.length > 0 ? ordered.find((g) => !g.winner_abbr) : null" in BOARD
+    assert "data-game={game.game_id}" in BOARD          # the tile it scrolls to
+    assert "querySelector('.apphdr')" in BOARD          # lands under the sticky header
+    rule = CSS[CSS.index(".jb-next {"):]
+    rule = rule[: rule.index("}")]
+    assert "font-size: 18px" in rule and "#1a1300" in rule

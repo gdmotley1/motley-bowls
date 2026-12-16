@@ -103,22 +103,44 @@ export default function Board({ me, onNavigate }) {
      the bottom and the family took them for gone (Grant, 2026-12-16: "most people will
      assume theyre gone, even i did"). */
   const ordered = [...games].sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff) || a.game_id - b.game_id)
+  /* The first bowl not yet final, live ones included: where Next game scrolls to. Shown
+     only once something is final, since before that the first tile already is the next. */
+  const next = finals.length > 0 ? ordered.find((g) => !g.winner_abbr) : null
 
   return (
     <div className="jb">
       <div className="jb-wall">
         <PickNudge games={games} onGo={() => onNavigate?.('picks')} />
         <div className="jb-strip">
-          <span>{dates || 'Bowl season'}</span>
+          {/* Option 2B (Grant, 2026-12-16): once a game is final the count moves left and a
+              Next game button takes the right, because finals stay at the top and people
+              scrolled past them thinking the rest were gone. Before the first final and
+              after the last, the dates are back. */}
+          {next ? (
+            <span className="num">
+              {score.graded}/{score.slateSize} final
+            </span>
+          ) : (
+            <span>{dates || 'Bowl season'}</span>
+          )}
           {score.playing > 0 && (
             <span className="jb-onair">
               <i />
               {score.playing} live
             </span>
           )}
-          <span className="num">
-            {score.graded}/{score.slateSize} final
-          </span>
+          {next ? (
+            <button type="button" className="jb-next" onClick={() => jumpTo(next.game_id)}>
+              Next game
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </button>
+          ) : (
+            <span className="num">
+              {score.graded}/{score.slateSize} final
+            </span>
+          )}
         </div>
 
         <section className="jb-games" aria-label="Games">
@@ -139,6 +161,16 @@ export default function Board({ me, onNavigate }) {
       {finals.length > 0 && <Crawl games={finals} />}
     </div>
   )
+}
+
+/** Scroll a game's tile to just under the sticky header, which the page scrolls beneath. */
+function jumpTo(gameId) {
+  const tile = document.querySelector(`[data-game="${gameId}"]`)
+  if (!tile) return
+  const header = document.querySelector('.apphdr')?.getBoundingClientRect().height ?? 0
+  const top = tile.getBoundingClientRect().top + window.scrollY - header - 10
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' })
 }
 
 /**
@@ -211,7 +243,7 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
   }
 
   return (
-    <article className={`jb-game is-${state}`}>
+    <article className={`jb-game is-${state}`} data-game={game.game_id}>
       <h4 className="jb-bowl">{bowlName(game)}</h4>
       <header className="jb-game__hd">
         {state === 'final' && <span className="jb-pill is-final">Final</span>}
