@@ -98,7 +98,6 @@ def test_missed_bowls_get_the_favorite_at_the_lowest_value_left():
     assert "select min(c) into v_conf" in body          # the LOWEST value not used
     assert "continue when v_conf is null" in body       # never EXIT: one entry cannot stop all
     assert "not g.playoff" in body and "g.kickoff <= now()" in body
-    assert "e.created_at <= g.kickoff" in body          # only entries that existed at kickoff
     assert "revoke all on function bowl_apply_auto_picks() from public, anon, authenticated" in sql
     assert "cron.schedule('bowl-autopick-at-kickoff'" in sql
     assert "cron.schedule('autopick-at-kickoff'" not in sql  # never replace the family pool's job
@@ -107,6 +106,20 @@ def test_missed_bowls_get_the_favorite_at_the_lowest_value_left():
     assert "coalesce(pk.auto, false)" in sql
     assert "pk.pick_abbr, pk.confidence, pk.auto," in sql
     assert sql.count("g.kickoff <= now()") >= 3
+
+
+def test_late_joiners_get_the_auto_pick_too():
+    # Grant, 2026-12-16: Nicole joined after the first bowl kicked off, got no pick on it,
+    # and the standings had her 1-0. 007 fills every entry, whenever it joined.
+    sql = read("migrations", "007_autopick_late_joiners.sql")
+    body = re.search(r"create or replace function bowl_apply_auto_picks\(\).*?\$\$;", sql, re.S).group(0)
+    assert "created_at" not in body
+    assert "coalesce(g.favorite_abbr, g.home_abbr)" in body
+    assert "select min(c) into v_conf" in body
+    assert "continue when v_conf is null" in body
+    assert "not g.playoff" in body and "g.kickoff <= now()" in body
+    assert "revoke all on function bowl_apply_auto_picks() from public, anon, authenticated" in sql
+    assert "cron." not in sql  # 006's job calls the function by name; nothing to reschedule
 
 
 def test_admin_rpcs_check_is_admin():
@@ -636,3 +649,11 @@ def test_series_is_a_tug_of_war_and_the_profile_is_a_trading_card():
     assert ">\n          Done" not in sheet and "btn btn--led" not in sheet  # the X closes it
     card = read("src", "components", "ProfileCard.jsx")
     assert all(k in card for k in ("'Place'", "'Points'", "'Record'", "overallStandings"))
+
+
+def test_board_keeps_finished_bowls_in_kickoff_order():
+    # Grant, 2026-12-16: finals sank to the bottom and "most people will assume theyre gone".
+    src = read("src", "screens", "Board.jsx")
+    assert "new Date(a.kickoff) - new Date(b.kickoff)" in src
+    assert ".reverse()" not in src
+    assert "!g.winner_abbr), ...games" not in src

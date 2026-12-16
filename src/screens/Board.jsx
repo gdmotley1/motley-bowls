@@ -99,9 +99,10 @@ export default function Board({ me, onNavigate }) {
 
   const finals = games.filter((g) => g.winner_abbr)
   const dates = dateRangeLabel(games.map((g) => g.kickoff))
-  /* Finished bowls sink below the ones still to come, so the top of the Board is always
-     what is on next or on now. */
-  const ordered = [...games.filter((g) => !g.winner_abbr), ...games.filter((g) => g.winner_abbr).reverse()]
+  /* Every bowl stays where it was, in kickoff order, finals included. They used to sink to
+     the bottom and the family took them for gone (Grant, 2026-12-16: "most people will
+     assume theyre gone, even i did"). */
+  const ordered = [...games].sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff) || a.game_id - b.game_id)
 
   return (
     <div className="jb">

@@ -39,9 +39,9 @@ forgot is worse than a cheap favorite.
 
 **How to apply:** `bowl_apply_auto_picks()` in `migrations/006_bowl_autopick.sql`, on
 pg_cron every five minutes as job `bowl-autopick-at-kickoff` (never touch the family job
-`autopick-at-kickoff`). It fills only entries that existed when that bowl kicked off:
-someone who joins after a bowl starts gets nothing on it, so nobody banks points on a game
-that may be over, and their lowest values go unused. The app marks these picks "auto".
+`autopick-at-kickoff`). Since 2026-12-16 (migration 007) it fills every entry, whenever
+it joined: Nicole joined an hour into the first bowl, got nothing on it, and the standings
+had her 1-0 against everyone else's two games. Grant: "update it so she will". The app marks these picks "auto".
 The Playoff bracket has no auto-picks (fixed points a round, nothing to rank).
 
 ## Same Supabase project as Motley Pick'em, everything prefixed bowl_
