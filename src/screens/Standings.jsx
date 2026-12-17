@@ -142,6 +142,12 @@ export default function Standings({ me }) {
               <Avatar name={p.name} color={p.color} teamId={p.team_id} size={k === 1 ? 64 : 52} />
               <b>{p.name}</b>
               <Led className={`st-pod__pts${k === 1 ? ' is-gold' : ''}`}>{p.points}</Led>
+              {/* The record the list rows carry, which the top three had no way to see
+                  (Grant, 2026-12-17). */}
+              <span className="st-pod__rec num">
+                {record(p)}
+                <Moved n={moved(p)} />
+              </span>
               <div className="st-pod__step num">{p.rank}</div>
             </div>
           ))}

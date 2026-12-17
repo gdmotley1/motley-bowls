@@ -7191,7 +7191,18 @@ button.jb-row.br-row {
   text-transform: uppercase;
   color: #fff;
 }
-.st-pod__pts { margin: 2px 0 4px; color: #fff; }
+.st-pod__pts { margin: 2px 0 0; color: #fff; }
+.st-pod__rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-family: var(--ui);
+  font-size: 15px;
+  font-weight: 700;
+  color: #c9d1dc;
+  white-space: nowrap;
+}
 /* 26px of LED dots read dim over the podium (Grant, 2026-12-13); 36px lights up. */
 .st-pod__pts > span { font-size: 36px; }
 .st-pod__pts.is-gold { color: #ffd25e; --jb-glow: rgba(255, 196, 60, 0.85); --jb-glow2: rgba(255, 160, 40, 0.45); }

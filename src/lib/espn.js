@@ -57,14 +57,23 @@ export function pendingDates(games, previous) {
 export async function fetchLiveScores(games, previous) {
   const days = pendingDates(games, previous)
   if (!days.length) return previous || new Map()
-  const dates = days.length === 1 ? days[0] : `${days[0]}-${days[days.length - 1]}`
 
-  const res = await fetch(`${SCOREBOARD}?groups=80&dates=${dates}`)
-  if (!res.ok) throw new Error(`ESPN scoreboard: HTTP ${res.status}`)
-  const data = await res.json()
+  /* One request per day, never a range. ESPN answers "dates=20261215-20261216" with a 400
+     ("Failed to get events endpoint"), and since that was swallowed below, the Board and
+     the Standings froze on 2026-12-16 the moment two days had games outstanding. A day
+     that fails is skipped; only all of them failing is an error. */
+  const settled = await Promise.allSettled(
+    days.map(async (d) => {
+      const res = await fetch(`${SCOREBOARD}?groups=80&dates=${d}`)
+      if (!res.ok) throw new Error(`ESPN scoreboard ${d}: HTTP ${res.status}`)
+      return res.json()
+    }),
+  )
+  const ok = settled.filter((r) => r.status === 'fulfilled').map((r) => r.value)
+  if (!ok.length) throw settled[0].reason
 
   const out = new Map(previous || [])
-  for (const ev of data.events || []) {
+  for (const ev of ok.flatMap((data) => data.events || [])) {
     const comp = ev.competitions?.[0]
     const status = comp?.status?.type
     if (!comp || !status || status.state === 'pre') continue

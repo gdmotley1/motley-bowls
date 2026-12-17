@@ -97,3 +97,21 @@ def test_strip_has_a_next_game_button_once_a_bowl_is_final():
     rule = CSS[CSS.index(".jb-next {"):]
     rule = rule[: rule.index("}")]
     assert "font-size: 18px" in rule and "#1a1300" in rule
+
+
+# 2026-12-16: ESPN 400s a date range and the Board and Standings froze silently.
+def test_live_scores_ask_espn_one_day_at_a_time():
+    import shutil, subprocess
+    node = shutil.which("node")
+    assert node, "node is needed for this check"
+    r = subprocess.run([node, str(ROOT / "tests/live_fetch_check.mjs")], capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+# Grant, 2026-12-17: "you cant see record for the top 3".
+def test_podium_shows_each_record():
+    st = (ROOT / "src/screens/Standings.jsx").read_text(encoding="utf-8")
+    pod = st[st.index('className="st-podium"'):st.index('className="jb-panel jb-panel--crowd st-list"')]
+    assert '<span className="st-pod__rec num">' in pod and "{record(p)}" in pod
+    rule = CSS[CSS.index(".st-pod__rec {"):]
+    assert "font-size: 15px" in rule[: rule.index("}")]
