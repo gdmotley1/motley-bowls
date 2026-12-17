@@ -65,7 +65,7 @@ bowl-pickem/
   src/                  <- React app: screens/ Picks, Board, Playoff, SignIn, Entries
   migrations/           <- 001 schema and RPCs, 002 the bowl games (generated),
                            003-005 the bracket, 006 favorite auto-picks on pg_cron,
-                           007 auto-picks for late joiners too
+                           007 auto-picks for late joiners too, 008 grading on pg_cron
   static/               <- logos (built WebP), icons, manifest, sw.js, data/bowls.json (demo)
   scripts/              <- sync_bowls.py, fetch_slate.py (ESPN helpers, from the family app)
   tests/                <- the gate; fixtures/bowls_2026.json is the saved ESPN pull

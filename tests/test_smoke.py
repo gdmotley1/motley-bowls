@@ -657,3 +657,31 @@ def test_board_keeps_finished_bowls_in_kickoff_order():
     assert "new Date(a.kickoff) - new Date(b.kickoff)" in src
     assert ".reverse()" not in src
     assert "!g.winner_abbr), ...games" not in src
+
+
+
+def test_bowls_grade_themselves_on_pg_cron():
+    # Grant, 2026-12-17: standings sat stale because nothing wrote results on a schedule.
+    sql = read("migrations", "008_bowl_scores_on_cron.sql")
+    req = re.search(r"create or replace function bowl_request_scores\(\).*?\$\$;", sql, re.S).group(0)
+    col = re.search(r"create or replace function bowl_collect_scores\(\).*?\$\$;", sql, re.S).group(0)
+    # one request per day, never a range, and only days with an ungraded kicked-off bowl
+    assert "&dates=' || d" in req and "-' ||" not in req
+    assert "g.kickoff <= now() and g.winner_abbr is null" in req
+    assert "at time zone 'America/New_York'" in req
+    # never overwrites a graded row; the winner comes from our own abbreviations
+    assert "and g.winner_abbr is null" in col
+    assert "then g.home_abbr else g.away_abbr" in col
+    assert "exception when others" in col                 # bad JSON cannot break the job
+    assert "delete from bowl_score_requests" in col
+    assert "alter table bowl_score_requests enable row level security" in sql
+    assert "revoke all on bowl_score_requests from anon, authenticated" in sql
+    for f in ("bowl_request_scores", "bowl_collect_scores", "bowl_apply_auto_picks"):
+        assert f"revoke all on function {f}() from public, anon, authenticated" in sql
+    assert "cron.schedule('bowl-scores-request', '*/5 * * * *'" in sql
+    assert "cron.schedule('bowl-scores-collect', '* * * * *'" in sql
+    assert "cron.schedule('autopick-at-kickoff'" not in sql
+    assert "cron.unschedule" not in sql
+    # 007 rides along, so one paste covers late joiners too
+    auto = re.search(r"create or replace function bowl_apply_auto_picks\(\).*?\$\$;", sql, re.S).group(0)
+    assert "created_at" not in auto and "continue when v_conf is null" in auto
