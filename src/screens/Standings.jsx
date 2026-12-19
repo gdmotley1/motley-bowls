@@ -80,7 +80,6 @@ export default function Standings({ me }) {
 
   const lead = players[0]?.points ?? 0
   const started = score.graded > 0 || playoff.length > 0
-  const bracketOn = playoff.length > 0
 
   const mine = players.find((p) => p.id === me?.id)
   const podium = started ? players.slice(0, 3) : []
@@ -171,8 +170,9 @@ export default function Standings({ me }) {
                   {p.id === me?.id && <i className="jb-you">You</i>}
                 </b>
                 <span className="num">
+                  {/* The record counts Playoff picks and the points include them, so no
+                      "+20 bracket" note (Grant, 2026-12-19: "we don't need that"). */}
                   {record(p)}
-                  {bracketOn && ` · +${p.bracket} bracket`}
                   <Moved n={moved(p)} />
                 </span>
               </span>

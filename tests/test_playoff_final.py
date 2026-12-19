@@ -44,3 +44,10 @@ def test_a_final_shows_the_seed_not_the_ap_poll():
     body = final_branch()
     assert "ranks={SEEDS}" in body and "ranks={ranks}" not in body
     assert "const SEEDS = new Map(Object.values(TEAMS).map((t) => [String(t.id), t.seed]))" in PLAYOFF
+
+
+def test_standings_rows_carry_no_bracket_note():
+    """Grant, 2026-12-19: drop "+20 bracket"; the record and the points already include it."""
+    st = (ROOT / "src/screens/Standings.jsx").read_text(encoding="utf-8")
+    assert "} bracket`" not in st and "p.bracket" not in st
+    assert "overallStandings(score.players, br)" in st  # bracket still in points and record
