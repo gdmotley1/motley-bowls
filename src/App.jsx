@@ -30,9 +30,9 @@ const TABS = [
 
 export default function App() {
   const [me, setMe] = useState(undefined) // undefined = still checking
-  // Before the first bowl there is nothing on the Board, so a new phone lands on the
-  // card. Once games are under way, the Board is where the action is.
-  const [tab, setTab] = useState('picks')
+  // The app opens on Standings, every time (Grant, 2026-12-19, asked again after the
+  // revert in ad946de). No jump to the Board once the card loads.
+  const [tab, setTab] = useState('standings')
   const [menu, setMenu] = useState(false)
   const [picker, setPicker] = useState(false)
   const [welcome, setWelcome] = useState(false)
@@ -51,15 +51,12 @@ export default function App() {
     if (me !== undefined) document.getElementById('splash')?.remove()
   }, [me])
 
-  /* The header's game count, and where to land: the Board once anything has kicked off. */
+  /* The header's game count. Where to land is not decided here: always Standings. */
   useEffect(() => {
     if (!me) return
     api
       .getSlate()
-      .then((rows) => {
-        setCardSize(rows.length)
-        if (rows.some((g) => g.locked) && rows.every((g) => g.my_pick || g.locked)) setTab('board')
-      })
+      .then((rows) => setCardSize(rows.length))
       .catch(() => {})
   }, [me])
 
@@ -109,7 +106,7 @@ export default function App() {
     await api.signOut()
     setMenu(false)
     setMe(null)
-    setTab('picks')
+    setTab('standings')
   }, [])
 
   if (me === undefined) return null

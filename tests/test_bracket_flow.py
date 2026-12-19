@@ -86,16 +86,12 @@ def test_playoff_cards_show_the_score_from_kickoff():
     assert 'home_score: score(home)' in games and 'setTick' in games  # refreshes while live
 
 
-def test_the_app_loads_as_it_did_before_2026_12_19():
-    # Grant, 2026-12-19: after opening on Standings (with, then without, an animation) the
-    # tab bar scrolled with the page on his iPhone. "Revert the load to back what it was."
-    # App.jsx is byte for byte the 4d9059a^ version: the Bowls card, then the Board once
-    # games are under way. No opening animation anywhere.
+def test_the_app_opens_on_standings():
+    # Grant, 2026-12-19, asked again after the ad946de revert: "make the app load onto the
+    # standings page". No jump to the Board after the card loads, no opening animation.
     app = read('src', 'App.jsx')
-    assert "useState('picks')" in app and "setTab('board')" in app
-    assert "useState('standings')" not in app and 'is-opening' not in app
-    css = read('src', 'app.css')
-    assert '.splash.is-leaving' not in css and 'open-tabbar' not in css
+    assert "useState('standings')" in app and "setTab('board')" not in app
+    assert 'is-opening' not in app and 'is-leaving' not in app
 
 
 def test_the_bowls_tab_is_a_ticket():
