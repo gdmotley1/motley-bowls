@@ -410,32 +410,6 @@
   background: var(--page, #07080b);
 }
 
-/* The splash steps back as the app comes up beneath it (Grant, 2026-12-19: "a smooth
-   open"). A transition, removed by a timer in App, so a background tab cannot strand it. */
-.splash.is-leaving {
-  opacity: 0;
-  transform: scale(1.06);
-  pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* The open: the header drops in from the top and the tab bar rises from the bottom, both
-   by transform only, so nothing is left half-drawn if the tab is backgrounded. */
-.app.is-opening .apphdr {
-  animation: open-hdr 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
-}
-.app.is-opening .tabbar {
-  animation: open-tabbar 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
-}
-@keyframes open-hdr {
-  from { transform: translateY(-110%); }
-  to { transform: translateY(0); }
-}
-@keyframes open-tabbar {
-  from { transform: translateX(-50%) translateY(110%); }
-  to { transform: translateX(-50%) translateY(0); }
-}
-
 .splash__stage {
   position: relative;
   width: 240px;

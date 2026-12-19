@@ -87,9 +87,7 @@ def test_the_app_opens_on_standings_with_no_jump():
     # Grant, 2026-12-19: a fresh open "shows something and then flashes back to the board".
     app = read('src', 'App.jsx')
     assert "useState('standings')" in app and "setTab('board')" not in app
-    assert "classList.add('is-leaving')" in app and 'is-opening' in app
+    # and no opening animation: tried 2026-12-19, "It looks bad. Just leave it as normal."
+    assert 'is-opening' not in app and 'is-leaving' not in app
     css = read('src', 'app.css')
-    assert '.splash.is-leaving {' in css and '@keyframes open-tabbar' in css
-    # transform only on the way in: an opacity animation from 0 strands in a background tab
-    hdr = css[css.index('@keyframes open-hdr'):css.index('@keyframes open-tabbar')]
-    assert 'opacity' not in hdr
+    assert '.splash.is-leaving' not in css and 'open-tabbar' not in css

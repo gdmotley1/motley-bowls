@@ -83,7 +83,11 @@ Both are in SQL, migration 005. A Playoff game nobody picked by kickoff gets its
 (Grant, 2026-12-18: "same as the bowl picks"), from `bowl_apply_bracket_auto_picks()` in
 migration 009 on pg_cron job `bowl-bracket-autopick-at-kickoff`; games still to play stay
 open. Indiana at BYU kicked off before 009 existed, so its five missing picks were filled
-with Indiana by hand that night. Picking the title game still pops the National champions celebration.
+by hand that night, with Indiana, the favorite in our database. ESPN's closing line had
+flipped to BYU -1.5 after the last sync, so on 2026-12-19 Grant had the five auto-picks
+(and only those) switched to BYU: "If the favorite was BYU, give them BYU. Only for those
+that did not select manually." The favorite means the closing line; our stored one can
+lag it. Picking the title game still pops the National champions celebration.
 
 ## The Playoff tab's look, as Grant picked it on 2026-12-18 and 19
 
