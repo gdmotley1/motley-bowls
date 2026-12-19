@@ -363,8 +363,11 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
 /**
  * Who took whom, team sections (Grant, 2026-12-19, "do B"): each team a tall panel in its
  * school's color with its logo as a watermark, the count huge, everyone who took it in big
- * lettering. Once final the winner's panel glows green under a plain "+20 each" line and
- * the loser's goes grey, names crossed out, under "No points". No pill and no dot before
+ * lettering. No header (option 1 of four, "Build 1"): the school name made the panel read
+ * as one long list, and the faded logo already says whose side it is, so the names start
+ * at the top beside the count and the points line sits at the bottom. Once final the
+ * winner's panel glows green over a plain "+20 each" line and the loser's goes grey,
+ * names crossed out, over "No points". No pill and no dot before
  * the plus (his two notes on the mockup). Shown from kickoff, when the server first sends
  * anyone's pick on the game (bowl_get_bracket), never before.
  */
@@ -383,19 +386,19 @@ function Sides({ slot, teams, won, entries, me, teamOf }) {
         const school = team?.school || t.school || abbr
         const state = !won ? '' : won === abbr ? ' is-right' : ' is-wrong'
         return (
-          <div key={abbr} className={`br-side${state}`} style={{ '--br-side': schoolPanel(team, PANEL) }}>
+          <div key={abbr} className={`br-side${state}`} style={{ '--br-side': schoolPanel(team, PANEL) }}
+               aria-label={`${school}: ${names.length}`}>
             <Mark id={t.id} abbr={abbr} size={110} className="br-side__wm" />
-            <div className="br-side__hd">
-              <span className="br-side__school">{school}</span>
-              <b className="br-side__count num">{names.length}</b>
+            <b className="br-side__count num">{names.length}</b>
+            <div className="br-side__names">
+              {names.length === 0 && <p className="br-side__who is-none">Nobody</p>}
+              {names.map((n) => (
+                <p key={n} className={`br-side__who${n === me?.name ? ' is-me' : ''}`}>
+                  {n}
+                </p>
+              ))}
             </div>
             {won && <p className="br-side__score">{won === abbr ? `+${slot.points} each` : 'No points'}</p>}
-            {names.length === 0 && <p className="br-side__who is-none">Nobody</p>}
-            {names.map((n) => (
-              <p key={n} className={`br-side__who${n === me?.name ? ' is-me' : ''}`}>
-                {n}
-              </p>
-            ))}
           </div>
         )
       })}

@@ -36,6 +36,9 @@ def test_every_played_game_shows_who_took_each_side():
     sides = sides[:sides.index('\n}\n')]
     assert '\u00b7' not in sides and '&middot;' not in sides and ' · ' not in sides
     assert "schoolPanel(team, PANEL)" in sides and 'className="br-side__wm"' in sides
+    # no header (2026-12-19, "Build 1"): no school line; names, then the points at the foot
+    assert "br-side__school" not in sides and "br-side__hd" not in sides
+    assert sides.index('br-side__names') < sides.index('br-side__score')
     css = read('src', 'app.css')
     block = css[css.index('.br-sides {'):css.index('.br-all {')]
     sizes = [int(x) for x in re.findall(r'font-size: (\d+)px', block)]
