@@ -130,14 +130,12 @@ export default function BracketTree({ slots, world, picks, games = {}, colorOf =
     const y1 = sfY[2 * k]
     const y2 = sfY[2 * k + 1]
     const [t1, t2] = world.teams[sf] || []
-    // The semifinal's date over it until it is played, as the quarterfinals carry theirs.
-    const s = bySlot[sf]
-    const bowl = / Bowl$/.test(s?.label || '') ? s.label.replace(/ Bowl$/, '') : ''
-    const when = winner[sf] ? bowl : `${bowl} ${md(s?.kickoff)}`.trim()
-    if (when) add(<span className="bt-bowl" style={{ left: X[2], top: y1 - H / 2 - 17 }}>{when}</span>)
+    // A semifinal's date sits inside its empty boxes in grey, as 1/25 does in the Champs box,
+    // not in gold over them (Grant, 2026-12-19).
+    const when = md(bySlot[sf]?.kickoff) || '–'
     elbow(X[2] + W, y1, y2, X[3], lineOf(sf))
-    box(X[2], y1 - H / 2, t1, sf, '–')
-    box(X[2], y2 - H / 2, t2, sf, '–')
+    box(X[2], y1 - H / 2, t1, sf, when)
+    box(X[2], y2 - H / 2, t2, sf, when)
     return (y1 + y2) / 2
   })
 

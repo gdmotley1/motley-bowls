@@ -36,7 +36,9 @@ def test_gold_bracket_is_logos_in_team_colors_with_short_labels_and_no_legend():
     assert "games={espnGames}" in src and "schoolPanel(teamOf(TEAMS[abbr]?.id), PANEL)}" in src
     # Notre Dame in navy, and each semifinal dated until it is played (Grant, 2026-12-19).
     assert "const BOX_COLOR = { ND: '#0c2340' }" in tree and "BOX_COLOR[abbr] || colorOf(abbr)" in tree
-    assert "const when = winner[sf] ? bowl : `${bowl} ${md(s?.kickoff)}`.trim()" in tree
+    # the semifinal date inside its empty boxes in grey, like 1/25, never a gold label over them
+    assert "const when = md(bySlot[sf]?.kickoff) || '–'" in tree and "box(X[2], y1 - H / 2, t1, sf, when)" in tree
+    assert "top: y1 - H / 2 - 17" not in tree
 
 
 def test_every_played_game_shows_who_took_each_side():
