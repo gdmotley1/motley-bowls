@@ -559,7 +559,8 @@ def test_playoff_tab_is_option_b_with_the_cfp_logo_and_matchups():
     assert "<Matchup" in src and "usePlayoffGames" in src and "br-yours" not in src and 'className="br-dot"' in src  # the gold circle, not the old Pick pill (2026-12-14)
     assert "String(t.id) === String(id)" in src
     tree = read("src", "components", "BracketTree.jsx")
-    assert "cfp-mark.svg" in tree and "GAP = 50" in tree  # 38 until the bracket grew, 2026-12-19 and "<path d=\"M" not in tree
+    # The gold bracket since 2026-12-19: a CHAMPS banner over the champion's box, not the CFP logo.
+    assert 'className="bt-champs"' in tree and "cfp-mark.svg" not in tree
     assert os.path.exists(os.path.join(ROOT, "static", "cfp-mark.svg"))
 
 

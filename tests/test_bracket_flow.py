@@ -12,16 +12,28 @@ def read(*p):
 
 
 def test_tree_lights_the_winner_gold_and_your_right_pick_green():
+    # Gold flow kept from 2026-12-18 ("1A with 5") in the gold bracket of 2026-12-19: the line
+    # out of a played game is green where you had the winner, gold where you didn't, grey
+    # until it is played; your pick wears a check or a cross; the loser greys in that game only.
     tree = read('src', 'components', 'BracketTree.jsx')
-    assert "picks[slot] === w ? GREEN : GOLD" in tree  # winner's leg: green if yours, else gold
-    assert "strokeDasharray" not in tree.replace('strokeDasharray="3 3"', '')  # only the ? spot is dashed
-    assert "RING = { open: GOLD, right: GREEN, wrong: RED }" in tree
-    assert "{badges}" in tree
-    # grey under gold, never over it, and one rounded line per path (2026-12-18, "looks chopped")
-    assert tree.index("{dim}") < tree.index("{lit}") < tree.index("{spots}")
-    assert 'strokeLinejoin="round"' in tree and "Q${xm}" in tree  # the check or cross, drawn over the logos
-    # a team is dimmed only in the game it lost, not everywhere after
-    assert "const lost = new Set()" not in tree and "winner[slot] !== abbr" in tree
+    assert "!winner[slot] ? IDLE : picks[slot] === winner[slot] ? GREEN : GOLD" in tree
+    assert "mark = !mine ? null : !w ? 'open' : w === abbr ? 'right' : 'wrong'" in tree
+    assert "const lost = !!w && w !== abbr" in tree and "const lost = new Set()" not in tree
+
+
+def test_gold_bracket_is_logos_in_team_colors_with_short_labels_and_no_legend():
+    # Grant, 2026-12-19: four equal columns, logos only, no names or scores; every box in its
+    # school's color; "Peach 1/1" until played, then "Peach"; a first-round tag only while
+    # live or still to come; a small CHAMPS banner; no Moved on / You called it / Missed guide.
+    tree = read('src', 'components', 'BracketTree.jsx')
+    assert "const W = 76" in tree and "const X = [0, 90, 180, 270]" in tree
+    assert "'--bt-team': lost ? undefined : colorOf(abbr)" in tree
+    assert "winner[qf] ? bowl : `${bowl} ${md(s?.kickoff)}`" in tree
+    assert "if (!winner[r1]) {" in tree and 'className="bt-champs"' in tree
+    for word in ('Moved on', 'You called it', 'Missed', '_score', 'school}</'):
+        assert word not in tree, word
+    src = read('src', 'screens', 'Playoff.jsx')
+    assert "games={espnGames}" in src and "schoolPanel(teamOf(TEAMS[abbr]?.id), PANEL)}" in src
 
 
 def test_every_played_game_shows_who_took_each_side():

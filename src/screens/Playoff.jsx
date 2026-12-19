@@ -144,7 +144,8 @@ export default function Playoff({ me, onNavigate }) {
             slots={slots}
             world={world}
             picks={shown}
-            colorOf={(abbr) => schoolPanel(teamOf(TEAMS[abbr]?.id), PANEL, 0.12)}
+            games={espnGames}
+            colorOf={(abbr) => schoolPanel(teamOf(TEAMS[abbr]?.id), PANEL)}
           />
         </div>
 

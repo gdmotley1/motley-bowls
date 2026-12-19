@@ -1,200 +1,160 @@
+import { Fragment } from 'react'
 import { TEAMS } from '../lib/bracket.js'
 import { logoSrc } from '../lib/logoSrc.js'
 
 /**
- * The whole Playoff as a bracket drawn in lines, left to right into the CFP logo: option B
- * of four (Grant, 2026-12-12, "Definitely B", with the logo in place of a drawn trophy).
+ * The whole Playoff as a real bracket, left to right into the Champs box: the gold
+ * broadcast bracket Grant picked on 2026-12-19, after he sent a CFP graphic to copy the
+ * structure of ("clean it up ... make it look like a shipped finished product").
  *
- * Each spot shows the team that is really there once its game is final, else your pick, else
- * a question mark.
+ * Four equal columns, logos only: no names and no scores ("that way it's not squished").
+ * Every box is filled in its school's color. The seed sits in a dark tab on the left.
  *
- * Gold flow, option 1A (Grant, 2026-12-18, "1A with 5"): once a game is final its winner
- * moves on along a gold line whoever picked them, so you can follow every team through the
- * bracket. Where you had that winner the line is green. No dashed lines. Your pick in a
- * played game wears a green ring and a check, or a red ring and a cross; the team that lost
- * that game goes dim there and only there. A game still to play keeps the old look: your
- * pick ringed gold, the line it would travel lit gold.
+ * Once a game is final its winner's box gets a gold edge and the line out of the game
+ * lights: green where you had the winner, gold where you didn't. The loser goes grey there
+ * and only there. Your pick wears a green check or a red cross once its game is decided,
+ * and a gold outline while it is still to play.
  *
- * One SVG on a 320-wide box. Taller since 2026-12-19 (bigger logos, more room between
- * games) so it fills the first screen now the round pager sits down with the games.
+ * Labels stay short: a first-round game carries a tag only while it is live (red, the
+ * clock) or still to come (12/19 7:30); a quarterfinal carries its bowl, plus the date
+ * until it is played ("Peach 1/1", then "Peach"). The champion's box sits under a small
+ * gold CHAMPS banner (Grant: "just do the champ little banner and show the logo"). No
+ * legend under it ("we don't need that at all").
+ *
+ * Laid out in px on the 346px inside of the hero card at 390 wide (measured 2026-12-19).
  */
 
-const W = 320
-const H = 470
-const R = 15
-// Two teams in a game sit 38 apart: a picked team's gold ring reaches R + 4.5, so two
-// rings side by side still clear each other (Grant, 2026-12-12: Georgia cut Indiana's off).
-const GAP = 50
-const GOLD = '#ffd25e'
-const GREEN = '#3dff8f'
-const RED = '#ff3b30'
-const RING = { open: GOLD, right: GREEN, wrong: RED }
-const DIM = '#3a414c'
-const base = import.meta.env.BASE_URL
-
-// Quarterfinal order, each with the first-round game that feeds it.
+const GOLD = '#e9b949'
+const GREEN = '#2fd67b'
+const IDLE = '#2f3846'
+const W = 76 // every column
+const X = [0, 90, 180, 270]
+const H = 30 // a box
+const QH = 112 // one quarterfinal's block
+const HG = 26 // the gap between the two halves
 const QF = ['QFA', 'QFB', 'QFC', 'QFD']
 
-export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2027' }) {
+const ET = { timeZone: 'America/New_York' }
+const md = (iso) => (iso ? new Date(iso).toLocaleDateString('en-US', { ...ET, month: 'numeric', day: 'numeric' }) : '')
+const hm = (iso) =>
+  new Date(iso).toLocaleTimeString('en-US', { ...ET, hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M$/, '')
+
+export default function BracketTree({ slots, world, picks, games = {}, colorOf = () => '#1c2027' }) {
   if (!world) return null
   const bySlot = Object.fromEntries(slots.map((s) => [s.slot, s]))
   const winner = world.winner
-  // Who stands in the spot a slot's winner moves on to: the real winner, else your pick.
-  const out = (slot) => winner[slot] || picks[slot] || null
-  // How your pick in a game stands: right, wrong, or still to play.
-  const markOf = (slot) => (!picks[slot] ? null : !winner[slot] ? 'open' : winner[slot] === picks[slot] ? 'right' : 'wrong')
+  const els = []
+  const add = (el) => els.push(<Fragment key={els.length}>{el}</Fragment>)
 
-  // Grey lines first and lit ones after, so a winner's path is never painted over by the
-  // grey half of its joint (Grant, 2026-12-18: "looks chopped ... gray bits over the line").
-  const dim = []
-  const lit = []
-  const spots = []
-  const badges = []
-  const leg = (d, color) => {
-    const on = color !== DIM
-    ;(on ? lit : dim).push(
-      <path key={`${on ? 'l' : 'd'}${(on ? lit : dim).length}`} d={d} stroke={color} strokeWidth="2.5" fill="none"
-            strokeLinecap="round" strokeLinejoin="round" filter={on ? 'url(#br-glow)' : undefined} />,
-    )
+  // The line out of a game: green if you had its winner, gold if not, grey until it is played.
+  const lineOf = (slot) => (!winner[slot] ? IDLE : picks[slot] === winner[slot] ? GREEN : GOLD)
+
+  // A bracket joint: two box centres at x into one point at xr.
+  const elbow = (x, y1, y2, xr, color) => {
+    const mx = x + Math.round((xr - x) / 2)
+    const mid = Math.round((y1 + y2) / 2)
+    add(<i className="bt-ln" style={{ left: x, top: y1 - 1, width: mx - x + 2, height: y2 - y1 + 2, borderColor: color }} />)
+    add(<i className="bt-ln bt-ln--h" style={{ left: mx, top: mid - 1, width: xr - mx, background: color }} />)
   }
-  // A team's leg into the joint, as one line with rounded corners, then on to the next spot
-  // when it is the one going through.
-  const C = 5
-  const path = (x1, y, xm, ym, x2) => {
-    const dy = ym > y ? C : -C
-    const into = `M${x1} ${y}H${xm - C}Q${xm} ${y} ${xm} ${y + dy}V${ym - dy}`
-    return x2 == null ? `${into}V${ym}` : `${into}Q${xm} ${ym} ${xm + C} ${ym}H${x2}`
-  }
-  // One game's lines: each team's leg into the middle, then on to the next spot. Only the
-  // team going on (the winner, or your pick while it is still to play) lights its leg.
-  const join = (slot, x1, ya, yb, x2, ta, tb) => {
-    const xm = (x1 + x2) / 2
-    const ym = (ya + yb) / 2
-    const w = winner[slot]
-    const on = w || picks[slot]
-    const color = w ? (picks[slot] === w ? GREEN : GOLD) : GOLD
-    const through = !!on && (on === ta || on === tb)
-    for (const [t, y] of [[ta, ya], [tb, yb]]) {
-      if (through && t === on) leg(path(x1, y, xm, ym, x2), color)
-      else leg(path(x1, y, xm, ym, null), DIM)
-    }
-    if (!through) leg(`M${xm} ${ym}H${x2}`, DIM)
-    return ym
-  }
-  // A team in game `slot`. `from` is the game that put it here, for your pick still to play.
-  const spot = (x, y, abbr, slot, { seed = false, from = null } = {}) => {
-    const t = TEAMS[abbr]
-    const k = spots.length
+
+  // A team's box in game `slot`; `note` fills an empty one.
+  const box = (x, y, abbr, slot, note = '') => {
     if (!abbr) {
-      spots.push(
-        <g key={k}>
-          <circle cx={x} cy={y} r={R} fill="#14171c" stroke="#4d5562" strokeWidth="1.5" strokeDasharray="3 3" />
-          <text x={x} y={y + 5} textAnchor="middle" className="brt-q">?</text>
-        </g>,
-      )
+      add(<div className="bt-box is-empty" style={{ left: x, top: y }}>{note}</div>)
       return
     }
+    const t = TEAMS[abbr]
+    const w = slot ? winner[slot] : null
+    const lost = !!w && w !== abbr
     const mine = !!slot && picks[slot] === abbr
-    const mark = mine ? markOf(slot) : from && picks[from] === abbr && !winner[from] ? 'open' : null
-    const beaten = !!slot && !!winner[slot] && winner[slot] !== abbr
-    spots.push(
-      <g key={k} opacity={beaten ? (mine ? 0.55 : 0.38) : 1}>
-        {mark && <circle cx={x} cy={y} r={R + 3.5} fill="none" stroke={RING[mark]} strokeWidth="2" filter="url(#br-glow)" />}
-        {/* A pick fills with its school's color, never white: white washed the logo out. */}
-        <circle cx={x} cy={y} r={R} fill={mark ? colorOf(abbr) : '#1c2027'} stroke={mark ? 'none' : '#333a45'} strokeWidth="1.5" />
-        <image
-          href={logoSrc(`${t.id}-dark`)}
-          x={x - R * 0.78}
-          y={y - R * 0.78}
-          width={R * 1.56}
-          height={R * 1.56}
-        />
-        {seed && (
-          <text x={x + R + 7} y={y + 5} className="brt-seed">
-            {t.seed}
-          </text>
+    const mark = !mine ? null : !w ? 'open' : w === abbr ? 'right' : 'wrong'
+    add(
+      <div
+        className={`bt-box${w === abbr ? ' is-won' : ''}${lost ? ' is-out' : ''}${mark ? ` is-${mark}` : ''}`}
+        style={{ left: x, top: y, '--bt-team': lost ? undefined : colorOf(abbr) }}
+      >
+        <span className="bt-seed">{t?.seed}</span>
+        <img src={logoSrc(`${t?.id}-dark`)} alt={t?.school || abbr} />
+        {(mark === 'right' || mark === 'wrong') && (
+          <span className={`bt-mark is-${mark}`} aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16">
+              {mark === 'right'
+                ? <path d="M3.5 8.5l3 3 6-7" stroke="#06140c" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                : <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />}
+            </svg>
+          </span>
         )}
-      </g>,
+      </div>,
     )
-    // The check or cross sits on top, at full strength even on a dimmed logo.
-    if (mark === 'right' || mark === 'wrong') {
-      badges.push(
-        <g key={k} className={`brt-badge is-${mark}`} transform={`translate(${x + R - 2} ${y - R + 2})`}>
-          <circle r="7.5" fill={RING[mark]} stroke="#0b0d10" strokeWidth="2" />
-          {mark === 'right'
-            ? <path d={'M-4.5 0.5 L-1.5 3.5 L4.5 -3'} stroke="#04210f" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            : <path d={'M-3.5 -3.5 L3.5 3.5 M3.5 -3.5 L-3.5 3.5'} stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />}
-        </g>,
-      )
-    }
   }
 
-  const qfMid = []
-  QF.forEach((qf, i) => {
+  const sfY = []
+  QF.forEach((qf, q) => {
+    const top = q * QH + (q >= 2 ? HG : 0)
     const r1 = bySlot[qf]?.feed_b
     const [a, b] = world.teams[r1] || []
-    const ya = 40 + i * 120
-    const yb = ya + GAP
-    spot(16, ya, a, r1, { seed: true })
-    spot(16, yb, b, r1, { seed: true })
-    const ym = join(r1, 52, ya, yb, 62, a, b)
-    // the quarterfinal: the first-round winner over the team with the bye
-    const w = out(r1)
-    const bye = world.teams[qf]?.[0]
-    spot(80, ym - GAP / 2, w, qf, { from: r1 })
-    spot(80, ym + GAP / 2, bye, qf)
-    qfMid.push(join(qf, 99, ym - GAP / 2, ym + GAP / 2, 122, w, bye))
-  })
-  const sfMid = ['SFA', 'SFB'].map((sf, k) => {
-    const y1 = qfMid[2 * k]
-    const y2 = qfMid[2 * k + 1]
-    const t1 = out(QF[2 * k])
-    const t2 = out(QF[2 * k + 1])
-    spot(140, y1, t1, sf, { from: QF[2 * k] })
-    spot(140, y2, t2, sf, { from: QF[2 * k + 1] })
-    return join(sf, 159, y1, y2, 178, t1, t2)
-  })
-  const f1 = out('SFA')
-  const f2 = out('SFB')
-  spot(196, sfMid[0], f1, 'F', { from: 'SFA' })
-  spot(196, sfMid[1], f2, 'F', { from: 'SFB' })
-  const fy = join('F', 215, sfMid[0], sfMid[1], 228, f1, f2)
+    const ya = top + 40
+    const yb = top + 74
+    // The first-round tag: only while live or still to come; a check says it is over.
+    const g = games[r1]
+    const s1 = bySlot[r1]
+    if (!winner[r1]) {
+      const live = !!g && g.state === 'in'
+      add(
+        <span className={`bt-tag${live ? ' is-live' : ''}`} style={{ left: X[0], top: top + 20 }}>
+          {live ? <><i />{g.status_detail || 'Live'}</> : s1?.kickoff ? `${md(s1.kickoff)} ${hm(s1.kickoff)}` : ''}
+        </span>,
+      )
+    }
+    elbow(X[0] + W, ya + H / 2, yb + H / 2, X[1], lineOf(r1))
+    box(X[0], ya, a, r1)
+    box(X[0], yb, b, r1)
 
-  // The football mark only, no CFP lettering (Grant, 2026-12-12), centred in its space.
-  const LOGO_H = 112
-  const LOGO_W = LOGO_H * (57 / 74)
-  const LOGO_X = (228 + W) / 2
+    // The quarterfinal: the team with the bye on top, the first-round winner under it.
+    const by = top + 8
+    const wy = (ya + yb) / 2
+    const s = bySlot[qf]
+    const bowl = (s?.label || '').replace(/ Bowl$/, '')
+    add(<span className="bt-bowl" style={{ left: X[1], top: by - 17 }}>{winner[qf] ? bowl : `${bowl} ${md(s?.kickoff)}`}</span>)
+    const [bye, up] = world.teams[qf] || []
+    elbow(X[1] + W, by + H / 2, wy + H / 2, X[2], lineOf(qf))
+    box(X[1], by, bye, qf)
+    box(X[1], wy, up, qf, 'Winner')
+    sfY.push((by + wy) / 2 + H / 2)
+  })
+
+  const fY = ['SFA', 'SFB'].map((sf, k) => {
+    const y1 = sfY[2 * k]
+    const y2 = sfY[2 * k + 1]
+    const [t1, t2] = world.teams[sf] || []
+    elbow(X[2] + W, y1, y2, X[3], lineOf(sf))
+    box(X[2], y1 - H / 2, t1, sf, '–')
+    box(X[2], y2 - H / 2, t2, sf, '–')
+    return (y1 + y2) / 2
+  })
+
+  // The final: both finalists in the last column, joined through the Champs box between them.
+  const mid = (fY[0] + fY[1]) / 2
+  const cx = X[3] + W / 2 - 1
+  const rail = lineOf('F')
+  add(<i className="bt-ln bt-ln--v" style={{ left: cx, top: fY[0] + H / 2, height: mid - fY[0] - H - 22, background: rail }} />)
+  add(<i className="bt-ln bt-ln--v" style={{ left: cx, top: mid + H / 2, height: fY[1] - mid - H, background: rail }} />)
+  const [f1, f2] = world.teams.F || []
+  box(X[3], fY[0] - H / 2, f1, 'F', '–')
+  box(X[3], fY[1] - H / 2, f2, 'F', '–')
+  add(<span className="bt-champs" style={{ left: X[3] - 4, top: mid - H / 2 - 20 }}>Champs</span>)
+  box(X[3], mid - H / 2, winner.F || null, 'F', md(bySlot.F?.kickoff))
+
   return (
-    <svg className="brt" viewBox={`-6 0 ${W + 6} ${H}`} role="img" aria-label="Your Playoff bracket">
-      <defs>
-        <filter id="br-glow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="2" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <radialGradient id="br-halo">
-          <stop offset="0" stopColor="#ffc440" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#ffc440" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      {[
-        [22, 'First'],
-        [80, 'Quarters'],
-        [140, 'Semis'],
-        [196, 'Title'],
-      ].map(([x, t]) => (
-        <text key={t} x={x} y={14} textAnchor="middle" className="brt-round">
-          {t}
-        </text>
-      ))}
-      {dim}
-      {lit}
-      {spots}
-      {badges}
-      <circle cx={LOGO_X} cy={fy} r={(W - 228) / 2} fill="url(#br-halo)" />
-      <image href={`${base}cfp-mark.svg`} x={LOGO_X - LOGO_W / 2} y={fy - LOGO_H / 2} width={LOGO_W} height={LOGO_H} />
-    </svg>
+    <div className="bt" role="img" aria-label="The Playoff bracket">
+      <div className="bt-heads" aria-hidden="true">
+        {['First round', 'Quarters', 'Semis', 'Final'].map((t) => (
+          <span key={t}>{t}</span>
+        ))}
+      </div>
+      <div className="bt-tree" style={{ height: 4 * QH + HG }}>
+        {els}
+      </div>
+    </div>
   )
 }

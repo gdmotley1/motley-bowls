@@ -7708,3 +7708,64 @@ button.mu__card:focus-visible {
   align-items: center;
   justify-content: space-between;
 }
+
+/* --- the bracket: gold broadcast look, logos only (Grant, 2026-12-19) ------------------
+   Four equal 76px columns on the hero's 346px inside. Boxes in school colors with a dark
+   seed tab; a won box edged gold; your pick green, red or outlined gold; the loser grey. */
+.bt { position: relative; margin-top: 12px; }
+.bt-heads { display: grid; grid-template-columns: repeat(4, 76px); column-gap: 14px; margin-bottom: 10px; }
+.bt-heads span {
+  display: flex; align-items: center; justify-content: center; height: 24px;
+  font-family: 'Big Shoulders Display', var(--display); font-size: 13px; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  color: #e9b949; border: 1px solid #b88a2c; background: rgba(233, 185, 73, 0.06);
+}
+.bt-tree { position: relative; }
+.bt-tree > * { position: absolute; box-sizing: border-box; }
+.bt-ln { display: block; border: 2px solid; border-left: 0; }
+.bt-ln--h, .bt-ln--v { border: 0; }
+.bt-ln--h { height: 2px; }
+.bt-ln--v { width: 2px; }
+.bt-box {
+  width: 76px; height: 30px; display: flex; align-items: center; gap: 6px; padding-right: 22px;
+  background: var(--bt-team, #1b1f27); border: 1px solid #2a3340;
+}
+.bt-box img { width: 26px; height: 26px; margin: 0 auto; object-fit: contain; }
+.bt-seed {
+  flex: none; width: 16px; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.38); color: #e9b949;
+  font-family: 'Big Shoulders Display', var(--display); font-size: 13px; font-weight: 900;
+}
+.bt-box.is-won { border-color: #e9b949; box-shadow: 0 0 12px rgba(233, 185, 73, 0.22); }
+.bt-box.is-open { border-color: #e9b949; box-shadow: 0 0 12px rgba(233, 185, 73, 0.25); }
+.bt-box.is-right { border-color: #2fd67b; box-shadow: 0 0 0 1px rgba(47, 214, 123, 0.35), 0 0 14px rgba(47, 214, 123, 0.35); }
+.bt-box.is-wrong { border-color: #ff4d4d; }
+.bt-box.is-out { background: #1b1f27; }
+.bt-box.is-out .bt-seed { background: #1c2330; color: #7c8796; }
+.bt-box.is-out img { filter: grayscale(1); opacity: 0.45; }
+.bt-box.is-empty {
+  justify-content: center; padding: 0; border-color: #2f3846; background: rgba(15, 23, 36, 0.6);
+  font-family: 'Big Shoulders Display', var(--display); font-size: 13px; font-weight: 800;
+  letter-spacing: 0.12em; text-transform: uppercase; color: #5d6878;
+}
+.bt-mark {
+  position: absolute; right: 5px; top: 7px; width: 15px; height: 15px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.bt-mark.is-right { background: #2fd67b; }
+.bt-mark.is-wrong { background: #ff4d4d; }
+.bt-tag, .bt-bowl {
+  font-family: 'Big Shoulders Display', var(--display); font-size: 13px; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+.bt-tag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 6px; color: #e9b949; border: 1px solid #b88a2c; }
+.bt-tag.is-live { color: #fff; background: #e0241b; border-color: #e0241b; }
+.bt-tag.is-live i { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.bt-bowl { color: #e9b949; letter-spacing: 0.14em; }
+.bt-champs {
+  width: 84px; height: 17px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #f6d77a, #e9b949 55%, #c2902e);
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  color: #1a1204; font-family: 'Big Shoulders Display', var(--display); font-size: 14px;
+  font-weight: 900; letter-spacing: 0.14em; line-height: 1; text-transform: uppercase;
+}
