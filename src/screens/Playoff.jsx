@@ -24,6 +24,9 @@ import { ROUNDS, TEAMS, bracketStandings, bracketWorld, leftIn, roundOpen, score
  * shows their bracket, right and wrong marked.
  *
  * Every tap saves, a moment later, so closing the app halfway loses nothing.
+ *
+ * From kickoff each game card lists who took each side (option 5), and the bracket above
+ * lights every winner's path gold, green where you had them (option 1A, 2026-12-18).
  */
 
 const PANEL = '#2a2f37'
@@ -185,9 +188,9 @@ export default function Playoff({ me, onNavigate }) {
             {!open
               ? `Opens once every ${prevRound.title.toLowerCase()} game is final. Then you pick this round.`
               : whose
-                ? 'Gold is their pick. A check is a winner, a cross is a miss.'
+                ? 'Winners move on in gold, green where they had them. A cross is a miss.'
                 : stillOpen.length === 0
-                  ? `Gold is your pick. A check is a winner, a cross is a miss.${locked ? ' Tap anyone above to see theirs.' : ''}`
+                  ? `Winners move on in gold, green where you had them. A cross is a miss.${locked ? ' Tap anyone above to see theirs.' : ''}`
                   : round === 'F'
                     ? 'Pick your national champion. It locks at kickoff.'
                     : 'Pick the winner of each game. Each one locks at kickoff.'}
@@ -222,6 +225,8 @@ export default function Playoff({ me, onNavigate }) {
               onPick={onPick}
               game={espnGames[s.slot]}
               onPreview={() => setPreview(s.slot)}
+              entries={data.entries}
+              me={me}
             />
           ))}
         </div>
@@ -281,7 +286,7 @@ function slotRound(slot) {
   return 'CFP'
 }
 
-function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPick, game, onPreview }) {
+function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPick, game, onPreview, entries, me }) {
   const [a, b] = world.teams[slot.slot]
   const pick = picks[slot.slot]
   return (
@@ -341,7 +346,50 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
           ),
         )}
       </div>
+      {slotLocked(slot) && a && b && (
+        <Sides slot={slot} teams={[a, b]} won={world.winner[slot.slot]} entries={entries} me={me} teamOf={teamOf} />
+      )}
     </article>
+  )
+}
+
+/**
+ * Who took whom, option 5 (Grant, 2026-12-18, "1A with 5"): a column per team of everyone
+ * who picked it. Once final, the winning side lights green with the points each earned and
+ * the losing side is crossed out. Shown from kickoff, when the server first sends anyone's
+ * pick on the game (bowl_get_bracket), never before.
+ */
+function Sides({ slot, teams, won, entries, me, teamOf }) {
+  const took = (abbr) =>
+    (entries || [])
+      .filter((e) => e.picks?.[slot.slot] === abbr)
+      .map((e) => e.name)
+      .sort((x, y) => x.localeCompare(y))
+  return (
+    <div className="br-sides" aria-label="Who picked whom">
+      {teams.map((abbr) => {
+        const names = took(abbr)
+        const t = TEAMS[abbr] || {}
+        const school = teamOf(t.id)?.school || t.school || abbr
+        const state = !won ? '' : won === abbr ? ' is-right' : ' is-wrong'
+        return (
+          <div key={abbr} className={`br-side${state}`}>
+            <h5 className="br-side__hd">
+              <Mark id={t.id} abbr={abbr} size={24} />
+              <span className="br-side__school">{school}</span>
+              <b className="num">{names.length}</b>
+            </h5>
+            {names.length === 0 && <p className="br-side__who is-none">Nobody</p>}
+            {names.map((n) => (
+              <p key={n} className={`br-side__who${n === me?.name ? ' is-me' : ''}`}>
+                <span>{n}</span>
+                {won === abbr && <b className="num">+{slot.points}</b>}
+              </p>
+            ))}
+          </div>
+        )
+      })}
+    </div>
   )
 }
 

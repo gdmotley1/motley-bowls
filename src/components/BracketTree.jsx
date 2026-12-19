@@ -6,8 +6,14 @@ import { logoSrc } from '../lib/logoSrc.js'
  * of four (Grant, 2026-12-12, "Definitely B", with the logo in place of a drawn trophy).
  *
  * Each spot shows the team that is really there once its game is final, else your pick, else
- * a question mark. Your picks wear a gold ring and the lines they travel glow gold, so the
- * path you picked gets brighter as you fill the rounds. A team that lost goes dim.
+ * a question mark.
+ *
+ * Gold flow, option 1A (Grant, 2026-12-18, "1A with 5"): once a game is final its winner
+ * moves on along a gold line whoever picked them, so you can follow every team through the
+ * bracket. Where you had that winner the line is green. No dashed lines. Your pick in a
+ * played game wears a green ring and a check, or a red ring and a cross; the team that lost
+ * that game goes dim there and only there. A game still to play keeps the old look: your
+ * pick ringed gold, the line it would travel lit gold.
  *
  * One SVG on a 320-wide box, about one to one on a phone, so 13px text stays 13px.
  */
@@ -19,6 +25,9 @@ const R = 13
 // rings side by side still clear each other (Grant, 2026-12-12: Georgia cut Indiana's off).
 const GAP = 38
 const GOLD = '#ffd25e'
+const GREEN = '#3dff8f'
+const RED = '#ff3b30'
+const RING = { open: GOLD, right: GREEN, wrong: RED }
 const DIM = '#3a414c'
 const base = import.meta.env.BASE_URL
 
@@ -29,34 +38,50 @@ export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2
   if (!world) return null
   const bySlot = Object.fromEntries(slots.map((s) => [s.slot, s]))
   const winner = world.winner
-  const lost = new Set()
-  for (const s of slots) {
-    const w = winner[s.slot]
-    const [a, b] = world.teams[s.slot] || []
-    if (w) lost.add(w === a ? b : a)
-  }
   // Who stands in the spot a slot's winner moves on to: the real winner, else your pick.
   const out = (slot) => winner[slot] || picks[slot] || null
-  const mine = (slot, abbr) => !!abbr && picks[slot] === abbr
+  // How your pick in a game stands: right, wrong, or still to play.
+  const markOf = (slot) => (!picks[slot] ? null : !winner[slot] ? 'open' : winner[slot] === picks[slot] ? 'right' : 'wrong')
 
-  const lines = []
+  // Grey lines first and lit ones after, so a winner's path is never painted over by the
+  // grey half of its joint (Grant, 2026-12-18: "looks chopped ... gray bits over the line").
+  const dim = []
+  const lit = []
   const spots = []
-  const join = (x1, ya, yb, x2, lit) => {
+  const badges = []
+  const leg = (d, color) => {
+    const on = color !== DIM
+    ;(on ? lit : dim).push(
+      <path key={`${on ? 'l' : 'd'}${(on ? lit : dim).length}`} d={d} stroke={color} strokeWidth="2.5" fill="none"
+            strokeLinecap="round" strokeLinejoin="round" filter={on ? 'url(#br-glow)' : undefined} />,
+    )
+  }
+  // A team's leg into the joint, as one line with rounded corners, then on to the next spot
+  // when it is the one going through.
+  const C = 5
+  const path = (x1, y, xm, ym, x2) => {
+    const dy = ym > y ? C : -C
+    const into = `M${x1} ${y}H${xm - C}Q${xm} ${y} ${xm} ${y + dy}V${ym - dy}`
+    return x2 == null ? `${into}V${ym}` : `${into}Q${xm} ${ym} ${xm + C} ${ym}H${x2}`
+  }
+  // One game's lines: each team's leg into the middle, then on to the next spot. Only the
+  // team going on (the winner, or your pick while it is still to play) lights its leg.
+  const join = (slot, x1, ya, yb, x2, ta, tb) => {
     const xm = (x1 + x2) / 2
     const ym = (ya + yb) / 2
-    lines.push(
-      <path
-        key={lines.length}
-        d={`M${x1} ${ya}H${xm}V${yb}M${x1} ${yb}H${xm}M${xm} ${ym}H${x2}`}
-        stroke={lit ? GOLD : DIM}
-        strokeWidth="2.5"
-        fill="none"
-        filter={lit ? 'url(#br-glow)' : undefined}
-      />,
-    )
+    const w = winner[slot]
+    const on = w || picks[slot]
+    const color = w ? (picks[slot] === w ? GREEN : GOLD) : GOLD
+    const through = !!on && (on === ta || on === tb)
+    for (const [t, y] of [[ta, ya], [tb, yb]]) {
+      if (through && t === on) leg(path(x1, y, xm, ym, x2), color)
+      else leg(path(x1, y, xm, ym, null), DIM)
+    }
+    if (!through) leg(`M${xm} ${ym}H${x2}`, DIM)
     return ym
   }
-  const spot = (x, y, abbr, { ring = false, seed = false } = {}) => {
+  // A team in game `slot`. `from` is the game that put it here, for your pick still to play.
+  const spot = (x, y, abbr, slot, { seed = false, from = null } = {}) => {
     const t = TEAMS[abbr]
     const k = spots.length
     if (!abbr) {
@@ -68,11 +93,14 @@ export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2
       )
       return
     }
+    const mine = !!slot && picks[slot] === abbr
+    const mark = mine ? markOf(slot) : from && picks[from] === abbr && !winner[from] ? 'open' : null
+    const beaten = !!slot && !!winner[slot] && winner[slot] !== abbr
     spots.push(
-      <g key={k} opacity={lost.has(abbr) ? 0.38 : 1}>
-        {ring && <circle cx={x} cy={y} r={R + 3.5} fill="none" stroke={GOLD} strokeWidth="2" filter="url(#br-glow)" />}
+      <g key={k} opacity={beaten ? (mine ? 0.55 : 0.38) : 1}>
+        {mark && <circle cx={x} cy={y} r={R + 3.5} fill="none" stroke={RING[mark]} strokeWidth="2" filter="url(#br-glow)" />}
         {/* A pick fills with its school's color, never white: white washed the logo out. */}
-        <circle cx={x} cy={y} r={R} fill={ring ? colorOf(abbr) : '#1c2027'} stroke={ring ? 'none' : '#333a45'} strokeWidth="1.5" />
+        <circle cx={x} cy={y} r={R} fill={mark ? colorOf(abbr) : '#1c2027'} stroke={mark ? 'none' : '#333a45'} strokeWidth="1.5" />
         <image
           href={logoSrc(`${t.id}-dark`)}
           x={x - R * 0.78}
@@ -87,6 +115,17 @@ export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2
         )}
       </g>,
     )
+    // The check or cross sits on top, at full strength even on a dimmed logo.
+    if (mark === 'right' || mark === 'wrong') {
+      badges.push(
+        <g key={k} className={`brt-badge is-${mark}`} transform={`translate(${x + R - 2} ${y - R + 2})`}>
+          <circle r="7.5" fill={RING[mark]} stroke="#0b0d10" strokeWidth="2" />
+          {mark === 'right'
+            ? <path d={'M-4.5 0.5 L-1.5 3.5 L4.5 -3'} stroke="#04210f" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            : <path d={'M-3.5 -3.5 L3.5 3.5 M3.5 -3.5 L-3.5 3.5'} stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />}
+        </g>,
+      )
+    }
   }
 
   const qfMid = []
@@ -95,30 +134,30 @@ export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2
     const [a, b] = world.teams[r1] || []
     const ya = 40 + i * 82
     const yb = ya + GAP
-    spot(16, ya, a, { ring: mine(r1, a), seed: true })
-    spot(16, yb, b, { ring: mine(r1, b), seed: true })
-    const ym = join(47, ya, yb, 65, !!picks[r1])
+    spot(16, ya, a, r1, { seed: true })
+    spot(16, yb, b, r1, { seed: true })
+    const ym = join(r1, 47, ya, yb, 65, a, b)
     // the quarterfinal: the first-round winner over the team with the bye
     const w = out(r1)
     const bye = world.teams[qf]?.[0]
-    spot(80, ym - GAP / 2, w, { ring: mine(r1, w) || mine(qf, w) })
-    spot(80, ym + GAP / 2, bye, { ring: mine(qf, bye) })
-    qfMid.push(join(95, ym - GAP / 2, ym + GAP / 2, 125, !!picks[qf]))
+    spot(80, ym - GAP / 2, w, qf, { from: r1 })
+    spot(80, ym + GAP / 2, bye, qf)
+    qfMid.push(join(qf, 95, ym - GAP / 2, ym + GAP / 2, 125, w, bye))
   })
   const sfMid = ['SFA', 'SFB'].map((sf, k) => {
     const y1 = qfMid[2 * k]
     const y2 = qfMid[2 * k + 1]
     const t1 = out(QF[2 * k])
     const t2 = out(QF[2 * k + 1])
-    spot(140, y1, t1, { ring: mine(QF[2 * k], t1) })
-    spot(140, y2, t2, { ring: mine(QF[2 * k + 1], t2) })
-    return join(155, y1, y2, 181, !!picks[sf])
+    spot(140, y1, t1, sf, { from: QF[2 * k] })
+    spot(140, y2, t2, sf, { from: QF[2 * k + 1] })
+    return join(sf, 155, y1, y2, 181, t1, t2)
   })
   const f1 = out('SFA')
   const f2 = out('SFB')
-  spot(196, sfMid[0], f1, { ring: mine('SFA', f1) })
-  spot(196, sfMid[1], f2, { ring: mine('SFB', f2) })
-  const fy = join(211, sfMid[0], sfMid[1], 228, !!picks.F)
+  spot(196, sfMid[0], f1, 'F', { from: 'SFA' })
+  spot(196, sfMid[1], f2, 'F', { from: 'SFB' })
+  const fy = join('F', 211, sfMid[0], sfMid[1], 228, f1, f2)
 
   // The football mark only, no CFP lettering (Grant, 2026-12-12), centred in its space.
   const LOGO_H = 96
@@ -149,8 +188,10 @@ export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2
           {t}
         </text>
       ))}
-      {lines}
+      {dim}
+      {lit}
       {spots}
+      {badges}
       <circle cx={LOGO_X} cy={fy} r={(W - 228) / 2} fill="url(#br-halo)" />
       <image href={`${base}cfp-mark.svg`} x={LOGO_X - LOGO_W / 2} y={fy - LOGO_H / 2} width={LOGO_W} height={LOGO_H} />
     </svg>
