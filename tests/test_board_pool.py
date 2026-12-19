@@ -78,7 +78,8 @@ def test_picked_counts_are_one_font_one_line():
 
 def test_team_bars_keep_their_color_until_a_score_shows():
     # Grant, 2026-12-14: the right side "is very dark" before kickoff; he chose option 1.
-    assert "scored && started ? '' : ' is-pre'" in BOARD
+    # The row is ScoreRow since 2026-12-19, shared with the Playoff tab's finals.
+    assert "showScore={scored && started}" in BOARD and "showScore ? '' : ' is-pre'" in BOARD
     css = (ROOT / "src/app.css").read_text(encoding="utf-8")
     pre = re.search(r"\.jb-team\.is-pre \{[^}]*\}", css).group(0)
     assert "#07080b" not in pre and "70%, #000)" in pre

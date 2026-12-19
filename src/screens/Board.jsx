@@ -216,31 +216,10 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
       ? game.home_score > game.away_score ? game.home_abbr : game.away_abbr
       : null
 
-  const team = (side) => {
-    const abbr = game[`${side}_abbr`]
-    const id = game[`${side}_id`]
-    const t = teamOf(id)
-    const lead = leader === abbr
-    const name = t?.school || game[`${side}_school`] || abbr
-    // Bowl matchups bring long names ("North Carolina", "James Madison") that the family's
-    // slate rarely did; once a score sits beside them they were cut mid-word. Step down.
-    const len = name.length + (rankOf(ranks, id) ? 4 : 0)
-    const fit = len >= 15 ? ' is-longer' : len >= 11 ? ' is-long' : ''
-    return (
-      <div
-        className={`jb-team${lead ? ' is-lead' : ''}${done && !lead ? ' is-loser' : ''}${scored && started ? '' : ' is-pre'}`}
-        style={{ '--jb-team': schoolPanel(t, '#2a2f37') }}
-      >
-        <Mark id={id} abbr={abbr} size={38} />
-        <span className={`jb-school${fit}`}>
-          <Rank n={rankOf(ranks, id)} />
-          {name}
-        </span>
-        <span className="jb-arrow" aria-hidden="true" />
-        {scored && started ? <Led className="jb-score">{game[`${side}_score`]}</Led> : <span />}
-      </div>
-    )
-  }
+  const team = (side) => (
+    <ScoreRow game={game} side={side} teamOf={teamOf} ranks={ranks} leader={leader} done={done}
+              showScore={scored && started} />
+  )
 
   const crowd = (
     <Crowd game={game} picks={picks} roster={roster} me={me} started={started} done={done} leader={leader}
@@ -272,6 +251,37 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
       {team('home')}
       {crowd}
     </article>
+  )
+}
+
+/**
+ * One school's row on a game tile: its color, logo, name, the arrow at the leader and the
+ * LED score. The Playoff tab's finished games use it too, so a final reads the same on
+ * both tabs (Grant, 2026-12-19).
+ */
+export function ScoreRow({ game, side, teamOf, ranks, leader, done, showScore }) {
+  const abbr = game[`${side}_abbr`]
+  const id = game[`${side}_id`]
+  const t = teamOf(id)
+  const lead = leader === abbr
+  const name = t?.school || game[`${side}_school`] || abbr
+  // Bowl matchups bring long names ("North Carolina", "James Madison") that the family's
+  // slate rarely did; once a score sits beside them they were cut mid-word. Step down.
+  const len = name.length + (rankOf(ranks, id) ? 4 : 0)
+  const fit = len >= 15 ? ' is-longer' : len >= 11 ? ' is-long' : ''
+  return (
+    <div
+      className={`jb-team${lead ? ' is-lead' : ''}${done && !lead ? ' is-loser' : ''}${showScore ? '' : ' is-pre'}`}
+      style={{ '--jb-team': schoolPanel(t, '#2a2f37') }}
+    >
+      <Mark id={id} abbr={abbr} size={38} />
+      <span className={`jb-school${fit}`}>
+        <Rank n={rankOf(ranks, id)} />
+        {name}
+      </span>
+      <span className="jb-arrow" aria-hidden="true" />
+      {showScore ? <Led className="jb-score">{game[`${side}_score`]}</Led> : <span />}
+    </div>
   )
 }
 

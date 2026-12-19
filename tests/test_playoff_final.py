@@ -1,0 +1,38 @@
+"""A finished Playoff game is the Board's final tile on top, who picked whom below.
+
+Grant, 2026-12-19: "I don't like how it says the green little winner tag. Just make it look
+just like the other one under the board tab, but keep how you have the who picked what as is."
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAYOFF = (ROOT / "src/screens/Playoff.jsx").read_text(encoding="utf-8")
+
+
+def final_branch():
+    start = PLAYOFF.index("if (final && a && b) {")
+    return PLAYOFF[start:PLAYOFF.index("\n  }\n", start)]
+
+
+def test_a_final_uses_the_boards_tile():
+    body = final_branch()
+    assert 'className="jb-game is-final' in body
+    assert 'className="jb-plate"' in body and 'jb-pill is-final' in body
+    assert "<ScoreRow" in body and "import { ScoreRow } from './Board.jsx'" in PLAYOFF
+
+
+def test_a_final_has_no_winner_tag_and_keeps_who_picked_whom():
+    body = final_branch()
+    assert "br-mark" not in body and "Winner" not in body.replace('"Winner"', "")
+    assert "<Sides " in body
+    # Sides comes after the scores, as the crowd does on the Board.
+    assert body.index("<ScoreRow") < body.index("<Sides ")
+
+
+def test_a_round_is_live_first_then_upcoming_then_finals():
+    """Grant, 2026-12-19: live on top (earliest kickoff first), then next up, finals last."""
+    assert "inPlayOrder(games, espnGames).map((s) => (" in PLAYOFF
+    fn = PLAYOFF[PLAYOFF.index("export function inPlayOrder"):]
+    fn = fn[:fn.index("\n}\n")]
+    assert "=== 'in') return 0" in fn and "=== 'post') return 2" in fn
+    assert "stage(a.s) - stage(b.s) || kick(a.s) - kick(b.s)" in fn

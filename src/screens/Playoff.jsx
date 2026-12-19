@@ -5,6 +5,7 @@ import { Portal, Rank, Sheet, Spinner } from '../components/ui.jsx'
 import Matchup from '../components/Matchup.jsx'
 import BracketTree from '../components/BracketTree.jsx'
 import Mark from '../components/Mark.jsx'
+import { ScoreRow } from './Board.jsx'
 import { kickoffLabel } from '../lib/format.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
@@ -163,7 +164,7 @@ export default function Playoff({ me, onNavigate }) {
         </p>
 
         <div className="br-games">
-          {games.map((s) => (
+          {inPlayOrder(games, espnGames).map((s) => (
             <SlotCard
               key={s.slot}
               slot={s}
@@ -179,6 +180,7 @@ export default function Playoff({ me, onNavigate }) {
               onPreview={() => setPreview(s.slot)}
               entries={data.entries}
               me={me}
+              ranks={ranks}
             />
           ))}
         </div>
@@ -222,6 +224,26 @@ export default function Playoff({ me, onNavigate }) {
   )
 }
 
+/**
+ * A round's games in the order they are played (Grant, 2026-12-19): anything live on top,
+ * the earliest kickoff first when two are on at once, then the games still to come by
+ * kickoff, then the finals. "If something is live, put it at the top."
+ */
+export function inPlayOrder(slots, espnGames) {
+  const kick = (s) => Date.parse(espnGames[s.slot]?.kickoff || s.kickoff || s.locks_at || '') || Infinity
+  const stage = (s) => {
+    const g = espnGames[s.slot]
+    if (!g) return 1
+    if (g.state === 'post') return 2
+    if (g.state === 'in') return 0
+    return 1
+  }
+  return slots
+    .map((s, i) => ({ s, i }))
+    .sort((a, b) => stage(a.s) - stage(b.s) || kick(a.s) - kick(b.s) || a.i - b.i)
+    .map((x) => x.s)
+}
+
 /** "Peach Bowl", "First round", "Semifinal", "National Championship". */
 function slotTitle(slot) {
   const l = slot.label || ''
@@ -238,7 +260,7 @@ function slotRound(slot) {
   return 'CFP'
 }
 
-function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPick, game, onPreview, entries, me }) {
+function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPick, game, onPreview, entries, me, ranks }) {
   const [a, b] = world.teams[slot.slot]
   const pick = picks[slot.slot]
   // From kickoff each side shows its score where the pick's check sat (Grant, 2026-12-19):
@@ -247,6 +269,25 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
   const scoreOf = (abbr) => (!played ? null : abbr === game.home_abbr ? game.home_score : game.away_score)
   const final = played && game.state === 'post'
   const lead = played ? (game.home_score > game.away_score ? game.home_abbr : game.away_score > game.home_score ? game.away_abbr : null) : null
+  /* A finished game reads exactly as the Bowls tab's Board shows a final: the nameplate
+     with FINAL, then each school's lit row and LED score, the loser greyed. It replaced
+     the gold pick panels and a green "Winner" tag (Grant, 2026-12-19: "make it look just
+     like the other one under the board tab"). Who picked whom below is unchanged. */
+  if (final && a && b) {
+    const won = world.winner[slot.slot] || lead
+    return (
+      <article className="jb-game is-final br-final" data-slot={slot.slot}>
+        <header className="jb-plate">
+          <h4 className="jb-bowl">{slotTitle(slot)}</h4>
+          <span className="jb-pill is-final">Final</span>
+        </header>
+        {['away', 'home'].map((side) => (
+          <ScoreRow key={side} game={game} side={side} teamOf={teamOf} ranks={ranks} leader={won} done showScore />
+        ))}
+        <Sides slot={slot} teams={[a, b]} won={world.winner[slot.slot]} entries={entries} me={me} teamOf={teamOf} />
+      </article>
+    )
+  }
   return (
     // A game being played looks live, as on the Board: the locked look darkened both teams
     // the moment it kicked off (Grant, 2026-12-19: "doesn't look like the game is live").
