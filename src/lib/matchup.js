@@ -184,6 +184,16 @@ export function normalise(d, homeId, awayId) {
     winProb = { home, away: 100 - home }
     live = true
   }
+  // Where it stood at kickoff: the log's first entry is the opening kickoff, the pregame
+  // number carried into the game (Grant, 2026-12-19: "show what it was at kickoff versus
+  // live"). Tennessee read 60% there with Iowa ahead 16-10 and Tennessee at 30% live.
+  let atKickoff = null
+  const firstPlay = plays[0]
+  if (live && firstPlay && Number.isFinite(Number(firstPlay.homeWinPercentage))) {
+    const h = Number(firstPlay.homeWinPercentage) * 100
+    const home = String(espnHome) === String(homeId) ? h : 100 - h
+    atKickoff = { home, away: 100 - home }
+  }
 
   // The line: the scoreboard drops its odds block at kickoff, but the summary's pickcenter
   // keeps the closing number. Favorite by ESPN's own flag, as the sync job reads it.
@@ -219,6 +229,7 @@ export function normalise(d, homeId, awayId) {
   return {
     winProb,
     live,
+    atKickoff,
     line,
     records,
     /* ESPN's own preview line for THIS game. Often absent, and the smaller the game the

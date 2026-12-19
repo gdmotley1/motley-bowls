@@ -4074,6 +4074,21 @@ button.mu__card:focus-visible {
   font-size: 62px;
 }
 
+/* Live, the number at kickoff under the live one, so the swing reads at a glance. */
+.mu__was {
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aa6b6;
+}
+
+.mu__was b {
+  color: #f4f7fb;
+  font-weight: 900;
+}
+
 /* Your pick's number lights gold. */
 .mu__pct.is-mine > .mu__abbr {
   color: #ffd65a;

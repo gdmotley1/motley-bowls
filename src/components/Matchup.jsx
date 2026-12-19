@@ -122,6 +122,12 @@ export default function Matchup({ game, ranks, picked, onChoose }) {
                       {picked === game[`${side}_abbr`] && <Check />}
                     </span>
                     <Led>{pctLabel(data.winProb[side])}</Led>
+                    {/* Live, each side's number at kickoff sits under its live one. */}
+                    {data.atKickoff && (
+                      <span className="mu__was">
+                        Kickoff <b className="num">{pctLabel(data.atKickoff[side])}</b>
+                      </span>
+                    )}
                   </div>
                 ))}
               </div>

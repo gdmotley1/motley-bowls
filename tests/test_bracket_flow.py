@@ -70,6 +70,9 @@ def test_a_game_in_progress_keeps_its_line_and_shows_live_win_odds():
                          capture_output=True, text=True, check=True).stdout
     r = json.loads(out)
     assert r['live'] is True and round(r['winProb']['home'], 1) == 88.8
+    # And where it stood at kickoff, the log's first entry (Grant, 2026-12-19).
+    assert round(r['atKickoff']['home'], 1) == 89.4 and round(r['atKickoff']['away'], 1) == 10.6
+    assert 'data.atKickoff[side]' in read('src', 'components', 'Matchup.jsx')
     assert r['line'] == {'favorite_id': '252', 'spread_line': 1.5, 'over_under': 43.5}
     mu = read('src', 'components', 'Matchup.jsx')
     assert 'api.spreadLabel(lined)' in mu and "'Live win probability'" in mu
