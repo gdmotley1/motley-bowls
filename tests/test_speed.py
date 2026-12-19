@@ -104,4 +104,12 @@ def test_the_slash_in_motley_posada_has_room():
     assert "margin-left: 0.14em" in rule[: rule.index("}")]
     splash = css[css.index(".splash__wm .wm-slash {"):]
     splash = splash[: splash.index("}")]
-    assert "width: 0" in splash and "margin-right: -0.14em" in splash  # MOTLEY stays centred
+    assert "margin-right: 0.14em" in splash  # air on both sides, on one line
+
+
+def test_the_splash_reads_on_one_line():
+    """Grant, 2026-12-19: MOTLEY/ over POSADA on the loading screen "looks kind of weird"."""
+    assert '<div class="splash__wm">Motley<span class="wm-slash">/</span>Posada</div>' in read("index.html")
+    css = read("src", "app.css")
+    rule = css[css.index(".splash__wm {"):]
+    assert "white-space: nowrap" in rule[: rule.index("}")]

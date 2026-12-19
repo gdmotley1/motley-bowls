@@ -180,7 +180,6 @@ export default function Playoff({ me, onNavigate }) {
               onPreview={() => setPreview(s.slot)}
               entries={data.entries}
               me={me}
-              ranks={ranks}
             />
           ))}
         </div>
@@ -224,6 +223,11 @@ export default function Playoff({ me, onNavigate }) {
   )
 }
 
+/* The Playoff seed by ESPN team id, the number every Playoff card shows beside a team.
+   A finished game's rows are the Board's, which read the AP poll; handed this instead
+   they show the seed (Grant, 2026-12-19: "BYU is number 10" on the 8 seed, AP #10). */
+const SEEDS = new Map(Object.values(TEAMS).map((t) => [String(t.id), t.seed]))
+
 /**
  * A round's games in the order they are played (Grant, 2026-12-19): anything live on top,
  * the earliest kickoff first when two are on at once, then the games still to come by
@@ -260,7 +264,7 @@ function slotRound(slot) {
   return 'CFP'
 }
 
-function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPick, game, onPreview, entries, me, ranks }) {
+function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPick, game, onPreview, entries, me }) {
   const [a, b] = world.teams[slot.slot]
   const pick = picks[slot.slot]
   // From kickoff each side shows its score where the pick's check sat (Grant, 2026-12-19):
@@ -282,7 +286,7 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
           <span className="jb-pill is-final">Final</span>
         </header>
         {['away', 'home'].map((side) => (
-          <ScoreRow key={side} game={game} side={side} teamOf={teamOf} ranks={ranks} leader={won} done showScore />
+          <ScoreRow key={side} game={game} side={side} teamOf={teamOf} ranks={SEEDS} leader={won} done showScore />
         ))}
         <Sides slot={slot} teams={[a, b]} won={world.winner[slot.slot]} entries={entries} me={me} teamOf={teamOf} />
       </article>

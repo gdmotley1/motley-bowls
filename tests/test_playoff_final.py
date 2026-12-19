@@ -36,3 +36,11 @@ def test_a_round_is_live_first_then_upcoming_then_finals():
     fn = fn[:fn.index("\n}\n")]
     assert "=== 'in') return 0" in fn and "=== 'post') return 2" in fn
     assert "stage(a.s) - stage(b.s) || kick(a.s) - kick(b.s)" in fn
+
+
+def test_a_final_shows_the_seed_not_the_ap_poll():
+    """Grant, 2026-12-19: Indiana at BYU read #8 Indiana, #10 BYU (the AP poll) on a card
+    where every other game shows the seed. BYU is the 8 seed, Indiana the 9."""
+    body = final_branch()
+    assert "ranks={SEEDS}" in body and "ranks={ranks}" not in body
+    assert "const SEEDS = new Map(Object.values(TEAMS).map((t) => [String(t.id), t.seed]))" in PLAYOFF
