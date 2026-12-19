@@ -27,13 +27,16 @@ def test_gold_bracket_is_logos_in_team_colors_with_short_labels_and_no_legend():
     # live or still to come; a small CHAMPS banner; no Moved on / You called it / Missed guide.
     tree = read('src', 'components', 'BracketTree.jsx')
     assert "const W = 76" in tree and "const X = [0, 90, 180, 270]" in tree
-    assert "'--bt-team': lost ? undefined : colorOf(abbr)" in tree
+    assert "'--bt-team': lost ? undefined : BOX_COLOR[abbr] || colorOf(abbr)" in tree
     assert "winner[qf] ? bowl : `${bowl} ${md(s?.kickoff)}`" in tree
     assert "if (!winner[r1]) {" in tree and 'className="bt-champs"' in tree
     for word in ('Moved on', 'You called it', 'Missed', '_score', 'school}</'):
         assert word not in tree, word
     src = read('src', 'screens', 'Playoff.jsx')
     assert "games={espnGames}" in src and "schoolPanel(teamOf(TEAMS[abbr]?.id), PANEL)}" in src
+    # Notre Dame in navy, and each semifinal dated until it is played (Grant, 2026-12-19).
+    assert "const BOX_COLOR = { ND: '#0c2340' }" in tree and "BOX_COLOR[abbr] || colorOf(abbr)" in tree
+    assert "const when = winner[sf] ? bowl : `${bowl} ${md(s?.kickoff)}`.trim()" in tree
 
 
 def test_every_played_game_shows_who_took_each_side():

@@ -33,6 +33,9 @@ const H = 30 // a box
 const QH = 112 // one quarterfinal's block
 const HG = 26 // the gap between the two halves
 const QF = ['QFA', 'QFB', 'QFC', 'QFD']
+// Where a school's library color reads wrong on a box: Notre Dame's came out gold, and
+// Grant wants their navy (2026-12-19).
+const BOX_COLOR = { ND: '#0c2340' }
 
 const ET = { timeZone: 'America/New_York' }
 const md = (iso) => (iso ? new Date(iso).toLocaleDateString('en-US', { ...ET, month: 'numeric', day: 'numeric' }) : '')
@@ -71,7 +74,7 @@ export default function BracketTree({ slots, world, picks, games = {}, colorOf =
     add(
       <div
         className={`bt-box${w === abbr ? ' is-won' : ''}${lost ? ' is-out' : ''}${mark ? ` is-${mark}` : ''}`}
-        style={{ left: x, top: y, '--bt-team': lost ? undefined : colorOf(abbr) }}
+        style={{ left: x, top: y, '--bt-team': lost ? undefined : BOX_COLOR[abbr] || colorOf(abbr) }}
       >
         <span className="bt-seed">{t?.seed}</span>
         <img src={logoSrc(`${t?.id}-dark`)} alt={t?.school || abbr} />
@@ -127,6 +130,11 @@ export default function BracketTree({ slots, world, picks, games = {}, colorOf =
     const y1 = sfY[2 * k]
     const y2 = sfY[2 * k + 1]
     const [t1, t2] = world.teams[sf] || []
+    // The semifinal's date over it until it is played, as the quarterfinals carry theirs.
+    const s = bySlot[sf]
+    const bowl = / Bowl$/.test(s?.label || '') ? s.label.replace(/ Bowl$/, '') : ''
+    const when = winner[sf] ? bowl : `${bowl} ${md(s?.kickoff)}`.trim()
+    if (when) add(<span className="bt-bowl" style={{ left: X[2], top: y1 - H / 2 - 17 }}>{when}</span>)
     elbow(X[2] + W, y1, y2, X[3], lineOf(sf))
     box(X[2], y1 - H / 2, t1, sf, '–')
     box(X[2], y2 - H / 2, t2, sf, '–')
