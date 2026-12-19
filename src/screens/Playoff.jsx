@@ -138,16 +138,7 @@ export default function Playoff({ me, onNavigate }) {
             running into the Playoff's own logo (Grant, 2026-12-12: "Definitely B"). */}
         <div className="br-hero">
           <p className="br-hero__kick">College Football Playoff</p>
-          <h2>{meta.title}</h2>
-          <p className="br-hero__sub">
-            {!open
-              ? `Opens once every ${prevRound.title.toLowerCase()} game is final. Then you pick this round.`
-              : stillOpen.length === 0
-                  ? 'Winners move on in gold, green where you had them. A cross is a miss.'
-                  : round === 'F'
-                    ? 'Pick your national champion. It locks at kickoff.'
-                    : 'Pick the winner of each game. Each one locks at kickoff.'}
-          </p>
+          <h2>The bracket</h2>
           <BracketTree
             slots={slots}
             world={world}
@@ -156,12 +147,20 @@ export default function Playoff({ me, onNavigate }) {
           />
         </div>
 
-        {/* Option D (Grant, 2026-12-13): no row of round tabs; arrows under the bracket step
-            round by round, with the round's day and its games, and a dot for each round. */}
-        {/* The bracket and this pager fit the first screen on an iPhone, so the points line
-            rides in the pager and the dots sit inside it (Grant, 2026-12-13: "slightly cut off"). */}
+        {/* The round pager sits with the games it steps through, below the bracket, not under
+            the bracket's title where it read as a control for the bracket (Grant, 2026-12-19).
+            The bracket is bigger and has the first screen to itself. */}
         <RoundPager rounds={ROUNDS} round={round} slots={slots} shown={shown} world={world} pts={pts}
                     onRound={setRound} />
+        <p className="br-hint">
+          {!open
+            ? `Opens once every ${prevRound.title.toLowerCase()} game is final. Then you pick this round.`
+            : stillOpen.length === 0
+                ? 'Winners move on in gold, green where you had them. A cross is a miss.'
+                : round === 'F'
+                  ? 'Pick your national champion. It locks at kickoff.'
+                  : 'Pick the winner of each game. Each one locks at kickoff.'}
+        </p>
 
         <div className="br-games">
           {games.map((s) => (
@@ -249,7 +248,9 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
   const final = played && game.state === 'post'
   const lead = played ? (game.home_score > game.away_score ? game.home_abbr : game.away_score > game.home_score ? game.away_abbr : null) : null
   return (
-    <article className={`grow br-game${pick ? ' is-done' : ''}${locked ? ' is-locked' : ''}`}>
+    // A game being played looks live, as on the Board: the locked look darkened both teams
+    // the moment it kicked off (Grant, 2026-12-19: "doesn't look like the game is live").
+    <article className={`grow br-game${pick ? ' is-done' : ''}${locked ? ' is-locked' : ''}${played ? ' is-playing' : ''}`}>
       {/* The bowl is the headline ("Peach Bowl"), the round and the time under it in the
           Bowls tab's gold box. It said "CFP · Quarterfinals" on every card with the bowl in
           small grey type (Grant, 2026-12-13). */}
@@ -413,7 +414,7 @@ function TeamButton({ abbr, selected, dimmed, mark, disabled, teamOf, onClick, a
   const school = team?.school || t.school || abbr
   return (
     <button
-      className={`tpick${selected ? ' is-picked' : ''}${dimmed ? ' is-other' : ''}${mark ? ` is-${mark}` : ''}${ahead ? ' br-soon' : ''}`}
+      className={`tpick${selected ? ' is-picked' : ''}${dimmed ? ' is-other' : ''}${mark ? ` is-${mark}` : ''}${ahead ? ' br-soon' : ''}${behind ? ' is-loser' : ''}`}
       style={{ '--jb-team': schoolPanel(team, PANEL) }}
       onClick={onClick}
       disabled={disabled}

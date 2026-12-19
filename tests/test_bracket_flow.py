@@ -100,3 +100,15 @@ def test_the_bowls_tab_is_a_ticket():
     ui = read('src', 'components', 'ui.jsx')
     icon = ui[ui.index('export const IconPicks'):ui.index('export const IconBoard')]
     assert 'strokeDasharray="2 2.4"' in icon and 'M5 7h14M5 12h14M5 17h8' not in icon
+
+
+def test_the_pager_sits_with_the_games_and_live_games_stay_lit():
+    # Grant, 2026-12-19: the round pager under the bracket's title read as a control for the
+    # bracket, and a live game's teams looked faded.
+    src = read('src', 'screens', 'Playoff.jsx')
+    hero = src[src.index('className="br-hero"'):src.index('<RoundPager')]
+    assert '<BracketTree' in hero and 'meta.title' not in hero and 'br-hero__sub' not in hero
+    assert src.index('<RoundPager') < src.index('className="br-hint"') < src.index('className="br-games"')
+    assert "played ? ' is-playing' : ''" in src
+    css = read('src', 'app.css')
+    assert '.br-game.is-playing .tpick.is-other { filter: none; }' in css

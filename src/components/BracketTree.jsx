@@ -15,15 +15,16 @@ import { logoSrc } from '../lib/logoSrc.js'
  * that game goes dim there and only there. A game still to play keeps the old look: your
  * pick ringed gold, the line it would travel lit gold.
  *
- * One SVG on a 320-wide box, about one to one on a phone, so 13px text stays 13px.
+ * One SVG on a 320-wide box. Taller since 2026-12-19 (bigger logos, more room between
+ * games) so it fills the first screen now the round pager sits down with the games.
  */
 
 const W = 320
-const H = 346
-const R = 13
+const H = 470
+const R = 15
 // Two teams in a game sit 38 apart: a picked team's gold ring reaches R + 4.5, so two
 // rings side by side still clear each other (Grant, 2026-12-12: Georgia cut Indiana's off).
-const GAP = 38
+const GAP = 50
 const GOLD = '#ffd25e'
 const GREEN = '#3dff8f'
 const RED = '#ff3b30'
@@ -132,17 +133,17 @@ export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2
   QF.forEach((qf, i) => {
     const r1 = bySlot[qf]?.feed_b
     const [a, b] = world.teams[r1] || []
-    const ya = 40 + i * 82
+    const ya = 40 + i * 120
     const yb = ya + GAP
     spot(16, ya, a, r1, { seed: true })
     spot(16, yb, b, r1, { seed: true })
-    const ym = join(r1, 47, ya, yb, 65, a, b)
+    const ym = join(r1, 52, ya, yb, 62, a, b)
     // the quarterfinal: the first-round winner over the team with the bye
     const w = out(r1)
     const bye = world.teams[qf]?.[0]
     spot(80, ym - GAP / 2, w, qf, { from: r1 })
     spot(80, ym + GAP / 2, bye, qf)
-    qfMid.push(join(qf, 95, ym - GAP / 2, ym + GAP / 2, 125, w, bye))
+    qfMid.push(join(qf, 99, ym - GAP / 2, ym + GAP / 2, 122, w, bye))
   })
   const sfMid = ['SFA', 'SFB'].map((sf, k) => {
     const y1 = qfMid[2 * k]
@@ -151,16 +152,16 @@ export default function BracketTree({ slots, world, picks, colorOf = () => '#1c2
     const t2 = out(QF[2 * k + 1])
     spot(140, y1, t1, sf, { from: QF[2 * k] })
     spot(140, y2, t2, sf, { from: QF[2 * k + 1] })
-    return join(sf, 155, y1, y2, 181, t1, t2)
+    return join(sf, 159, y1, y2, 178, t1, t2)
   })
   const f1 = out('SFA')
   const f2 = out('SFB')
   spot(196, sfMid[0], f1, 'F', { from: 'SFA' })
   spot(196, sfMid[1], f2, 'F', { from: 'SFB' })
-  const fy = join('F', 211, sfMid[0], sfMid[1], 228, f1, f2)
+  const fy = join('F', 215, sfMid[0], sfMid[1], 228, f1, f2)
 
   // The football mark only, no CFP lettering (Grant, 2026-12-12), centred in its space.
-  const LOGO_H = 96
+  const LOGO_H = 112
   const LOGO_W = LOGO_H * (57 / 74)
   const LOGO_X = (228 + W) / 2
   return (

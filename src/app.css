@@ -6292,8 +6292,14 @@ button.mu__card:focus-visible {
 /* Option 1's hero with option B's bracket (Grant, 2026-12-12). */
 .br-hero {
   position: relative;
+  /* The first screen is the bracket's, down to the tab bar (Grant, 2026-12-19); the round
+     pager and the games start below it. 179px is the header, the gap above this card and
+     the tab bar, measured at 390 x 844. The bracket centres in whatever is left. */
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--safe-top) - var(--safe-bottom) - 179px);
   margin-top: 4px;
-  padding: 14px 12px 10px;
+  padding: 14px 6px 12px;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(255, 210, 94, 0.35);
@@ -6326,6 +6332,13 @@ button.mu__card:focus-visible {
   line-height: 1.4;
   color: #c9d1dc;
 }
+.br-hint {
+  margin: 10px 4px 0;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #c9d1dc;
+}
 .br-hero__pts {
   margin: 4px 2px 0;
   text-align: center;
@@ -6337,7 +6350,8 @@ button.mu__card:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 12px;
+  margin: auto 0;
+  padding-top: 12px;
 }
 .brt-round {
   font-family: 'Big Shoulders Display', var(--display);
@@ -6504,6 +6518,11 @@ button.mu__card:focus-visible {
   text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
 }
 .br-score.is-behind { color: #8d96a3; text-shadow: none; }
+/* From kickoff both teams stay in full color, your pick and the other side alike; at the
+   final only the loser goes dark. */
+.br-game.is-playing .tpick,
+.br-game.is-playing .tpick.is-other { filter: none; }
+.br-game.is-playing .tpick.is-loser { filter: saturate(0.4) brightness(0.6); }
 .grow__when.is-live {
   background: #2a0b09;
   box-shadow: inset 0 0 0 1px rgba(255, 59, 48, 0.7);
