@@ -7700,3 +7700,11 @@ button.mu__card:focus-visible {
   color: #ff6b6b;
   font: 800 15px/1 var(--ui, Inter, sans-serif);
 }
+
+/* A live Playoff game: the clock and the Matchup button share one row, where the Board
+   stacks the clock over the line (Grant, 2026-12-19). */
+.br-live .jb-game__hd {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}

@@ -51,3 +51,15 @@ def test_standings_rows_carry_no_bracket_note():
     st = (ROOT / "src/screens/Standings.jsx").read_text(encoding="utf-8")
     assert "} bracket`" not in st and "p.bracket" not in st
     assert "overallStandings(score.players, br)" in st  # bracket still in points and record
+
+
+def test_a_live_game_uses_the_boards_live_tile():
+    """Grant, 2026-12-19: the finals' Board look for a game in progress too."""
+    start = PLAYOFF.index("if (played && !final && a && b) {")
+    body = PLAYOFF[start:PLAYOFF.index("\n  }\n", start)]
+    assert 'className="jb-game is-live br-live"' in body and 'className="jb-pill is-live"' in body
+    assert "<ScoreRow" in body and "ranks={SEEDS}" in body and "leader={lead}" in body
+    assert "<Sides " in body and body.index("<ScoreRow") < body.index("<Sides ")
+    css = (ROOT / "src/app.css").read_text(encoding="utf-8")
+    rule = css[css.index(".br-live .jb-game__hd {"):]
+    assert "flex-direction: row" in rule[: rule.index("}")]  # clock and Matchup on one row

@@ -1,0 +1,8 @@
+def test_standings_show_each_players_max():
+    """Grant, 2026-12-19: show their max points where "+20 bracket" sat, top three too."""
+    st = (ROOT / "src/screens/Standings.jsx").read_text(encoding="utf-8")
+    assert "` \u00b7 Max ${p.max}`" in st or "` · Max ${p.max}`" in st
+    assert '<span className="st-pod__max num">Max {p.max}</span>' in st
+    br = (ROOT / "src/lib/bracket.js").read_text(encoding="utf-8")
+    assert "max: (p.max ?? p.points) + (b?.max || 0)," in br
+

@@ -1,0 +1,59 @@
+diff --git a/src/lib/bracket.js b/src/lib/bracket.js
+index 615b505..ab63390 100644
+--- a/src/lib/bracket.js
++++ b/src/lib/bracket.js
+@@ -127,6 +127,9 @@ export function overallStandings(players, bracketRows) {
+         bowl: p.points,
+         bracket: b?.points || 0,
+         points: p.points + (b?.points || 0),
++        // The most they can still finish on: the bowls still reachable plus the bracket
++        // picks still alive (Grant, 2026-12-19, where "+20 bracket" used to sit).
++        max: (p.max ?? p.points) + (b?.max || 0),
+         correct: p.correct + (b?.correct || 0),
+         played: p.played + (b?.decided || 0),
+       }
+diff --git a/src/screens/Standings.jsx b/src/screens/Standings.jsx
+index 0ffe961..2b2dbb3 100644
+--- a/src/screens/Standings.jsx
++++ b/src/screens/Standings.jsx
+@@ -147,6 +147,8 @@ export default function Standings({ me }) {
+                 {record(p)}
+                 <Moved n={moved(p)} />
+               </span>
++              {/* The most they can still finish on, under the record (Grant, 2026-12-19). */}
++              <span className="st-pod__max num">Max {p.max}</span>
+               <div className="st-pod__step num">{p.rank}</div>
+             </div>
+           ))}
+@@ -171,8 +173,9 @@ export default function Standings({ me }) {
+                 </b>
+                 <span className="num">
+                   {/* The record counts Playoff picks and the points include them, so no
+-                      "+20 bracket" note (Grant, 2026-12-19: "we don't need that"). */}
++                      "+20 bracket" note; the max sits there instead (Grant, 2026-12-19). */}
+                   {record(p)}
++                  {` · Max ${p.max}`}
+                   <Moved n={moved(p)} />
+                 </span>
+               </span>
+diff --git a/src/app.css b/src/app.css
+index 2d9e90c..b072ec1 100644
+--- a/src/app.css
++++ b/src/app.css
+@@ -7370,6 +7365,16 @@ button.mu__card:focus-visible {
+   color: #fff;
+ }
+ .st-pod__pts { margin: 2px 0 0; color: #fff; }
++/* The most a top-three player can still finish on, under their record. */
++.st-pod__max {
++  margin: -2px 0 6px;
++  font-family: var(--ui);
++  font-size: 14px;
++  font-weight: 600;
++  color: #9aa5b5;
++  white-space: nowrap;
++}
++
+ .st-pod__rec {
+   display: inline-flex;
+   align-items: center;

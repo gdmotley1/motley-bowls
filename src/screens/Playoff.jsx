@@ -292,6 +292,37 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
       </article>
     )
   }
+  /* A game being played reads as the Board shows one live (Grant, 2026-12-19: "make that
+     the style for the game when it looks live"): the round over a red pill with the clock,
+     each school's lit row and LED score, an arrow at the leader. The Matchup button stays
+     where the Board has the line, because it holds the live win probability. Who picked
+     whom below is unchanged. */
+  if (played && !final && a && b) {
+    return (
+      <article className="jb-game is-live br-live" data-slot={slot.slot}>
+        <h4 className="jb-bowl">{slotTitle(slot)}</h4>
+        <header className="jb-game__hd">
+          <span className="jb-pill is-live">
+            <i />
+            {game.status_detail || 'Live'}
+          </span>
+          <button
+            className="grow__preview"
+            onClick={onPreview}
+            aria-label={`Matchup preview: ${game.away_abbr} at ${game.home_abbr}`}
+          >
+            <span className="grow__shine" aria-hidden="true" />
+            Matchup
+            <b aria-hidden="true">&rsaquo;</b>
+          </button>
+        </header>
+        {['away', 'home'].map((side) => (
+          <ScoreRow key={side} game={game} side={side} teamOf={teamOf} ranks={SEEDS} leader={lead} showScore />
+        ))}
+        <Sides slot={slot} teams={[a, b]} won={world.winner[slot.slot]} entries={entries} me={me} teamOf={teamOf} />
+      </article>
+    )
+  }
   return (
     // A game being played looks live, as on the Board: the locked look darkened both teams
     // the moment it kicked off (Grant, 2026-12-19: "doesn't look like the game is live").
