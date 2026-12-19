@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as api from '../lib/api.js'
 import { friendly } from '../lib/errors.js'
-import { Avatar, Portal, Rank, Sheet, Spinner } from '../components/ui.jsx'
+import { Portal, Rank, Sheet, Spinner } from '../components/ui.jsx'
 import Matchup from '../components/Matchup.jsx'
 import BracketTree from '../components/BracketTree.jsx'
-import Led from '../components/Led.jsx'
 import Mark from '../components/Mark.jsx'
 import { kickoffLabel } from '../lib/format.js'
 import { schoolPanel } from '../lib/schoolField.js'
@@ -12,7 +11,7 @@ import { useTeams } from '../lib/teams.js'
 import { usePlayoffResults } from '../lib/usePlayoffResults.js'
 import { usePlayoffGames } from '../lib/playoffGames.js'
 import { useRanks } from '../lib/useRanks.js'
-import { ROUNDS, TEAMS, bracketStandings, bracketWorld, leftIn, roundOpen, scoreBracket, slotLocked } from '../lib/bracket.js'
+import { ROUNDS, TEAMS, bracketWorld, leftIn, roundOpen, scoreBracket, slotLocked } from '../lib/bracket.js'
 
 /**
  * The Playoff bracket, round by round: option 1 of four (Grant, 2026-12-11, "okay well do 1").
@@ -20,8 +19,8 @@ import { ROUNDS, TEAMS, bracketStandings, bracketWorld, leftIn, roundOpen, score
  * A tab per round, each the same size and centred. Tap the winner of each game and that
  * team moves into the next round. The whole bracket is filled before the first round and
  * locks at its first kickoff; the server enforces that (migration 003), this screen only
- * stops offering the taps. Once locked, a leaderboard sits on top and tapping anyone on it
- * shows their bracket, right and wrong marked.
+ * stops offering the taps. No leaderboard: the Standings tab already has it (Grant,
+ * 2026-12-19), so the tab opens on the bracket and its round pager.
  *
  * Every tap saves, a moment later, so closing the app halfway loses nothing.
  *
@@ -36,10 +35,8 @@ export default function Playoff({ me, onNavigate }) {
   const [data, setData] = useState(() => api.peek('bracket') ?? null)
   const [picks, setPicks] = useState(() => api.peek('bracket')?.mine || {})
   const [round, setRound] = useState('R1')
-  const [viewing, setViewing] = useState(null) // an entry id, once locked
   const [status, setStatus] = useState(null) // 'saving' | 'saved' | error text
   const [error, setError] = useState(null)
-  const [allRows, setAllRows] = useState(false)
   const [champ, setChamp] = useState(null) // the abbr just picked to win it all
   const timer = useRef(null)
   const pending = useRef({}) // picks waiting to be sent
@@ -69,10 +66,6 @@ export default function Playoff({ me, onNavigate }) {
   }, [])
 
   const results = usePlayoffResults(data)
-  const standings = useMemo(
-    () => (data?.locked ? bracketStandings(data.slots, data.entries, results) : null),
-    [data, results],
-  )
 
   // Each tap is one game's pick. Taps close together go up as one save.
   const save = useCallback((slotId, abbr) => {
@@ -104,8 +97,7 @@ export default function Playoff({ me, onNavigate }) {
   if (!data) return <Spinner />
 
   const { slots, locked } = data
-  const whose = locked && viewing && viewing !== me?.id ? data.entries.find((e) => e.id === viewing) : null
-  const shown = whose ? whose.picks || {} : picks
+  const shown = picks
   const marks = locked ? scoreBracket(slots, shown, results).marks : {}
   const games = slots.filter((s) => s.round === round)
   const meta = ROUNDS.find((r) => r.id === round)
@@ -142,62 +134,16 @@ export default function Playoff({ me, onNavigate }) {
       <div className="jb-wall">
         {/* No "Bracket 4/4 picked" strip: the bracket is the star (Grant, 2026-12-13). */}
 
-        {locked && standings && (
-          <section className="jb-panel jb-panel--crowd" aria-label="Bracket leaderboard">
-            <h2 className="jb-title">Bracket leaderboard</h2>
-            {standings.length === 0 && <p className="jb-names">Nobody filled out a bracket.</p>}
-            {standings.filter((p, i) => allRows || i < 5 || p.id === me?.id).map((p) => (
-              <button
-                key={p.id}
-                className={`jb-row br-row${p.rank === 1 && p.points > 0 ? ' is-lead' : ''}${
-                  (whose?.id ?? me?.id) === p.id ? ' is-viewing' : ''
-                }`}
-                style={{ '--jb-team': schoolPanel(teamOf(p.team_id), p.color) }}
-                onClick={() => setViewing(p.id)}
-                aria-label={`See ${p.name}'s bracket`}
-              >
-                <span className="jb-rank num">{p.rank}</span>
-                <Avatar name={p.name} color={p.color} teamId={p.team_id} size={46} />
-                <span className="jb-who">
-                  <b>
-                    {p.name}
-                    {p.id === me?.id && <i className="jb-you">You</i>}
-                  </b>
-                  <span className="num">
-                    {p.correct}-{p.decided - p.correct}
-                  </span>
-                </span>
-                <Led className="jb-pts">{p.points}</Led>
-              </button>
-            ))}
-            {/* The extended family is a long list; the top five and you, unless asked. */}
-            {standings.length > 6 && (
-              // The gold bar (Grant, 2026-12-19, "do ... 1 gold bar"), and it opens the whole
-              // table, so it says standings, not brackets.
-              <button className="br-all" onClick={() => setAllRows((v) => !v)} aria-expanded={allRows}>
-                {allRows ? 'Show the top five' : 'See full standings'}
-                <i className={`br-all__chev${allRows ? ' is-open' : ''}`} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="14" height="14">
-                    <path d={'M5 9l7 7 7-7'} />
-                  </svg>
-                </i>
-              </button>
-            )}
-          </section>
-        )}
-
         {/* Option 1's hero with option B's bracket, the lines your picks travel lit gold,
             running into the Playoff's own logo (Grant, 2026-12-12: "Definitely B"). */}
         <div className="br-hero">
           <p className="br-hero__kick">College Football Playoff</p>
-          <h2>{whose ? `${whose.name}: ${meta.title}` : meta.title}</h2>
+          <h2>{meta.title}</h2>
           <p className="br-hero__sub">
             {!open
               ? `Opens once every ${prevRound.title.toLowerCase()} game is final. Then you pick this round.`
-              : whose
-                ? 'Winners move on in gold, green where they had them. A cross is a miss.'
-                : stillOpen.length === 0
-                  ? `Winners move on in gold, green where you had them. A cross is a miss.${locked ? ' Tap anyone above to see theirs.' : ''}`
+              : stillOpen.length === 0
+                  ? 'Winners move on in gold, green where you had them. A cross is a miss.'
                   : round === 'F'
                     ? 'Pick your national champion. It locks at kickoff.'
                     : 'Pick the winner of each game. Each one locks at kickoff.'}
@@ -227,7 +173,7 @@ export default function Playoff({ me, onNavigate }) {
               world={world}
               open={open}
               mark={marks[s.slot]}
-              locked={slotLocked(s) || !!whose}
+              locked={slotLocked(s)}
               teamOf={teamOf}
               onPick={onPick}
               game={espnGames[s.slot]}
@@ -238,7 +184,7 @@ export default function Playoff({ me, onNavigate }) {
           ))}
         </div>
 
-        {open && !whose && stillOpen.length > 0 && (
+        {open && stillOpen.length > 0 && (
           <div className={`br-foot${left > 0 ? '' : ' is-done'}`} aria-live="polite">
             <span className="br-foot__count num">
               {games.length - stillOpen.length + stillOpen.filter((x) => picks[x.slot]).length}/{games.length}
@@ -266,7 +212,7 @@ export default function Playoff({ me, onNavigate }) {
             ranks={ranks}
             picked={shown[preview]}
             onChoose={
-              slotLocked(slots.find((x) => x.slot === preview)) || !!whose
+              slotLocked(slots.find((x) => x.slot === preview))
                 ? undefined
                 : (_g, abbr) => onPick(slots.find((x) => x.slot === preview), abbr)
             }
@@ -296,6 +242,12 @@ function slotRound(slot) {
 function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPick, game, onPreview, entries, me }) {
   const [a, b] = world.teams[slot.slot]
   const pick = picks[slot.slot]
+  // From kickoff each side shows its score where the pick's check sat (Grant, 2026-12-19):
+  // your pick is still the gold panel, so the check said nothing the panel did not.
+  const played = !!game && game.state !== 'pre' && game.home_score != null
+  const scoreOf = (abbr) => (!played ? null : abbr === game.home_abbr ? game.home_score : game.away_score)
+  const final = played && game.state === 'post'
+  const lead = played ? (game.home_score > game.away_score ? game.home_abbr : game.away_score > game.home_score ? game.away_abbr : null) : null
   return (
     <article className={`grow br-game${pick ? ' is-done' : ''}${locked ? ' is-locked' : ''}`}>
       {/* The bowl is the headline ("Peach Bowl"), the round and the time under it in the
@@ -304,8 +256,14 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
       <h4 className="grow__bowl br-game__title">{slotTitle(slot)}</h4>
       <div className="br-game__head">
         <div className="br-game__meta">
-          <span className="grow__when">
-            {slot.round === 'SF' && !(a && b) ? 'Jan 14 or 15' : kickoffLabel(slot.locks_at || slot.kickoff)}
+          <span className={`grow__when${played && !final ? ' is-live' : ''}`}>
+            {played
+              ? final
+                ? 'Final'
+                : game.status_detail || 'Live'
+              : slot.round === 'SF' && !(a && b)
+                ? 'Jan 14 or 15'
+                : kickoffLabel(slot.locks_at || slot.kickoff)}
           </span>
           <span className="br-game__round">{slotRound(slot)}</span>
         </div>
@@ -334,6 +292,8 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
               selected={pick === abbr}
               dimmed={!!pick && pick !== abbr}
               mark={pick === abbr ? mark : null}
+              score={scoreOf(abbr)}
+              behind={played && lead !== null && lead !== abbr && final}
               disabled={locked}
               teamOf={teamOf}
               onClick={() => onPick(slot, abbr)}
@@ -447,7 +407,7 @@ function Ahead({ feed, slots, world, teamOf }) {
   )
 }
 
-function TeamButton({ abbr, selected, dimmed, mark, disabled, teamOf, onClick, ahead = false }) {
+function TeamButton({ abbr, selected, dimmed, mark, disabled, teamOf, onClick, ahead = false, score = null, behind = false }) {
   const t = TEAMS[abbr] || {}
   const team = teamOf(t.id)
   const school = team?.school || t.school || abbr
@@ -468,7 +428,9 @@ function TeamButton({ abbr, selected, dimmed, mark, disabled, teamOf, onClick, a
         <Rank n={t.seed} />
         <span className="tpick__label">{school}</span>
       </span>
-      {ahead ? (
+      {score != null ? (
+        <span className={`br-score num${behind ? ' is-behind' : ''}`}>{score}</span>
+      ) : ahead ? (
         <span className="br-soon__tag">{ahead === true ? 'Soon' : `Starts ${ahead}`}</span>
       ) : selected ? (
         // The empty circle fills in: gold with a dark check, then green or red once the

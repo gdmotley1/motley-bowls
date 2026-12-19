@@ -40,18 +40,56 @@ def test_every_played_game_shows_who_took_each_side():
     assert "br-side__school" not in sides and "br-side__hd" not in sides
     assert sides.index('br-side__names') < sides.index('br-side__score')
     css = read('src', 'app.css')
-    block = css[css.index('.br-sides {'):css.index('.br-all {')]
+    block = css[css.index('.br-sides {'):css.index('.br-side__who.is-none')]
     sizes = [int(x) for x in re.findall(r'font-size: (\d+)px', block)]
     assert sizes and min(sizes) >= 13
     assert 'line-through' in block and 'grid-template-columns: 1fr 1fr' in block
 
 
-def test_the_leaderboard_opens_with_a_gold_see_full_standings_bar():
-    # Grant, 2026-12-19: option 1's gold bar, worded "see full standings" because it opens
-    # the table, not anyone's bracket.
+def test_the_playoff_tab_has_no_leaderboard():
+    # Grant, 2026-12-19: "Just remove the leaderboard. It's redundant of the standings tab."
+    # The tab opens on the bracket and its round pager.
     src = read('src', 'screens', 'Playoff.jsx')
-    assert 'className="br-all"' in src and "'See full standings'" in src
-    assert 'See all ${standings.length}' not in src and 'className="jb-more"' not in src
+    assert 'Bracket leaderboard' not in src and 'bracketStandings' not in src
+    assert 'br-all' not in src and 'setViewing' not in src
+    assert src.index('className="br-hero"') < src.index('<RoundPager')
     css = read('src', 'app.css')
-    bar = css[css.index('.br-all {'):css.index('.br-all__chev {')]
-    assert 'width: 100%' in bar and '#ffd25e' in bar
+    assert '.br-all {' not in css and '.br-row.is-viewing' not in css
+
+def test_a_game_in_progress_keeps_its_line_and_shows_live_win_odds():
+    # Grant, 2026-12-19: the Matchup sheet for Indiana at BYU showed no win probability or
+    # spread. ESPN drops both at kickoff; the summary keeps the closing line (pickcenter) and
+    # a live probability (winprobability). Fixture: ESPN's summary, 3rd quarter, BYU 28-14.
+    import json
+    import subprocess
+    js = ("import {readFileSync} from 'node:fs';"
+          "import {normalise} from './src/lib/matchup.js';"
+          "const d=JSON.parse(readFileSync('tests/fixtures/summary_live_iu_byu.json','utf8'));"
+          "console.log(JSON.stringify(normalise(d,'252','84')))")
+    out = subprocess.run(['node', '--input-type=module', '-e', js], cwd=ROOT,
+                         capture_output=True, text=True, check=True).stdout
+    r = json.loads(out)
+    assert r['live'] is True and round(r['winProb']['home'], 1) == 88.8
+    assert r['line'] == {'favorite_id': '252', 'spread_line': 1.5, 'over_under': 43.5}
+    mu = read('src', 'components', 'Matchup.jsx')
+    assert 'api.spreadLabel(lined)' in mu and "'Live win probability'" in mu
+
+
+def test_playoff_cards_show_the_score_from_kickoff():
+    # Grant, 2026-12-19: "show the live score instead of just the check mark".
+    src = read('src', 'screens', 'Playoff.jsx')
+    assert 'score={scoreOf(abbr)}' in src and 'className={`br-score num' in src
+    games = read('src', 'lib', 'playoffGames.js')
+    assert 'home_score: score(home)' in games and 'setTick' in games  # refreshes while live
+
+
+def test_the_app_opens_on_standings_with_no_jump():
+    # Grant, 2026-12-19: a fresh open "shows something and then flashes back to the board".
+    app = read('src', 'App.jsx')
+    assert "useState('standings')" in app and "setTab('board')" not in app
+    assert "classList.add('is-leaving')" in app and 'is-opening' in app
+    css = read('src', 'app.css')
+    assert '.splash.is-leaving {' in css and '@keyframes open-tabbar' in css
+    # transform only on the way in: an opacity animation from 0 strands in a background tab
+    hdr = css[css.index('@keyframes open-hdr'):css.index('@keyframes open-tabbar')]
+    assert 'opacity' not in hdr

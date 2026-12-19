@@ -638,7 +638,7 @@ def test_board_and_playoff_polish_from_the_2026_12_13_sweep():
     assert 'className="jb-mine"' in board
     # the playoff card headline is the bowl, with the time in the Bowls tab's gold box
     assert "slotTitle(slot)" in playoff and "CFP · {ROUNDS" not in playoff
-    assert 'className="grow__when"' in playoff
+    assert 'className={`grow__when' in playoff  # red while live since 2026-12-19
 
 
 def test_series_is_a_tug_of_war_and_the_profile_is_a_trading_card():

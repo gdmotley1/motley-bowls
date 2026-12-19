@@ -68,7 +68,24 @@ export default function Matchup({ game, ranks, picked, onChoose }) {
     }
   }, [game.game_id, game.home_id, game.away_id])
 
-  const total = api.totalLabel(game)
+  // A game that has kicked off has no odds on the scoreboard any more; take the closing
+  // line from ESPN's summary instead, so Spread and O/U never go blank mid-game.
+  const line = data?.line
+  const lined =
+    line && game.spread_line == null && game.over_under == null
+      ? {
+          ...game,
+          favorite_abbr:
+            line.favorite_id === String(game.home_id)
+              ? game.home_abbr
+              : line.favorite_id === String(game.away_id)
+                ? game.away_abbr
+                : game.favorite_abbr,
+          spread_line: line.spread_line,
+          over_under: line.over_under,
+        }
+      : game
+  const total = api.totalLabel(lined)
 
   return (
     <div className="mu jb">
@@ -91,7 +108,7 @@ export default function Matchup({ game, ranks, picked, onChoose }) {
         {/* Win probability first, above the TV, spread and O/U tiles (Grant, 2026-12-12). */}
         {data && (
         <section className="mu__sec">
-          <h4 className="mu__h">ESPN win probability</h4>
+          <h4 className="mu__h">{data.live ? 'Live win probability' : 'ESPN win probability'}</h4>
           {data.winProb ? (
             <>
               <div className="mu__odds">
@@ -136,7 +153,7 @@ export default function Matchup({ game, ranks, picked, onChoose }) {
           </div>
           <div className="mu__stat">
             <span className="mu__statk">Spread</span>
-            <b className="mu__statv num">{api.spreadLabel(game)}</b>
+            <b className="mu__statv num">{api.spreadLabel(lined)}</b>
           </div>
           <div className="mu__stat">
             <span className="mu__statk">O/U</span>

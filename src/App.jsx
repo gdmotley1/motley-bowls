@@ -30,9 +30,13 @@ const TABS = [
 
 export default function App() {
   const [me, setMe] = useState(undefined) // undefined = still checking
-  // Before the first bowl there is nothing on the Board, so a new phone lands on the
-  // card. Once games are under way, the Board is where the action is.
-  const [tab, setTab] = useState('picks')
+  // The app opens on Standings, every time (Grant, 2026-12-19). It used to start on the
+  // Bowls card and jump to the Board once the card loaded, which flashed one screen and
+  // then another on every fresh open.
+  const [tab, setTab] = useState('standings')
+  // The first moments after the splash: the header drops in, the tab bar rises, the page
+  // lifts. Only on open, never on a tab switch.
+  const [opening, setOpening] = useState(true)
   const [menu, setMenu] = useState(false)
   const [picker, setPicker] = useState(false)
   const [welcome, setWelcome] = useState(false)
@@ -47,19 +51,27 @@ export default function App() {
     api.whoami().then((p) => setMe(p ?? null))
   }, [])
 
+  // The splash steps back rather than vanishing, with the app already drawn beneath it.
+  // Removed on a timer, not on transitionend, so a tab opened in the background (where
+  // transitions pause) still loses it.
   useEffect(() => {
-    if (me !== undefined) document.getElementById('splash')?.remove()
+    if (me === undefined) return undefined
+    const el = document.getElementById('splash')
+    el?.classList.add('is-leaving')
+    const gone = setTimeout(() => el?.remove(), 520)
+    const settled = setTimeout(() => setOpening(false), 1100)
+    return () => {
+      clearTimeout(gone)
+      clearTimeout(settled)
+    }
   }, [me])
 
-  /* The header's game count, and where to land: the Board once anything has kicked off. */
+  /* The header's game count. Where to land is no longer decided here: always Standings. */
   useEffect(() => {
     if (!me) return
     api
       .getSlate()
-      .then((rows) => {
-        setCardSize(rows.length)
-        if (rows.some((g) => g.locked) && rows.every((g) => g.my_pick || g.locked)) setTab('board')
-      })
+      .then((rows) => setCardSize(rows.length))
       .catch(() => {})
   }, [me])
 
@@ -109,7 +121,7 @@ export default function App() {
     await api.signOut()
     setMenu(false)
     setMe(null)
-    setTab('picks')
+    setTab('standings')
   }, [])
 
   if (me === undefined) return null
@@ -122,7 +134,7 @@ export default function App() {
   if (me === null) return <SignIn onSignedIn={setMe} />
 
   return (
-    <div className="app" data-skin="jumbo">
+    <div className={`app${opening ? ' is-opening' : ''}`} data-skin="jumbo">
       <header className="apphdr">
         <div>
           <span className="apphdr__title">Motley/Posada</span>
@@ -141,9 +153,13 @@ export default function App() {
       <main className="app__body">
         <motion.div
           key={tab}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          initial={opening ? { opacity: 0, y: 28, scale: 0.985 } : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={
+            opening
+              ? { duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }
+              : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
+          }
           className="app__page"
         >
           {tab === 'picks' && <Picks me={me} weekId={0} onNavigate={setTab} />}

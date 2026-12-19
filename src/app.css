@@ -410,6 +410,32 @@
   background: var(--page, #07080b);
 }
 
+/* The splash steps back as the app comes up beneath it (Grant, 2026-12-19: "a smooth
+   open"). A transition, removed by a timer in App, so a background tab cannot strand it. */
+.splash.is-leaving {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The open: the header drops in from the top and the tab bar rises from the bottom, both
+   by transform only, so nothing is left half-drawn if the tab is backgrounded. */
+.app.is-opening .apphdr {
+  animation: open-hdr 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+.app.is-opening .tabbar {
+  animation: open-tabbar 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+@keyframes open-hdr {
+  from { transform: translateY(-110%); }
+  to { transform: translateY(0); }
+}
+@keyframes open-tabbar {
+  from { transform: translateX(-50%) translateY(110%); }
+  to { transform: translateX(-50%) translateY(0); }
+}
+
 .splash__stage {
   position: relative;
   width: 240px;
@@ -6490,6 +6516,26 @@ button.mu__card:focus-visible {
 .br-mark--wrong { background: #8a1b22; color: #fff; }
 .tpick.is-wrong .tpick__label { text-decoration: line-through; }
 
+/* A Playoff game's score, where the pick's check sat, from kickoff on (Grant, 2026-12-19). */
+.br-score {
+  margin-left: auto;
+  flex: none;
+  min-width: 34px;
+  text-align: right;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+.br-score.is-behind { color: #8d96a3; text-shadow: none; }
+.grow__when.is-live {
+  background: #2a0b09;
+  box-shadow: inset 0 0 0 1px rgba(255, 59, 48, 0.7);
+  color: #ff6b62;
+}
+
 /* Who took whom on a Playoff game, team sections (Grant, 2026-12-19, "do B"): a tall panel
    per team in its school color, the logo a watermark, the count huge. The winner glows
    green, the loser goes grey with the names crossed out. */
@@ -6573,43 +6619,6 @@ button.mu__card:focus-visible {
 }
 .br-side__who.is-none { color: #aab3bf; text-decoration: none; }
 
-/* See full standings: a full-width gold bar under the leaderboard (Grant, 2026-12-19). */
-.br-all {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  height: 54px;
-  margin-top: 4px;
-  border: 2px solid #ffd25e;
-  border-radius: 10px;
-  background: linear-gradient(180deg, rgba(255, 210, 94, 0.18), rgba(255, 210, 94, 0.04));
-  box-shadow: 0 0 18px rgba(255, 196, 64, 0.35), inset 0 0 12px rgba(255, 210, 94, 0.15);
-  color: #ffd25e;
-  font-family: 'Big Shoulders Display', var(--display);
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.br-all__chev {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #ffd25e;
-  transition: transform 0.15s;
-}
-.br-all__chev.is-open { transform: rotate(180deg); }
-.br-all__chev path {
-  fill: none;
-  stroke: #111;
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 /* The playoff pick: the empty .tpick__slot circle, filled. Same 26px spot, so nothing moves. */
 .br-dot {
@@ -6684,18 +6693,6 @@ button.mu__card:focus-visible {
   color: #9aa4b2;
 }
 
-/* Leaderboard rows are buttons here: tap one to see that bracket. */
-button.jb-row.br-row {
-  width: 100%;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.br-row.is-viewing {
-  box-shadow: inset 0 0 0 2px #ffd65a;
-}
 
 /* Standings as a list: the Board's leaderboard rows, a touch taller, you outlined. */
 .st-list { margin-top: 10px; }

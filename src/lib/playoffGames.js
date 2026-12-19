@@ -51,11 +51,23 @@ export function toGame(ev, a, b) {
     // For the sign over the cards: ESPN's note names the round and the bowl it is played in.
     bowl: comp.notes?.[0]?.headline || 'College Football Playoff',
     venue: comp.venue?.fullName || null,
+    // The score, for the game cards (Grant, 2026-12-19: "show the live score instead of
+    // just the check mark"). Null until kickoff.
+    state: comp.status?.type?.state || ev.status?.type?.state || 'pre',
+    status_detail: comp.status?.type?.shortDetail || ev.status?.type?.shortDetail || null,
+    home_score: score(home),
+    away_score: score(away),
   }
 }
 
+const score = (c) => (c?.score == null || c.score === '' ? null : Number(c.score))
+
+// How often to look again while a Playoff game is being played.
+const LIVE_MS = 30000
+
 export function usePlayoffGames(slots, world) {
   const [games, setGames] = useState({})
+  const [tick, setTick] = useState(0)
   const want = (slots || []).filter((s) => {
     const [a, b] = world?.teams[s.slot] || []
     return a && b && s.kickoff
@@ -65,10 +77,11 @@ export function usePlayoffGames(slots, world) {
   useEffect(() => {
     if (!key) return undefined
     let alive = true
+    let timer
     const days = [...new Set(want.map((s) => etDate(s.kickoff)))]
     Promise.all(
       days.map((d) =>
-        fetch(`${SCOREBOARD}?groups=80&dates=${d}`)
+        fetch(`${SCOREBOARD}?groups=80&dates=${d}`, { cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : { events: [] }))
           .catch(() => ({ events: [] })),
       ),
@@ -85,14 +98,23 @@ export function usePlayoffGames(slots, world) {
           }
         }
       }
-      if (alive) setGames(out)
+      if (!alive) return
+      setGames(out)
+      // Keep the scores live: look again while any game is on, or has kicked off and is
+      // not final yet (ESPN can lag a minute flipping a game to "in").
+      const now = Date.now()
+      const on = Object.values(out).some(
+        (g) => g.state === 'in' || (g.state === 'pre' && Date.parse(g.kickoff) <= now),
+      )
+      if (on) timer = setTimeout(() => setTick((t) => t + 1), LIVE_MS)
     })
     return () => {
       alive = false
+      clearTimeout(timer)
     }
     // `key` stands for slots and world: it changes exactly when a slot's teams do.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key])
+  }, [key, tick])
 
   return games
 }

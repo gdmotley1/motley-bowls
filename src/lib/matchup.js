@@ -165,10 +165,41 @@ export function normalise(d, homeId, awayId) {
     const n = Number(t?.gameProjection)
     if (t?.id && Number.isFinite(n)) proj[String(t.id)] = n
   }
-  const winProb =
+  let winProb =
     proj[String(homeId)] != null && proj[String(awayId)] != null
       ? { home: proj[String(homeId)], away: proj[String(awayId)] }
       : null
+  // ESPN drops the pregame projection at kickoff and keeps a live one instead, play by
+  // play, as the home side's share (0 to 1). Use its latest so a game in progress still
+  // shows a number (Grant, 2026-12-19: Indiana at BYU showed none). Home is ESPN's home,
+  // which is the header's home competitor; check it is ours before trusting the side.
+  let live = false
+  const plays = d.winprobability || []
+  const lastPlay = plays[plays.length - 1]
+  const comps = d.header?.competitions?.[0]?.competitors || []
+  const espnHome = comps.find((c) => c.homeAway === 'home')?.team?.id
+  if (!winProb && lastPlay && Number.isFinite(Number(lastPlay.homeWinPercentage))) {
+    const h = Number(lastPlay.homeWinPercentage) * 100
+    const home = String(espnHome) === String(homeId) ? h : 100 - h
+    winProb = { home, away: 100 - home }
+    live = true
+  }
+
+  // The line: the scoreboard drops its odds block at kickoff, but the summary's pickcenter
+  // keeps the closing number. Favorite by ESPN's own flag, as the sync job reads it.
+  const pc = (d.pickcenter || [])[0]
+  let line = null
+  if (pc) {
+    const homeFav = pc.homeTeamOdds?.favorite
+    const awayFav = pc.awayTeamOdds?.favorite
+    const favId = homeFav ? espnHome : awayFav ? comps.find((c) => c.homeAway === 'away')?.team?.id : null
+    const n = Math.abs(Number(pc.spread))
+    line = {
+      favorite_id: favId ? String(favId) : null,
+      spread_line: favId && Number.isFinite(n) ? n : null,
+      over_under: Number.isFinite(Number(pc.overUnder)) ? Number(pc.overUnder) : null,
+    }
+  }
 
   const competitors = d.header?.competitions?.[0]?.competitors || []
   const records = sides(competitors, homeId, awayId, (c) => {
@@ -187,6 +218,8 @@ export function normalise(d, homeId, awayId) {
 
   return {
     winProb,
+    live,
+    line,
     records,
     /* ESPN's own preview line for THIS game. Often absent, and the smaller the game the
        likelier that is, so the section hides itself rather than reserving space.
