@@ -84,3 +84,26 @@ Both are in SQL, migration 005. A Playoff game nobody picked by kickoff gets its
 migration 009 on pg_cron job `bowl-bracket-autopick-at-kickoff`; games still to play stay
 open. Indiana at BYU kicked off before 009 existed, so its five missing picks were filled
 with Indiana by hand that night. Picking the title game still pops the National champions celebration.
+
+## The Playoff tab's look, as Grant picked it on 2026-12-18 and 19
+
+**Bracket lines (option 1A):** once a game is final its winner moves on along a gold line,
+green where you had them; your pick wears a green check or red cross; the team that lost
+dims only in that game. Each lit path is one rounded line drawn over the grey ones.
+
+**Who took whom (option B, then "Build 1"):** under every game from kickoff, a tall panel
+per team in its school color, the logo a faded watermark, the count huge in the top
+corner, the names in big lettering with no school name above them, and one plain line at
+the foot: "+N each" in green or "No points" in grey. No pill, no dot before the plus.
+
+**See full standings:** the leaderboard's See all button is a full-width gold bar with
+those words, because it opens the table, not anyone's bracket.
+
+**Why:** chosen off option boards at phone size. He turned down every reshaping of the
+bracket lines on 2026-12-19 (logo to logo, flowing curves, a rigid broadcast bracket):
+"just leave it as is. It's fine." Do not reopen the bracket's geometry unasked.
+
+**How to apply:** `BracketTree.jsx`, `Sides` and the `br-all` bar in `Playoff.jsx`;
+`tests/test_bracket_flow.py` holds all three. Mock options by dropping markup into the
+demo page (`?demo=1&at=2027-01-10`) at 390 wide, not in a standalone page: the real fonts
+and colors are what he judges.
