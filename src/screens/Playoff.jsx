@@ -172,8 +172,15 @@ export default function Playoff({ me, onNavigate }) {
             ))}
             {/* The extended family is a long list; the top five and you, unless asked. */}
             {standings.length > 6 && (
-              <button className="jb-more" onClick={() => setAllRows((v) => !v)}>
-                {allRows ? 'Show the top five' : `See all ${standings.length}`}
+              // The gold bar (Grant, 2026-12-19, "do ... 1 gold bar"), and it opens the whole
+              // table, so it says standings, not brackets.
+              <button className="br-all" onClick={() => setAllRows((v) => !v)} aria-expanded={allRows}>
+                {allRows ? 'Show the top five' : 'See full standings'}
+                <i className={`br-all__chev${allRows ? ' is-open' : ''}`} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14">
+                    <path d={'M5 9l7 7 7-7'} />
+                  </svg>
+                </i>
               </button>
             )}
           </section>
@@ -354,10 +361,12 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
 }
 
 /**
- * Who took whom, option 5 (Grant, 2026-12-18, "1A with 5"): a column per team of everyone
- * who picked it. Once final, the winning side lights green with the points each earned and
- * the losing side is crossed out. Shown from kickoff, when the server first sends anyone's
- * pick on the game (bowl_get_bracket), never before.
+ * Who took whom, team sections (Grant, 2026-12-19, "do B"): each team a tall panel in its
+ * school's color with its logo as a watermark, the count huge, everyone who took it in big
+ * lettering. Once final the winner's panel glows green under a plain "+20 each" line and
+ * the loser's goes grey, names crossed out, under "No points". No pill and no dot before
+ * the plus (his two notes on the mockup). Shown from kickoff, when the server first sends
+ * anyone's pick on the game (bowl_get_bracket), never before.
  */
 function Sides({ slot, teams, won, entries, me, teamOf }) {
   const took = (abbr) =>
@@ -370,20 +379,21 @@ function Sides({ slot, teams, won, entries, me, teamOf }) {
       {teams.map((abbr) => {
         const names = took(abbr)
         const t = TEAMS[abbr] || {}
-        const school = teamOf(t.id)?.school || t.school || abbr
+        const team = teamOf(t.id)
+        const school = team?.school || t.school || abbr
         const state = !won ? '' : won === abbr ? ' is-right' : ' is-wrong'
         return (
-          <div key={abbr} className={`br-side${state}`}>
-            <h5 className="br-side__hd">
-              <Mark id={t.id} abbr={abbr} size={24} />
+          <div key={abbr} className={`br-side${state}`} style={{ '--br-side': schoolPanel(team, PANEL) }}>
+            <Mark id={t.id} abbr={abbr} size={110} className="br-side__wm" />
+            <div className="br-side__hd">
               <span className="br-side__school">{school}</span>
-              <b className="num">{names.length}</b>
-            </h5>
+              <b className="br-side__count num">{names.length}</b>
+            </div>
+            {won && <p className="br-side__score">{won === abbr ? `+${slot.points} each` : 'No points'}</p>}
             {names.length === 0 && <p className="br-side__who is-none">Nobody</p>}
             {names.map((n) => (
               <p key={n} className={`br-side__who${n === me?.name ? ' is-me' : ''}`}>
-                <span>{n}</span>
-                {won === abbr && <b className="num">+{slot.points}</b>}
+                {n}
               </p>
             ))}
           </div>
