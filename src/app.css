@@ -6078,6 +6078,102 @@ button.mu__card:focus-visible {
 }
 .jb-bowl { margin: 0 0 8px; }
 
+/* A finished bowl's banner, painted in the winner's colors: the bowl, who won and the
+   score, and FINAL (Grant, 2026-12-18, option 4). It runs edge to edge across the top of
+   the tile. --jb-team is schoolPanel's, already dark enough for white type. */
+.jb-banner {
+  display: grid;
+  gap: 4px;
+  margin: -10px -10px 8px;
+  padding: 9px 12px 11px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, var(--jb-team), color-mix(in srgb, var(--jb-team) 55%, #000));
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.jb-banner__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.jb-banner__bowl {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 18px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* One size on every tile. Measured over all 139 schools on a 375px iPhone: the widest,
+   "Georgia College wins 100–99", is 313px of the 319px there is. */
+.jb-banner__win {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 28px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.jb-banner__final {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 18px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* The spread, moved off the top of a final, and UPSET when the underdog won. */
+.jb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #1c222b;
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jb-dim, #aab3bf);
+}
+
+.jb-upset {
+  margin-left: auto;
+  padding: 2px 9px;
+  border-radius: 3px;
+  background: var(--jb-red, #ff3b30);
+  box-shadow: 0 0 14px rgba(255, 59, 48, 0.55);
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
 .jb-names {
   margin: 0 2px;
   font-size: 15px;

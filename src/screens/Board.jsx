@@ -242,6 +242,13 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
     )
   }
 
+  const crowd = (
+    <Crowd game={game} picks={picks} roster={roster} me={me} started={started} done={done} leader={leader}
+           teamOf={teamOf} />
+  )
+
+  if (done) return <FinalTile game={game} team={team} teamOf={teamOf} crowd={crowd} />
+
   return (
     <article className={`jb-game is-${state}`} data-game={game.game_id}>
       <h4 className="jb-bowl">{bowlName(game)}</h4>
@@ -263,9 +270,50 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
       </header>
       {team('away')}
       {team('home')}
+      {crowd}
+    </article>
+  )
+}
 
-      <Crowd game={game} picks={picks} roster={roster} me={me} started={started} done={done} leader={leader}
-             teamOf={teamOf} />
+/**
+ * A finished bowl: the top of the tile is a banner in the winner's colors, with the bowl,
+ * who won and the score, and FINAL. Option 4 off a board of five (Grant, 2026-12-18: "4
+ * easily"). FINAL shares the bowl's row so the winner gets the full width at one size on
+ * every tile: beside a FINAL chip, "Bowling Green wins 38–35" had to shrink to 20px. It
+ * replaced three stacked rows, the bowl, a FINAL chip alone on a line and the
+ * spread, that left the whole corner over the scores empty. The spread moves to a footer
+ * under the picks, beside an UPSET tag when the underdog won.
+ */
+function FinalTile({ game, team, teamOf, crowd }) {
+  const side = game.winner_abbr === game.away_abbr ? 'away' : 'home'
+  const other = side === 'away' ? 'home' : 'away'
+  const t = teamOf(game[`${side}_id`])
+  const name = t?.school || game[`${side}_school`] || game.winner_abbr
+  const ws = game[`${side}_score`]
+  const ls = game[`${other}_score`]
+  const win = ws != null && ls != null ? `${name} wins ${ws}–${ls}` : `${name} wins`
+  const upset = !!game.favorite_abbr && game.winner_abbr !== game.favorite_abbr
+  const spread = game.spread_line == null ? null : api.spreadLabel(game)
+  const total = api.totalLabel(game)
+  const line = [spread, total].filter(Boolean).join(' · ')
+  return (
+    <article className="jb-game is-final" data-game={game.game_id}>
+      <header className="jb-banner" style={{ '--jb-team': schoolPanel(t, '#2a2f37') }}>
+        <div className="jb-banner__top">
+          <h4 className="jb-banner__bowl">{bowlName(game)}</h4>
+          <span className="jb-banner__final">Final</span>
+        </div>
+        <b className="jb-banner__win">{win}</b>
+      </header>
+      {team('away')}
+      {team('home')}
+      {crowd}
+      {(line || upset) && (
+        <footer className="jb-foot">
+          <span className="num">{line}</span>
+          {upset && <span className="jb-upset">Upset</span>}
+        </footer>
+      )}
     </article>
   )
 }
