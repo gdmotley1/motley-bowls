@@ -122,6 +122,21 @@ def test_late_joiners_get_the_auto_pick_too():
     assert "cron." not in sql  # 006's job calls the function by name; nothing to reschedule
 
 
+def test_missed_playoff_games_get_the_favorite_at_kickoff_only():
+    # Grant, 2026-12-18: "everyone else gets the favorite ... same as the bowl picks", while
+    # every game that has not kicked off stays open to pick.
+    sql = read("migrations", "009_bracket_autopick.sql")
+    body = re.search(r"create or replace function bowl_apply_bracket_auto_picks\(\).*?\$\$;", sql, re.S).group(0)
+    assert "coalesce(g.favorite_abbr, g.home_abbr)" in body
+    assert "st.o_locks_at <= now()" in body                       # kicked off, nothing earlier
+    assert "st.o_a is not null and st.o_b is not null" in body   # both teams known
+    assert "d.pick in (d.o_a, d.o_b)" in body                    # never a team not in the game
+    assert "on conflict (entry_id, slot) do nothing" in body     # never overwrites a real pick
+    assert "revoke all on function bowl_apply_bracket_auto_picks() from public, anon, authenticated" in sql
+    assert "cron.schedule('bowl-bracket-autopick-at-kickoff'" in sql
+    assert "cron.schedule('bowl-autopick-at-kickoff'" not in sql and "cron.unschedule" not in sql
+
+
 def test_admin_rpcs_check_is_admin():
     f = functions()
     for name in ("bowl_delete_entry", "bowl_reset_pin"):

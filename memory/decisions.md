@@ -42,7 +42,7 @@ pg_cron every five minutes as job `bowl-autopick-at-kickoff` (never touch the fa
 `autopick-at-kickoff`). Since 2026-12-16 (migration 007) it fills every entry, whenever
 it joined: Nicole joined an hour into the first bowl, got nothing on it, and the standings
 had her 1-0 against everyone else's two games. Grant: "update it so she will". The app marks these picks "auto".
-The Playoff bracket has no auto-picks (fixed points a round, nothing to rank).
+The Playoff bracket gets the favorite too since 2026-12-18 (migration 009, below).
 
 ## Same Supabase project as Motley Pick'em, everything prefixed bowl_
 
@@ -79,5 +79,8 @@ can pick at once, but for the playoffs ... everyone picks each round", and the n
 opens "once the first round is over". A round opens when every game of the round before is
 final (the phone decides that, from ESPN); every pick is between the two real teams and
 locks at its own game's kickoff, hidden from everyone else until then, like a bowl pick.
-Both are in SQL, migration 005. Picks a player skips score nothing: there is no auto-pick
-on the bracket. Picking the title game still pops the National champions celebration.
+Both are in SQL, migration 005. A Playoff game nobody picked by kickoff gets its favorite
+(Grant, 2026-12-18: "same as the bowl picks"), from `bowl_apply_bracket_auto_picks()` in
+migration 009 on pg_cron job `bowl-bracket-autopick-at-kickoff`; games still to play stay
+open. Indiana at BYU kicked off before 009 existed, so its five missing picks were filled
+with Indiana by hand that night. Picking the title game still pops the National champions celebration.
