@@ -30,10 +30,9 @@ const TABS = [
 
 export default function App() {
   const [me, setMe] = useState(undefined) // undefined = still checking
-  // The app opens on Standings, every time (Grant, 2026-12-19). It used to start on the
-  // Bowls card and jump to the Board once the card loaded, which flashed one screen and
-  // then another on every fresh open.
-  const [tab, setTab] = useState('standings')
+  // Before the first bowl there is nothing on the Board, so a new phone lands on the
+  // card. Once games are under way, the Board is where the action is.
+  const [tab, setTab] = useState('picks')
   const [menu, setMenu] = useState(false)
   const [picker, setPicker] = useState(false)
   const [welcome, setWelcome] = useState(false)
@@ -48,17 +47,19 @@ export default function App() {
     api.whoami().then((p) => setMe(p ?? null))
   }, [])
 
-  // No opening animation: Grant tried one on 2026-12-19 and said it looked bad.
   useEffect(() => {
     if (me !== undefined) document.getElementById('splash')?.remove()
   }, [me])
 
-  /* The header's game count. Where to land is no longer decided here: always Standings. */
+  /* The header's game count, and where to land: the Board once anything has kicked off. */
   useEffect(() => {
     if (!me) return
     api
       .getSlate()
-      .then((rows) => setCardSize(rows.length))
+      .then((rows) => {
+        setCardSize(rows.length)
+        if (rows.some((g) => g.locked) && rows.every((g) => g.my_pick || g.locked)) setTab('board')
+      })
       .catch(() => {})
   }, [me])
 
@@ -108,7 +109,7 @@ export default function App() {
     await api.signOut()
     setMenu(false)
     setMe(null)
-    setTab('standings')
+    setTab('picks')
   }, [])
 
   if (me === undefined) return null
