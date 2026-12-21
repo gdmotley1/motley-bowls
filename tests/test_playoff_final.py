@@ -63,3 +63,18 @@ def test_a_live_game_uses_the_boards_live_tile():
     css = (ROOT / "src/app.css").read_text(encoding="utf-8")
     rule = css[css.index(".br-live .jb-game__hd {"):]
     assert "flex-direction: row" in rule[: rule.index("}")]  # clock and Matchup on one row
+
+
+def test_the_matchup_sheet_button_says_preview_everywhere():
+    """Grant, 2026-12-19, off four wordings: "Preview". "Matchup" read like a label for the
+    game, not a button with something behind it. Every pill that opens the sheet says it."""
+    import re
+
+    def read(*p):
+        return ROOT.joinpath(*p).read_text(encoding='utf-8')
+
+    for f in (('src', 'screens', 'Picks.jsx'), ('src', 'screens', 'Playoff.jsx')):
+        src = read(*f)
+        labels = re.findall(r'<span className="grow__shine" aria-hidden="true" />\s*(\w+)', src)
+        assert labels and set(labels) == {'Preview'}, (f, labels)
+    assert 'Tap Matchup' not in read('src', 'components', 'Coach.jsx')

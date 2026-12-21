@@ -534,7 +534,7 @@ def test_spotlight_walkthrough_runs_once_per_tab_and_always_has_a_way_out():
     # opens; "how do you close out of it?" Every step has Skip (Close on the last), steps
     # move on by doing the thing or tapping anywhere, and no fat Next button.
     c = read("src", "components", "Coach.jsx")
-    assert ".grow__preview" in c and "Tap Matchup" in c  # Grant: show the Matchup button too
+    assert ".grow__preview" in c and "Tap Preview" in c  # Grant: show the Preview button too
     for tab in ("picks:", "board:", "standings:", "playoff:"):
         assert tab in c
     assert "coach__skip" in c and "'Close' : 'Skip'" in c

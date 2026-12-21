@@ -313,7 +313,7 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
             aria-label={`Matchup preview: ${game.away_abbr} at ${game.home_abbr}`}
           >
             <span className="grow__shine" aria-hidden="true" />
-            Matchup
+            Preview
             <b aria-hidden="true">&rsaquo;</b>
           </button>
         </header>
@@ -353,7 +353,7 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
             aria-label={`Matchup preview: ${game.away_abbr} at ${game.home_abbr}`}
           >
             <span className="grow__shine" aria-hidden="true" />
-            Matchup
+            Preview
             <b aria-hidden="true">&rsaquo;</b>
           </button>
         )}

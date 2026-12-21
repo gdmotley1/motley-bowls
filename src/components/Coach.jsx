@@ -29,7 +29,7 @@ const TOURS = {
     {
       // Points at the pill but does not open it: a sheet mid-tour would cover the next step.
       target: '.grow:not(.is-locked) .grow__preview',
-      title: 'Not sure? Tap Matchup',
+      title: 'Not sure? Tap Preview',
       body: 'Every bowl has one. It shows the win odds, the spread, the all-time series, each team’s last bowl and a few fun facts.',
     },
     {

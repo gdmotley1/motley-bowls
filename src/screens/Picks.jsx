@@ -517,7 +517,7 @@ function GameRow({ game, picked, onChoose, isLocked = false, ranks, teamOf, onPr
           aria-label={`Matchup preview: ${game.away_abbr} at ${game.home_abbr}`}
         >
           <span className="grow__shine" aria-hidden="true" />
-          Matchup
+          Preview
           <b aria-hidden="true">&rsaquo;</b>
         </button>
       </div>
