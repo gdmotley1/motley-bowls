@@ -49,3 +49,58 @@ export function lastBowl(l) {
   const verb = l.result === 'W' ? 'Beat' : l.result === 'T' ? 'Tied' : 'Lost to'
   return { title: `${l.season} ${l.bowl}`, result: `${verb} ${l.opponent} ${l.score}` }
 }
+
+/**
+ * The Playoff previews: static/data/cfp_previews.json, built by
+ * scripts/build_cfp_previews.py, rebuilt every day through the Playoff. Keyed by the PAIR
+ * of teams rather than an ESPN event, so a semifinal written before it was set is there the
+ * moment it is. No-store: a day-old copy is the thing this file exists to avoid.
+ */
+let cfpPending = null
+
+export function fetchCfpPreviews() {
+  if (!cfpPending) {
+    cfpPending = fetch(`${import.meta.env.BASE_URL}data/cfp_previews.json`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : {}))
+      .catch(() => {
+        cfpPending = null
+        return {}
+      })
+  }
+  return cfpPending
+}
+
+/**
+ * One Playoff game's preview, turned to the game's away and home sides so it reads exactly
+ * like a bowl's. Null when the pair has no write-up yet.
+ */
+export function cfpPreview(all, game) {
+  const ids = [String(game.away_id), String(game.home_id)]
+  const key = [...ids].sort((x, y) => Number(x) - Number(y)).join('-')
+  const p = all?.pairs?.[key]
+  if (!p) return null
+  const [away, home] = ids
+  const s = p.series
+  const team = (id) => all.teams?.[id] || {}
+  return {
+    tape: { away: team(away).tape, home: team(home).tape },
+    lastGame: { away: team(away).last, home: team(home).last },
+    story: {
+      blurb: p.blurb,
+      series: s && {
+        meetings: s.meetings,
+        away_wins: s.wins[away] ?? 0,
+        home_wins: s.wins[home] ?? 0,
+        ties: s.ties,
+        last: s.last,
+      },
+      facts: p.facts || [],
+    },
+  }
+}
+
+/** "Beat Indiana 31-21" / "Lost to Ohio State 28-14", from a last-game record. */
+export function lastGameLine(l) {
+  if (!l) return null
+  return `${l.result === 'W' ? 'Beat' : 'Lost to'} ${l.opponent} ${l.score}`
+}

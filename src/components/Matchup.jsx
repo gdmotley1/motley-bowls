@@ -1,7 +1,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import * as api from '../lib/api.js'
 import { fetchMatchup } from '../lib/matchup.js'
-import { fetchPreviews, lastBowl, lastMeeting, seriesLine } from '../lib/previews.js'
+import {
+  cfpPreview,
+  fetchCfpPreviews,
+  fetchPreviews,
+  lastBowl,
+  lastGameLine,
+  lastMeeting,
+  seriesLine,
+} from '../lib/previews.js'
 import Led from './Led.jsx'
 import Mark from './Mark.jsx'
 import { Rank, Spinner } from './ui.jsx'
@@ -398,12 +406,14 @@ function Preview({ game }) {
   const teams = useTeams()
   useEffect(() => {
     let alive = true
-    fetchPreviews().then((d) => alive && setAll(d))
+    Promise.all([fetchPreviews(), fetchCfpPreviews()]).then(([bowls, cfp]) => alive && setAll({ bowls, cfp }))
     return () => {
       alive = false
     }
   }, [])
-  const p = all?.[String(game.game_id ?? game.id)]
+  // A bowl by its ESPN event; a Playoff game by its two teams, so a semifinal written
+  // before it was set shows the moment it is (Grant, 2026-12-19).
+  const p = all && (all.bowls?.[String(game.game_id ?? game.id)] || cfpPreview(all.cfp, game))
   if (!p) return null
   const story = p.story || {}
   const name = { away: game.away_school || game.away_abbr, home: game.home_school || game.home_abbr }
@@ -466,6 +476,43 @@ function Preview({ game }) {
               ['papg', 'Allowed per game'],
             ].map(([k, label]) => (
               <Row key={k} label={label} a={tape.away[k]} h={tape.home[k]} low={k === 'papg'} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {p.lastGame && sides.some((s) => p.lastGame[s]) && (
+        <section className="mu__sec">
+          <h4 className="mu__h">Last time out</h4>
+          {/* Each team's latest game, the round, the result and its leaders, from ESPN and
+              rebuilt daily: more current than the season (Grant, 2026-12-19). One grid, so
+              the two teams' rows line up however long a line runs. */}
+          <div className="mu__bowls pv-last">
+            {sides.map((s, i) => (
+              <span key={`t${s}`} className="pv__team" style={{ gridColumn: i + 1, gridRow: 1 }}>
+                {name[s]}
+              </span>
+            ))}
+            {sides.map((s, i) => (
+              <b key={`b${s}`} className="pv__name" style={{ gridColumn: i + 1, gridRow: 2 }}>
+                {p.lastGame[s]?.label || '-'}
+              </b>
+            ))}
+            {sides.map((s, i) => (
+              <span key={`r${s}`} className="pv__line num" style={{ gridColumn: i + 1, gridRow: 3 }}>
+                {(lastGameLine(p.lastGame[s]) || '').replace(/ (\d+)-(\d+)$/, '\u00a0$1\u2011$2')}
+              </span>
+            ))}
+            {sides.map((s, i) => (
+              <ul key={`l${s}`} className="pv-last__leaders" style={{ gridColumn: i + 1, gridRow: 4 }}>
+                {(p.lastGame[s]?.leaders || []).map((l) => (
+                  <li key={l.kind}>
+                    <small>{l.kind}</small>
+                    <b>{l.name}</b>
+                    <span className="num">{l.line}</span>
+                  </li>
+                ))}
+              </ul>
             ))}
           </div>
         </section>

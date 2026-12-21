@@ -1,0 +1,625 @@
+{
+ "built": "2026-12-21T14:00Z",
+ "pairs": {
+  "61-252": {
+   "blurb": "Georgia earned a first round bye as the No. 1 seed after beating Texas 34-17 in the SEC Championship Game. BYU, in its first Playoff, beat Indiana 31-21 in Provo for its first Playoff win. Their only meeting came in 1982, a 17-14 Georgia win in Athens.",
+   "series": {
+    "meetings": 1,
+    "wins": {
+     "61": 1,
+     "252": 0
+    },
+    "ties": 0,
+    "last": {
+     "season": 1982,
+     "winner": "Georgia",
+     "score": "17-14",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "Georgia won consecutive Playoff national titles after the 2021 and 2022 seasons, beating Alabama 33-18 and TCU 65-7."
+   ]
+  },
+  "154-251": {
+   "blurb": "Wake Forest earned a first round bye as the No. 4 seed in its first Playoff appearance, after beating Miami 34-31 for the ACC title. Texas opened its run by beating Boise State 44-18 in Austin. The schools have met once, a 41-0 Texas win in Austin in 1973.",
+   "series": {
+    "meetings": 1,
+    "wins": {
+     "154": 0,
+     "251": 1
+    },
+    "ties": 0,
+    "last": {
+     "season": 1973,
+     "winner": "Texas",
+     "score": "41-0",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "Texas beat USC 41-38 in the Rose Bowl after the 2005 season to win the national title."
+   ]
+  },
+  "61-154": {
+   "blurb": "Georgia earned a first round bye as the No. 1 seed after beating Texas 34-17 in the SEC Championship Game. Wake Forest, the No. 4 seed, had a bye after a 34-31 ACC title win over Miami. Wake Forest won the last two meetings, most recently 22-21 at Athens in 1979.",
+   "series": {
+    "meetings": 3,
+    "wins": {
+     "61": 1,
+     "154": 2
+    },
+    "ties": 0,
+    "last": {
+     "season": 1979,
+     "winner": "Wake Forest",
+     "score": "22-21",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "All three meetings were played in Athens: Georgia won 7-0 in 1943, then Wake Forest won 14-7 in 1944 and 22-21 in 1979."
+   ]
+  },
+  "251-252": {
+   "blurb": "BYU, in its first Playoff, beat Indiana 31-21 in Provo for its first Playoff win. Texas opened its run by beating Boise State 44-18 in Austin. BYU leads the series 4-2, but Texas won the last meeting 35-6 in Austin in 2023.",
+   "series": {
+    "meetings": 6,
+    "wins": {
+     "252": 4,
+     "251": 2
+    },
+    "ties": 0,
+    "last": {
+     "season": 2023,
+     "winner": "Texas",
+     "score": "35-6",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "BYU won the first two meetings, 22-17 at Austin in 1987 and 47-6 at Provo in 1988."
+   ]
+  },
+  "254-2390": {
+   "blurb": "Utah earned a first round bye as a top four seed after rallying past Texas Tech 34-33 for its first Big 12 title. Miami reached the quarterfinals by outlasting Texas Tech 35-33 in double overtime. The Utes and Hurricanes have never met, so the Fiesta Bowl hosts the first game in the series.",
+   "series": {
+    "meetings": 0,
+    "wins": {
+     "254": 0,
+     "2390": 0
+    },
+    "ties": 0,
+    "last": null
+   },
+   "facts": [
+    "This is Utah's first College Football Playoff appearance.",
+    "Miami lost its first four Fiesta Bowls before beating Ole Miss 31-27 in a CFP semifinal after the 2025 season."
+   ]
+  },
+  "87-2294": {
+   "blurb": "Notre Dame earned a first round bye as a top four seed after closing the regular season with a 52-17 win at Syracuse. Iowa won in its Playoff debut, edging Tennessee 25-24 on the road. The schools have met 24 times but not since a 51-28 Notre Dame win in 1968.",
+   "series": {
+    "meetings": 24,
+    "wins": {
+     "87": 13,
+     "2294": 8
+    },
+    "ties": 3,
+    "last": {
+     "season": 1968,
+     "winner": "Notre Dame",
+     "score": "51-28",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "The Cotton Bowl is Iowa's first appearance in that bowl.",
+    "Notre Dame reached the CFP National Championship after the 2024 season, losing 34-23 to Ohio State."
+   ]
+  },
+  "87-254": {
+   "blurb": "Utah earned a first round bye as a top four seed after beating Texas Tech 34-33 for its first Big 12 title. Notre Dame also had a top four bye after closing the regular season with a 52-17 win at Syracuse. They have met once, a 28-3 Notre Dame win in 2010.",
+   "series": {
+    "meetings": 1,
+    "wins": {
+     "254": 0,
+     "87": 1
+    },
+    "ties": 0,
+    "last": {
+     "season": 2010,
+     "winner": "Notre Dame",
+     "score": "28-3",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "This is Utah's first College Football Playoff appearance.",
+    "Notre Dame reached the CFP National Championship after the 2024 season, losing 34-23 to Ohio State."
+   ]
+  },
+  "2294-2390": {
+   "blurb": "Miami opened its Playoff run with a 35-33 win over Texas Tech in double overtime. Iowa won in its Playoff debut, edging Tennessee 25-24 on the road. Miami has won all four meetings in the series, most recently 24-7 at Iowa in 1992.",
+   "series": {
+    "meetings": 4,
+    "wins": {
+     "2390": 4,
+     "2294": 0
+    },
+    "ties": 0,
+    "last": {
+     "season": 1992,
+     "winner": "Miami",
+     "score": "24-7",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "Their last meeting, a 24-7 Miami win in 1992, was the first night game ever played at Kinnick Stadium."
+   ]
+  },
+  "61-251": {
+   "blurb": "Georgia earned a first round bye as the No. 1 seed after beating Texas 34-17 for its third straight SEC title. Texas opened the Playoff by routing Boise State 44-18. This is their fifth meeting since 2024, and Georgia won the first four.",
+   "series": {
+    "meetings": 9,
+    "wins": {
+     "61": 5,
+     "251": 4
+    },
+    "ties": 0,
+    "last": {
+     "season": 2026,
+     "winner": "Georgia",
+     "score": "34-17",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "Before 2024, Georgia's only win in the series was a 10-9 victory over Texas in the Cotton Bowl after the 1983 season.",
+    "Texas won the last bowl meeting, 28-21 in the Sugar Bowl after the 2018 season."
+   ]
+  },
+  "154-252": {
+   "blurb": "BYU won its first Playoff game in its debut, knocking out defending national champion Indiana 31-21 in Provo. Wake Forest earned a first round bye as a top four seed after edging Miami 34-31 for the ACC title. The two programs have never met.",
+   "series": {
+    "meetings": 0,
+    "wins": {
+     "252": 0,
+     "154": 0
+    },
+    "ties": 0,
+    "last": null
+   },
+   "facts": [
+    "Wake Forest's ACC title was its first since 2006 and sent it to its first College Football Playoff."
+   ]
+  },
+  "254-2294": {
+   "blurb": "Utah earned a first round bye as a top four seed after rallying from 19 points down to beat Texas Tech 34-33 in the Big 12 Championship Game. Iowa won its first Playoff game, 25-24 at Tennessee. Their only previous meeting was a 13-9 Utah win at Iowa in 1978.",
+   "series": {
+    "meetings": 1,
+    "wins": {
+     "254": 1,
+     "2294": 0
+    },
+    "ties": 0,
+    "last": {
+     "season": 1978,
+     "winner": "Utah",
+     "score": "13-9",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "Iowa's first round game at Tennessee was its College Football Playoff debut."
+   ]
+  },
+  "87-2390": {
+   "blurb": "Miami opened the Playoff with a 35-33 double overtime win over Texas Tech. Notre Dame earned a first round bye as a top four seed. This is a rematch of Notre Dame's 31-24 home win over Miami this season, and their third meeting since Miami won the 2025 opener 27-24.",
+   "series": {
+    "meetings": 29,
+    "wins": {
+     "2390": 9,
+     "87": 19
+    },
+    "ties": 1,
+    "last": {
+     "season": 2026,
+     "winner": "Notre Dame",
+     "score": "31-24",
+     "bowl": null
+    }
+   },
+   "facts": [
+    "Their only bowl meeting was the Sun Bowl after the 2010 season, a 33-17 Notre Dame win."
+   ]
+  }
+ },
+ "teams": {
+  "61": {
+   "last": {
+    "event": "401869545",
+    "date": "2026-12-05T21:00Z",
+    "label": "SEC Championship",
+    "result": "W",
+    "opponent": "Texas",
+    "score": "34-17",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Gunner Stockton",
+      "line": "255 yds, 1 TD"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Dwight Phillips Jr.",
+      "line": "58 yds, 1 TD"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Talyn Taylor",
+      "line": "68 yds"
+     }
+    ]
+   },
+   "tape": {
+    "games": 13,
+    "ppg": 42.2,
+    "papg": 13.1
+   }
+  },
+  "254": {
+   "last": {
+    "event": "401869533",
+    "date": "2026-12-05T01:00Z",
+    "label": "Big 12 Championship",
+    "result": "W",
+    "opponent": "Texas Tech",
+    "score": "34-33",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Devon Dampier",
+      "line": "401 yds, 4 TD, 1 INT"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Devon Dampier",
+      "line": "94 yds, 1 TD"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Braden Pegan",
+      "line": "244 yds, 2 TD"
+     }
+    ]
+   },
+   "tape": {
+    "games": 13,
+    "ppg": 38.7,
+    "papg": 20.3
+   }
+  },
+  "87": {
+   "last": {
+    "event": "401858314",
+    "date": "2026-11-28T17:00Z",
+    "label": "Regular season finale",
+    "result": "W",
+    "opponent": "Syracuse",
+    "score": "52-17",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "CJ Carr",
+      "line": "269 yds, 3 TD, 1 INT"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Aneyas Williams",
+      "line": "58 yds"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Jordan Faison",
+      "line": "112 yds, 1 TD"
+     }
+    ]
+   },
+   "tape": {
+    "games": 12,
+    "ppg": 39.2,
+    "papg": 13.2
+   }
+  },
+  "154": {
+   "last": {
+    "event": "401858318",
+    "date": "2026-12-05T17:00Z",
+    "label": "ACC Championship",
+    "result": "W",
+    "opponent": "Miami",
+    "score": "34-31",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Gio Lopez",
+      "line": "206 yds, 2 TD, 1 INT"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Gio Lopez",
+      "line": "82 yds, 1 TD"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Carlos Hernandez",
+      "line": "77 yds, 1 TD"
+     }
+    ]
+   },
+   "tape": {
+    "games": 13,
+    "ppg": 42.6,
+    "papg": 16.7
+   }
+  },
+  "251": {
+   "last": {
+    "event": "401874297",
+    "date": "2026-12-19T20:30Z",
+    "label": "Playoff first round",
+    "result": "W",
+    "opponent": "Boise State",
+    "score": "44-18",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Arch Manning",
+      "line": "248 yds, 3 TD"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Derrek Cooper",
+      "line": "143 yds, 1 TD"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Ryan Wingo",
+      "line": "105 yds, 3 TD"
+     }
+    ]
+   },
+   "tape": {
+    "games": 14,
+    "ppg": 30.3,
+    "papg": 17.1
+   }
+  },
+  "2633": {
+   "last": {
+    "event": "401874296",
+    "date": "2026-12-19T17:00Z",
+    "label": "Playoff first round",
+    "result": "L",
+    "opponent": "Iowa",
+    "score": "25-24",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "George MacIntyre",
+      "line": "245 yds, 2 TD, 1 INT"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Javin Gordon",
+      "line": "114 yds, 1 TD"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Radarious Jackson",
+      "line": "84 yds"
+     }
+    ]
+   },
+   "tape": {
+    "games": 13,
+    "ppg": 30.1,
+    "papg": 14.8
+   }
+  },
+  "2390": {
+   "last": {
+    "event": "401874298",
+    "date": "2026-12-20T00:30Z",
+    "label": "Playoff first round",
+    "result": "W",
+    "opponent": "Texas Tech",
+    "score": "35-33",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Darian Mensah",
+      "line": "360 yds, 2 TD"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Mark Fletcher Jr.",
+      "line": "28 yds, 1 TD"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Malachi Toney",
+      "line": "90 yds"
+     }
+    ]
+   },
+   "tape": {
+    "games": 14,
+    "ppg": 41.4,
+    "papg": 21.1
+   }
+  },
+  "252": {
+   "last": {
+    "event": "401874295",
+    "date": "2026-12-19T01:00Z",
+    "label": "Playoff first round",
+    "result": "W",
+    "opponent": "Indiana",
+    "score": "31-21",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Bear Bachmeier",
+      "line": "169 yds, 3 TD, 1 INT"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Bear Bachmeier",
+      "line": "73 yds"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Kyler Kasper",
+      "line": "71 yds, 1 TD"
+     }
+    ]
+   },
+   "tape": {
+    "games": 13,
+    "ppg": 31.6,
+    "papg": 18.8
+   }
+  },
+  "84": {
+   "last": {
+    "event": "401874295",
+    "date": "2026-12-19T01:00Z",
+    "label": "Playoff first round",
+    "result": "L",
+    "opponent": "BYU",
+    "score": "31-21",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Josh Hoover",
+      "line": "224 yds, 2 TD, 2 INT"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Lee Beebe Jr.",
+      "line": "81 yds, 1 TD"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Charlie Becker",
+      "line": "116 yds, 1 TD"
+     }
+    ]
+   },
+   "tape": {
+    "games": 14,
+    "ppg": 31.1,
+    "papg": 15.6
+   }
+  },
+  "2641": {
+   "last": {
+    "event": "401874298",
+    "date": "2026-12-20T00:30Z",
+    "label": "Playoff first round",
+    "result": "L",
+    "opponent": "Miami",
+    "score": "35-33",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Thomas Castellanos",
+      "line": "240 yds, 3 TD, 2 INT"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Thomas Castellanos",
+      "line": "69 yds, 1 TD"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Kenny Johnson",
+      "line": "105 yds"
+     }
+    ]
+   },
+   "tape": {
+    "games": 14,
+    "ppg": 37.4,
+    "papg": 25.0
+   }
+  },
+  "2294": {
+   "last": {
+    "event": "401874296",
+    "date": "2026-12-19T17:00Z",
+    "label": "Playoff first round",
+    "result": "W",
+    "opponent": "Tennessee",
+    "score": "25-24",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Hank Brown",
+      "line": "177 yds, 1 TD, 1 INT"
+     },
+     {
+      "kind": "Rushing",
+      "name": "L.J. Phillips Jr.",
+      "line": "109 yds, 1 TD"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Reece Vander Zee",
+      "line": "49 yds"
+     }
+    ]
+   },
+   "tape": {
+    "games": 13,
+    "ppg": 28.3,
+    "papg": 12.7
+   }
+  },
+  "68": {
+   "last": {
+    "event": "401874297",
+    "date": "2026-12-19T20:30Z",
+    "label": "Playoff first round",
+    "result": "L",
+    "opponent": "Texas",
+    "score": "44-18",
+    "leaders": [
+     {
+      "kind": "Passing",
+      "name": "Max Cutforth",
+      "line": "185 yds, 2 TD"
+     },
+     {
+      "kind": "Rushing",
+      "name": "Dylan Riley",
+      "line": "16 yds"
+     },
+     {
+      "kind": "Receiving",
+      "name": "Rasean Jones",
+      "line": "78 yds"
+     }
+    ]
+   },
+   "tape": {
+    "games": 14,
+    "ppg": 36.6,
+    "papg": 27.1
+   }
+  }
+ }
+}

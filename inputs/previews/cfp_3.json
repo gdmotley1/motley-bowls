@@ -1,0 +1,304 @@
+[
+  {
+    "teams": [
+      "UGA",
+      "TEX"
+    ],
+    "blurb": "Georgia earned a first round bye as the No. 1 seed after beating Texas 34-17 for its third straight SEC title. Texas opened the Playoff by routing Boise State 44-18. This is their fifth meeting since 2024, and Georgia won the first four.",
+    "blurb_claims": [
+      {
+        "claim": "Georgia is the No. 1 seed and had a first-round bye.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_College_Football_Playoff",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2026&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Georgia beat Texas 34-17 in the 2026 SEC Championship Game.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2026&seasontype=2",
+          "https://www.ajc.com/sports/2026/12/georgia-beats-texas-in-sec-championship/"
+        ]
+      },
+      {
+        "claim": "It was Georgia's third straight SEC title.",
+        "sources": [
+          "https://www.ajc.com/sports/2026/12/georgia-beats-texas-in-sec-championship/",
+          "https://www.newstribune.com/news/2026/dec/06/georgia-beats-texas-for-third-straight-sec-title/"
+        ]
+      },
+      {
+        "claim": "Texas beat Boise State 44-18 in the first round.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/251/schedule?season=2026&seasontype=3",
+          "https://texaslonghorns.com/news/2026/12/19/no-5-8-5-football-defeats-no-21-23-nr-boise-state-44-18-in-college-football-playoff-opening-round"
+        ]
+      },
+      {
+        "claim": "Georgia has won all four meetings since 2024 (30-15 and 22-19 OT in 2024, 35-10 in 2025, 34-17 in 2026), so a semifinal would be the fifth since 2024.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2024&seasontype=2",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2025&seasontype=2",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2026&seasontype=2",
+          "https://www.ajc.com/sports/2026/12/georgia-beats-texas-in-sec-championship/"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 9,
+      "a_wins": 5,
+      "b_wins": 4,
+      "ties": 0,
+      "last": {
+        "season": 2026,
+        "winner": "Georgia",
+        "score": "34-17",
+        "bowl": null
+      },
+      "sources": [
+        "https://www.si.com/college/georgia/football/statistics-show-just-how-badly-georgia-football-has-dominated-the-texas-longhorns-01ka76fzsbz3",
+        "https://dawgpost.com/s/6885/a-look-at-the-georgia-bulldogtexas-longhorns-football-series",
+        "https://www.jhowell.net/cf/scores/Georgia.htm",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2026&seasontype=2"
+      ]
+    },
+    "facts": [
+      {
+        "text": "Before 2024, Georgia's only win in the series was a 10-9 victory over Texas in the Cotton Bowl after the 1983 season.",
+        "sources": [
+          "https://dawgpost.com/s/6885/a-look-at-the-georgia-bulldogtexas-longhorns-football-series",
+          "https://www.jhowell.net/cf/scores/Georgia.htm"
+        ]
+      },
+      {
+        "text": "Texas won the last bowl meeting, 28-21 in the Sugar Bowl after the 2018 season.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2018&seasontype=3",
+          "https://dawgpost.com/s/6885/a-look-at-the-georgia-bulldogtexas-longhorns-football-series"
+        ]
+      }
+    ],
+    "notes": "Series: Texas led 4-1 before 2024 (1948 season Orange Bowl, 1957, 1958, 2018 season Sugar Bowl; Georgia won the 1983 season Cotton Bowl). SI had it 4-4 after the 2025 game; ESPN adds Georgia's 34-17 SEC title game win, so 5-4. The SEC Championship Game is not a bowl, so bowl is null. One Hook 'em Headlines piece dates the Orange Bowl meeting to 1941, a typo for 1949 per Dawg Post and the J. Howell archive. The 1984 Cotton Bowl is dated Jan. 2, 1984 (1983 season); one search summary called it the Sugar Bowl, but Dawg Post and the Howell archive both say Cotton."
+  },
+  {
+    "teams": [
+      "BYU",
+      "WAKE"
+    ],
+    "blurb": "BYU won its first Playoff game in its debut, knocking out defending national champion Indiana 31-21 in Provo. Wake Forest earned a first round bye as a top four seed after edging Miami 34-31 for the ACC title. The two programs have never met.",
+    "blurb_claims": [
+      {
+        "claim": "BYU beat Indiana 31-21 in the first round at LaVell Edwards Stadium in Provo.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/252/schedule?season=2026&seasontype=3",
+          "https://www.deseret.com/sports/2026/12/18/byu-defeats-indiana-college-football-playoff-3-takeaways/"
+        ]
+      },
+      {
+        "claim": "It was BYU's College Football Playoff debut and first playoff win.",
+        "sources": [
+          "https://sports.ksl.com/ncaa/byu-football/byu-dethrones-reigning-national-champs-indiana-to-claim-first-playoff-win/579645",
+          "https://www.deseret.com/sports/2026/12/18/byu-defeats-indiana-college-football-playoff-3-takeaways/",
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_College_Football_Playoff"
+        ]
+      },
+      {
+        "claim": "Indiana was the defending national champion.",
+        "sources": [
+          "https://www.deseret.com/sports/2026/12/18/byu-defeats-indiana-college-football-playoff-3-takeaways/",
+          "https://sports.ksl.com/ncaa/byu-football/byu-dethrones-reigning-national-champs-indiana-to-claim-first-playoff-win/579645"
+        ]
+      },
+      {
+        "claim": "Wake Forest is the No. 4 seed and had a first-round bye.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_College_Football_Playoff",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/154/schedule?season=2026&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Wake Forest beat Miami 34-31 in the ACC Championship Game.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/154/schedule?season=2026&seasontype=2",
+          "https://godeacs.com/news/2026/12/5/football-acc-champions-no-7-wake-forest-secures-third-acc-title-with-34-31-win-over-no-6-miami"
+        ]
+      },
+      {
+        "claim": "BYU and Wake Forest have never played.",
+        "sources": [
+          "https://www.jhowell.net/cf/scores/WakeForest.htm",
+          "https://www.jhowell.net/cf/scores/BrighamYoung.htm",
+          "https://www.winsipedia.com/wake-forest/vs/byu"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "a_wins": 0,
+      "b_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://www.jhowell.net/cf/scores/WakeForest.htm",
+        "https://www.jhowell.net/cf/scores/BrighamYoung.htm",
+        "https://www.winsipedia.com/wake-forest/vs/byu"
+      ]
+    },
+    "facts": [
+      {
+        "text": "Wake Forest's ACC title was its first since 2006 and sent it to its first College Football Playoff.",
+        "sources": [
+          "https://wschronicle.com/sports/wake-forest-miami-acc-football-championship-2026/",
+          "https://en.wikipedia.org/wiki/2026_Wake_Forest_Demon_Deacons_football_team"
+        ]
+      }
+    ],
+    "notes": "Never met: no BYU game in the J. Howell all-time Wake Forest results (and no Wake Forest game in BYU's), Winsipedia lists 0 games, and ESPN schedules for both 2001 to 2026 show no meeting. Winsipedia was rate-limited (429) on direct fetch; its 0-game figure is from its search listing."
+  },
+  {
+    "teams": [
+      "UTAH",
+      "IOWA"
+    ],
+    "blurb": "Utah earned a first round bye as a top four seed after rallying from 19 points down to beat Texas Tech 34-33 in the Big 12 Championship Game. Iowa won its first Playoff game, 25-24 at Tennessee. Their only previous meeting was a 13-9 Utah win at Iowa in 1978.",
+    "blurb_claims": [
+      {
+        "claim": "Utah is the No. 2 seed and had a first-round bye.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_College_Football_Playoff",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/254/schedule?season=2026&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Utah beat Texas Tech 34-33 in the Big 12 Championship Game.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/254/schedule?season=2026&seasontype=2",
+          "https://www.sltrib.com/sports/utah-utes/2026/12/04/utah-rallies-past-texas-tech-win/"
+        ]
+      },
+      {
+        "claim": "Utah trailed 33-14 in the third quarter, a 19-point deficit.",
+        "sources": [
+          "https://www.sltrib.com/sports/utah-utes/2026/12/04/utah-rallies-past-texas-tech-win/",
+          "https://www.deseret.com/sports/2026/12/04/3-takeaways-from-utahs-dramatic-comeback-victory-to-take-the-big-12-crown-over-texas-tech/"
+        ]
+      },
+      {
+        "claim": "Iowa beat Tennessee 25-24 at Tennessee in the first round.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2294/schedule?season=2026&seasontype=3",
+          "https://www.cbssports.com/college-football/news/tennessee-iowa-live-updates-college-football-playoff-score-results-2026/live/"
+        ]
+      },
+      {
+        "claim": "It was Iowa's first College Football Playoff win.",
+        "sources": [
+          "https://www.cbssports.com/college-football/news/tennessee-iowa-live-updates-college-football-playoff-score-results-2026/live/",
+          "https://www.thegazette.com/sports/college/iowa-football/no-11-iowa-football-tops-no-6-tennessee-in-first-round-of-the-college-football/article_7fa8a4aa-d201-4c2f-b47f-4fe1ae1deaf0.html"
+        ]
+      },
+      {
+        "claim": "The only previous meeting was Utah 13, Iowa 9 at Iowa City on Oct. 7, 1978.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/1978_Iowa_Hawkeyes_football_team",
+          "https://www.jhowell.net/cf/scores/Utah.htm",
+          "https://www.jhowell.net/cf/scores/Iowa.htm",
+          "https://www.winsipedia.com/iowa/vs/utah"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 1,
+      "a_wins": 1,
+      "b_wins": 0,
+      "ties": 0,
+      "last": {
+        "season": 1978,
+        "winner": "Utah",
+        "score": "13-9",
+        "bowl": null
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/1978_Iowa_Hawkeyes_football_team",
+        "https://www.jhowell.net/cf/scores/Utah.htm",
+        "https://www.jhowell.net/cf/scores/Iowa.htm",
+        "https://www.winsipedia.com/iowa/vs/utah"
+      ]
+    },
+    "facts": [
+      {
+        "text": "Iowa's first round game at Tennessee was its College Football Playoff debut.",
+        "sources": [
+          "https://www.thegazette.com/sports/college/iowa-football/no-11-iowa-football-tops-no-6-tennessee-in-first-round-of-the-college-football/article_7fa8a4aa-d201-4c2f-b47f-4fe1ae1deaf0.html",
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_College_Football_Playoff"
+        ]
+      }
+    ],
+    "notes": "Task framing suggested these might be first-time opponents; they are not. Utah won 13-9 at Iowa on Oct. 7, 1978 (Wikipedia 1978 Iowa season page, the J. Howell archive for both schools, and Winsipedia's 1-0 listing). ESPN schedules 2001 to 2026 show no other meeting. Winsipedia was rate-limited (429) on direct fetch; its figure is from its search listing. Dropped 'Utah's first CFP appearance': only Wikipedia said so."
+  },
+  {
+    "teams": [
+      "MIA",
+      "ND"
+    ],
+    "blurb": "Miami opened the Playoff with a 35-33 double overtime win over Texas Tech. Notre Dame earned a first round bye as a top four seed. This is a rematch of Notre Dame's 31-24 home win over Miami this season, and their third meeting since Miami won the 2025 opener 27-24.",
+    "blurb_claims": [
+      {
+        "claim": "Miami beat Texas Tech 35-33 in double overtime in the first round.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2026&seasontype=3",
+          "https://www.nbcsandiego.com/news/sports/ncaaf/miami-texas-tech-college-football-playoff/4116287/"
+        ]
+      },
+      {
+        "claim": "Notre Dame is the No. 3 seed and had a first-round bye.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2026%E2%80%9327_College_Football_Playoff",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/87/schedule?season=2026&seasontype=3"
+        ]
+      },
+      {
+        "claim": "Notre Dame beat Miami 31-24 at Notre Dame Stadium in the 2026 regular season.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2026&seasontype=2",
+          "https://www.uhnd.com/football/opponents/miami/all-meetings/"
+        ]
+      },
+      {
+        "claim": "Miami beat Notre Dame 27-24 in the 2025 season opener at Miami.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2025&seasontype=2",
+          "https://www.uhnd.com/football/opponents/miami/all-meetings/",
+          "https://www.jhowell.net/cf/scores/NotreDame.htm"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 29,
+      "a_wins": 9,
+      "b_wins": 19,
+      "ties": 1,
+      "last": {
+        "season": 2026,
+        "winner": "Notre Dame",
+        "score": "31-24",
+        "bowl": null
+      },
+      "sources": [
+        "https://www.uhnd.com/football/opponents/miami/all-meetings/",
+        "https://www.jhowell.net/cf/scores/NotreDame.htm",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2026&seasontype=2"
+      ]
+    },
+    "facts": [
+      {
+        "text": "Their only bowl meeting was the Sun Bowl after the 2010 season, a 33-17 Notre Dame win.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2010&seasontype=3",
+          "https://www.uhnd.com/football/opponents/miami/all-meetings/"
+        ]
+      }
+    ],
+    "notes": "Series 19-9-1 Notre Dame: UHND all-meetings page (29 games) and the J. Howell archive (18-9-1 through 2025) plus ESPN for the 2026 game. A Winsipedia search snippet read '17-9-1 across 28 meetings', which does not add up and predates 2026; not used. UHND dates one Notre Dame win 24-22 as 1967, Howell's listing order puts it in 1970; the date is not used. The 2026 game was Nov. 7 local (ESPN lists Nov. 8 UTC). The 1979 Tokyo game was a regular-season 'Mirage Bowl', not a postseason bowl. The 2OT fact sources (NBC San Diego, Arizona Sports) both carry AP copy. Dropped the first-round overtime fact: both sources carried the same AP story."
+  }
+]

@@ -7769,3 +7769,39 @@ button.mu__card:focus-visible {
   color: #1a1204; font-family: 'Big Shoulders Display', var(--display); font-size: 14px;
   font-weight: 900; letter-spacing: 0.14em; line-height: 1; text-transform: uppercase;
 }
+
+/* Last time out (Playoff games): each team's latest game and that game's leaders, under
+   the round and result, in the Last bowl game grid. Nothing under 13px. */
+.pv-last__leaders {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.pv-last__leaders li {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.pv-last__leaders small {
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: #8f9aab;
+}
+.pv-last__leaders b {
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #f2f5f9;
+  overflow-wrap: break-word;
+}
+.pv-last__leaders span {
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: #b9c2cf;
+}

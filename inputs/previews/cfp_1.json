@@ -1,0 +1,81 @@
+[
+  {
+    "teams": ["UGA", "BYU"],
+    "blurb": "Georgia earned a first round bye as the No. 1 seed after beating Texas 34-17 in the SEC Championship Game. BYU, in its first Playoff, beat Indiana 31-21 in Provo for its first Playoff win. Their only meeting came in 1982, a 17-14 Georgia win in Athens.",
+    "blurb_claims": [
+      {"claim": "Georgia is the No. 1 seed with a first round bye.", "sources": ["https://www.wsbtv.com/news/local/college-football-playoff-georgia-earns-no-1-overall-seed-first-round-bye/MIDN36XRDZHK3LMMN362MEV4ZU/", "https://www.fox5atlanta.com/news/georgia-claims-no-1-seed-final-college-football-playoff-bracket"]},
+      {"claim": "Georgia beat Texas 34-17 in the SEC Championship Game.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2026&seasontype=2", "https://www.wabe.org/no-1-georgia-beats-no-5-texas-34-17-to-close-out-sec-title-game-era-with-3rd-straight-championship/"]},
+      {"claim": "This is BYU's first College Football Playoff appearance.", "sources": ["https://www.eastidahonews.com/2026/12/byu-earns-first-college-football-playoff-berth-in-program-history/", "https://www.foxnews.com/outkick-sports/byu-fans-storm-field-wild-back-and-forth-win-indiana-seals-first-cfp-victory-program-history"]},
+      {"claim": "BYU beat Indiana 31-21 in Provo in the first round, its first Playoff win.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/252/schedule?season=2026&seasontype=3", "https://www.deseret.com/sports/2026/12/18/byu-defeats-indiana-college-football-playoff-3-takeaways/", "https://www.foxnews.com/outkick-sports/byu-fans-storm-field-wild-back-and-forth-win-indiana-seals-first-cfp-victory-program-history"]},
+      {"claim": "The only previous meeting was a 17-14 Georgia win in Athens in 1982.", "sources": ["https://georgiadogs.com/sports/football/opponent-history/brigham-young-university/100", "https://en.wikipedia.org/wiki/1982_Georgia_Bulldogs_football_team"]}
+    ],
+    "series": {
+      "meetings": 1, "a_wins": 1, "b_wins": 0, "ties": 0,
+      "last": {"season": 1982, "winner": "Georgia", "score": "17-14", "bowl": null},
+      "sources": ["https://georgiadogs.com/sports/football/opponent-history/brigham-young-university/100", "https://en.wikipedia.org/wiki/1982_Georgia_Bulldogs_football_team"]
+    },
+    "facts": [
+      {"text": "Georgia won consecutive Playoff national titles after the 2021 and 2022 seasons, beating Alabama 33-18 and TCU 65-7.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2021&seasontype=3", "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2022&seasontype=3", "https://en.wikipedia.org/wiki/2023_College_Football_Playoff_National_Championship"]}
+    ],
+    "notes": "Series count rests on Georgia's official opponent history (1 game, 1-0); Wikipedia's 1982 Georgia page confirms the 17-14 home win on Sept. 11, 1982 (its game summary text says Sept. 9, the schedule table says Sept. 11; date not used). Winsipedia blocked automated fetches."
+  },
+  {
+    "teams": ["WAKE", "TEX"],
+    "blurb": "Wake Forest earned a first round bye as the No. 4 seed in its first Playoff appearance, after beating Miami 34-31 for the ACC title. Texas opened its run by beating Boise State 44-18 in Austin. The schools have met once, a 41-0 Texas win in Austin in 1973.",
+    "blurb_claims": [
+      {"claim": "Wake Forest is the No. 4 seed with a first round bye, in its first Playoff appearance.", "sources": ["https://myfox8.com/news/north-carolina/winston-salem/wake-forest-university-will-make-its-first-ever-college-football-playoff-appearance-ranked-no-4/", "https://ncfootballnews.com/wake-forest-football-college-football-playoff-2026/", "https://theacc.com/news/2026/12/6/no-4-wake-forest-and-no-7-miami-earn-college-football-playoff-berths-to-highlight-acc-bowl-schedule.aspx"]},
+      {"claim": "Wake Forest beat Miami 34-31 in the ACC Championship Game.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/154/schedule?season=2026&seasontype=2", "https://abcnews.com/Sports/wireStory/gio-lopez-7-wake-forest-battle-back-beat-138693797"]},
+      {"claim": "Texas beat Boise State 44-18 in Austin in the first round.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/251/schedule?season=2026&seasontype=3", "https://www.espn.com/college-football/recap/_/gameId/401874297", "https://collegefootballplayoff.com/sports/2026/12/20/R1-bsu-at-ut"]},
+      {"claim": "The schools have met once, a 41-0 Texas win in Austin in 1973.", "sources": ["https://godeacs.com/sports/football/opponent-history/university-of-texas/138", "https://stats.texassports.com/sports/m-footbl/archive/stats/73/ut-wake.htm"]}
+    ],
+    "series": {
+      "meetings": 1, "a_wins": 0, "b_wins": 1, "ties": 0,
+      "last": {"season": 1973, "winner": "Texas", "score": "41-0", "bowl": null},
+      "sources": ["https://godeacs.com/sports/football/opponent-history/university-of-texas/138", "https://stats.texassports.com/sports/m-footbl/archive/stats/73/ut-wake.htm"]
+    },
+    "facts": [
+      {"text": "Texas beat USC 41-38 in the Rose Bowl after the 2005 season to win the national title.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/251/schedule?season=2005&seasontype=3", "https://en.wikipedia.org/wiki/2006_Rose_Bowl"]}
+    ],
+    "notes": "The one-meeting count comes from Wake Forest's official opponent history; the Texas archive box score confirms the 1973 game and score in Austin but is not itself a series count. Texas's own opponent-history database has no Wake Forest entry. Winsipedia and sports-reference blocked automated fetches."
+  },
+  {
+    "teams": ["UGA", "WAKE"],
+    "blurb": "Georgia earned a first round bye as the No. 1 seed after beating Texas 34-17 in the SEC Championship Game. Wake Forest, the No. 4 seed, had a bye after a 34-31 ACC title win over Miami. Wake Forest won the last two meetings, most recently 22-21 at Athens in 1979.",
+    "blurb_claims": [
+      {"claim": "Georgia is the No. 1 seed with a first round bye.", "sources": ["https://www.wsbtv.com/news/local/college-football-playoff-georgia-earns-no-1-overall-seed-first-round-bye/MIDN36XRDZHK3LMMN362MEV4ZU/", "https://www.fox5atlanta.com/news/georgia-claims-no-1-seed-final-college-football-playoff-bracket"]},
+      {"claim": "Georgia beat Texas 34-17 in the SEC Championship Game.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/61/schedule?season=2026&seasontype=2", "https://www.wabe.org/no-1-georgia-beats-no-5-texas-34-17-to-close-out-sec-title-game-era-with-3rd-straight-championship/"]},
+      {"claim": "Wake Forest is the No. 4 seed with a first round bye.", "sources": ["https://myfox8.com/news/north-carolina/winston-salem/wake-forest-university-will-make-its-first-ever-college-football-playoff-appearance-ranked-no-4/", "https://theacc.com/news/2026/12/6/no-4-wake-forest-and-no-7-miami-earn-college-football-playoff-berths-to-highlight-acc-bowl-schedule.aspx"]},
+      {"claim": "Wake Forest beat Miami 34-31 for the ACC title.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/154/schedule?season=2026&seasontype=2", "https://abcnews.com/Sports/wireStory/gio-lopez-7-wake-forest-battle-back-beat-138693797"]},
+      {"claim": "Wake Forest won the last two meetings (1944 and 1979), the latest 22-21 at Athens in 1979.", "sources": ["https://godeacs.com/sports/football/opponent-history/georgia/64", "https://georgiadogs.com/sports/football/opponent-history/wake-forest-university/71"]}
+    ],
+    "series": {
+      "meetings": 3, "a_wins": 1, "b_wins": 2, "ties": 0,
+      "last": {"season": 1979, "winner": "Wake Forest", "score": "22-21", "bowl": null},
+      "sources": ["https://georgiadogs.com/sports/football/opponent-history/wake-forest-university/71", "https://godeacs.com/sports/football/opponent-history/georgia/64"]
+    },
+    "facts": [
+      {"text": "All three meetings were played in Athens: Georgia won 7-0 in 1943, then Wake Forest won 14-7 in 1944 and 22-21 in 1979.", "sources": ["https://georgiadogs.com/sports/football/opponent-history/wake-forest-university/71", "https://godeacs.com/sports/football/opponent-history/georgia/64"]}
+    ],
+    "notes": "Possible semifinal; blurb uses only results final today. Both schools' official histories agree on 3 meetings, Wake Forest 2-1."
+  },
+  {
+    "teams": ["BYU", "TEX"],
+    "blurb": "BYU, in its first Playoff, beat Indiana 31-21 in Provo for its first Playoff win. Texas opened its run by beating Boise State 44-18 in Austin. BYU leads the series 4-2, but Texas won the last meeting 35-6 in Austin in 2023.",
+    "blurb_claims": [
+      {"claim": "This is BYU's first College Football Playoff appearance.", "sources": ["https://www.eastidahonews.com/2026/12/byu-earns-first-college-football-playoff-berth-in-program-history/", "https://www.foxnews.com/outkick-sports/byu-fans-storm-field-wild-back-and-forth-win-indiana-seals-first-cfp-victory-program-history"]},
+      {"claim": "BYU beat Indiana 31-21 in Provo in the first round, its first Playoff win.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/252/schedule?season=2026&seasontype=3", "https://www.deseret.com/sports/2026/12/18/byu-defeats-indiana-college-football-playoff-3-takeaways/", "https://www.foxnews.com/outkick-sports/byu-fans-storm-field-wild-back-and-forth-win-indiana-seals-first-cfp-victory-program-history"]},
+      {"claim": "Texas beat Boise State 44-18 in Austin in the first round.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/251/schedule?season=2026&seasontype=3", "https://www.espn.com/college-football/recap/_/gameId/401874297", "https://collegefootballplayoff.com/sports/2026/12/20/R1-bsu-at-ut"]},
+      {"claim": "BYU leads the series 4-2.", "sources": ["https://www.espn.com/blog/ncfnation/post/_/id/18597/byu-and-texas-to-meet-in-2011", "https://texaslonghorns.com/sports/football/opponent-history/byu/168", "https://www.winsipedia.com/byu/vs/texas"]},
+      {"claim": "Texas won the last meeting 35-6 in Austin in 2023.", "sources": ["https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/252/schedule?season=2023&seasontype=2", "https://texaslonghorns.com/sports/football/opponent-history/byu/168"]}
+    ],
+    "series": {
+      "meetings": 6, "a_wins": 4, "b_wins": 2, "ties": 0,
+      "last": {"season": 2023, "winner": "Texas", "score": "35-6", "bowl": null},
+      "sources": ["https://www.espn.com/blog/ncfnation/post/_/id/18597/byu-and-texas-to-meet-in-2011", "https://texaslonghorns.com/sports/football/opponent-history/byu/168", "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/252/schedule?season=2023&seasontype=2", "https://stats.texassports.com/custompages/sports/m-footbl/archive/stats/87/ut-byu.htm", "https://en.wikipedia.org/wiki/1988_Texas_Longhorns_football_team"]
+    },
+    "facts": [
+      {"text": "BYU won the first two meetings, 22-17 at Austin in 1987 and 47-6 at Provo in 1988.", "sources": ["https://stats.texassports.com/custompages/sports/m-footbl/archive/stats/87/ut-byu.htm", "https://en.wikipedia.org/wiki/1988_Texas_Longhorns_football_team", "https://www.espn.com/blog/ncfnation/post/_/id/18597/byu-and-texas-to-meet-in-2011"]}
+    ],
+    "notes": "Possible semifinal; blurb uses only results final today. Texas's official opponent-history page lists only 2011 onward (2-2) and omits the 1987 and 1988 BYU wins; the 4-2 total is built from ESPN's 2010 blog (BYU 2-0 through 1988), the Texas archive 1987 box score, Wikipedia for 1988, and ESPN's API for 2011 (Texas 17-16), 2013 (BYU 40-21), 2014 (BYU 41-7) and 2023 (Texas 35-6). Winsipedia also showed 4-2 in a search snippet but blocked a direct fetch. A Sportskeeda page saying 4-1 predates the 2023 game and was disregarded."
+  }
+]

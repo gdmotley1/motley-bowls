@@ -1,0 +1,302 @@
+[
+  {
+    "teams": [
+      "UTAH",
+      "MIA"
+    ],
+    "blurb": "Utah earned a first round bye as a top four seed after rallying past Texas Tech 34-33 for its first Big 12 title. Miami reached the quarterfinals by outlasting Texas Tech 35-33 in double overtime. The Utes and Hurricanes have never met, so the Fiesta Bowl hosts the first game in the series.",
+    "blurb_claims": [
+      {
+        "claim": "Utah had a first-round bye as a top-four (No. 2) seed.",
+        "sources": [
+          "https://kutv.com/sports/college/utah-earns-first-round-bye-byu-secures-home-game-in-college-football-playoff",
+          "https://www.eastidahonews.com/2026/12/no-2-seed-utah-is-headed-to-the-fiesta-bowl-for-college-football-playoff-quarterfinal/"
+        ]
+      },
+      {
+        "claim": "Utah came from behind to beat Texas Tech 34-33 in the Big 12 Championship Game, the program's first Big 12 title.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/254/schedule?season=2026&seasontype=2",
+          "https://www.eastidahonews.com/2026/12/no-2-seed-utah-is-headed-to-the-fiesta-bowl-for-college-football-playoff-quarterfinal/",
+          "https://kutv.com/sports/college/utah-comes-from-behind-to-win-first-big-12-championship"
+        ]
+      },
+      {
+        "claim": "Miami beat Texas Tech 35-33 in double overtime in the first round.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2026&seasontype=3",
+          "https://www.cbsnews.com/miami/news/texas-tech-miami-college-football-playoff-double-overtime-december-2026/",
+          "https://www.fiestasportsfoundation.org/news/2026/12/19/no-7-miami-advances-to-cfp-quarterfinal-at-the-vrbo-fiesta-bowl-to-face-no-2-utah.aspx"
+        ]
+      },
+      {
+        "claim": "Utah and Miami have never played; this is the first meeting.",
+        "sources": [
+          "https://www.fiestasportsfoundation.org/news/2026/12/19/no-7-miami-advances-to-cfp-quarterfinal-at-the-vrbo-fiesta-bowl-to-face-no-2-utah.aspx",
+          "https://www.fox13now.com/sports/utah-utes/utah-to-face-miami-in-fiesta-bowl-quarterfinal-after-hurricanes-double-ot-win"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 0,
+      "a_wins": 0,
+      "b_wins": 0,
+      "ties": 0,
+      "last": null,
+      "sources": [
+        "https://www.fiestasportsfoundation.org/news/2026/12/19/no-7-miami-advances-to-cfp-quarterfinal-at-the-vrbo-fiesta-bowl-to-face-no-2-utah.aspx",
+        "https://www.fox13now.com/sports/utah-utes/utah-to-face-miami-in-fiesta-bowl-quarterfinal-after-hurricanes-double-ot-win",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/254/schedule?season=2026&seasontype=3"
+      ]
+    },
+    "facts": [
+      {
+        "text": "This is Utah's first College Football Playoff appearance.",
+        "sources": [
+          "https://kutv.com/sports/college/utah-earns-first-round-bye-byu-secures-home-game-in-college-football-playoff",
+          "https://www.eastidahonews.com/2026/12/no-2-seed-utah-is-headed-to-the-fiesta-bowl-for-college-football-playoff-quarterfinal/"
+        ]
+      },
+      {
+        "text": "Miami lost its first four Fiesta Bowls before beating Ole Miss 31-27 in a CFP semifinal after the 2025 season.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Fiesta_Bowl",
+          "https://www.fiestasportsfoundation.org/news/2026/12/19/no-7-miami-advances-to-cfp-quarterfinal-at-the-vrbo-fiesta-bowl-to-face-no-2-utah.aspx",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2025&seasontype=3"
+        ]
+      }
+    ],
+    "notes": "ESPN's API also shows no Utah vs Miami game in any season 2001-2026 before this one. One search snippet showed a stray 'Miami leads 4-1' line on a page that also said 'No previous meetings'; discarded. A Utah-Miami 2027 regular season game was reported by fox13now but left out as schedule news."
+  },
+  {
+    "teams": [
+      "ND",
+      "IOWA"
+    ],
+    "blurb": "Notre Dame earned a first round bye as a top four seed after closing the regular season with a 52-17 win at Syracuse. Iowa won in its Playoff debut, edging Tennessee 25-24 on the road. The schools have met 24 times but not since a 51-28 Notre Dame win in 1968.",
+    "blurb_claims": [
+      {
+        "claim": "Notre Dame had a first-round bye as a top-four (No. 3) seed.",
+        "sources": [
+          "https://www.fox32chicago.com/sports/notre-dame-football-gets-no-3-seed-first-round-bye-college-football-playoff",
+          "https://kutv.com/sports/college/utah-earns-first-round-bye-byu-secures-home-game-in-college-football-playoff"
+        ]
+      },
+      {
+        "claim": "Notre Dame closed its regular season with a 52-17 win at Syracuse.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/87/schedule?season=2026&seasontype=2",
+          "https://chicago.suntimes.com/college-sports/2026/11/28/nd-dismantles-syracuse-to-close-out-regular-season",
+          "https://www.yourvalley.net/stories/notre-dame-solidifies-playoff-position-in-dominating-52-17-victory-over-syracuse,744902"
+        ]
+      },
+      {
+        "claim": "Iowa's first-round game was its first College Football Playoff appearance.",
+        "sources": [
+          "https://www.espn.com/college-football/story/_/id/50830042/iowa-moves-cfp-thriller-vs-tennessee",
+          "https://sports.yahoo.com/college-football/articles/iowa-upsets-tennessee-25-24-204928598.html"
+        ]
+      },
+      {
+        "claim": "Iowa beat Tennessee 25-24 at Tennessee in the first round.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2294/schedule?season=2026&seasontype=3",
+          "https://www.espn.com/college-football/story/_/id/50830042/iowa-moves-cfp-thriller-vs-tennessee",
+          "https://www.washingtontimes.com/news/2026/dec/19/iowa-upsets-tennessee-25-24-first-round-college-football-playoff/"
+        ]
+      },
+      {
+        "claim": "Notre Dame and Iowa have met 24 times, last on Oct. 5, 1968, a 51-28 Notre Dame win.",
+        "sources": [
+          "https://www.uhnd.com/football/opponents/iowa/",
+          "https://www.kcci.com/article/iowa-football-cfp-notre-dame-cotton-bowl-matchup-college-football-playoffs/74752891",
+          "https://ahsfhs.org/college/teams2/opponenttotals.asp?Team=Iowa",
+          "https://hawkfanatic.com/2026/06/27/after-nearly-60-years-time-for-iowa-and-notre-dame-to-renew-football-rivalry/"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 24,
+      "a_wins": 13,
+      "b_wins": 8,
+      "ties": 3,
+      "last": {
+        "season": 1968,
+        "winner": "Notre Dame",
+        "score": "51-28",
+        "bowl": null
+      },
+      "sources": [
+        "https://www.uhnd.com/football/opponents/iowa/",
+        "https://www.kcci.com/article/iowa-football-cfp-notre-dame-cotton-bowl-matchup-college-football-playoffs/74752891",
+        "https://ahsfhs.org/college/teams2/opponenttotals.asp?Team=Iowa",
+        "https://hawkfanatic.com/2026/06/27/after-nearly-60-years-time-for-iowa-and-notre-dame-to-renew-football-rivalry/"
+      ]
+    },
+    "facts": [
+      {
+        "text": "The Cotton Bowl is Iowa's first appearance in that bowl.",
+        "sources": [
+          "https://www.kcci.com/article/iowa-football-cfp-notre-dame-cotton-bowl-matchup-college-football-playoffs/74752891",
+          "https://sports.yahoo.com/college-football/articles/notre-dame-vs-iowa-three-120222152.html"
+        ]
+      },
+      {
+        "text": "Notre Dame reached the CFP National Championship after the 2024 season, losing 34-23 to Ohio State.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2025_College_Football_Playoff_National_Championship",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/87/schedule?season=2024&seasontype=3"
+        ]
+      }
+    ],
+    "notes": "Dropped 'first postseason meeting' from the blurb: only one source (Yahoo/On3) said it, though all 24 meetings ran 1921-1968 in the regular season. Notre Dame has no conference title game, so its last game is the Syracuse win."
+  },
+  {
+    "teams": [
+      "UTAH",
+      "ND"
+    ],
+    "blurb": "Utah earned a first round bye as a top four seed after beating Texas Tech 34-33 for its first Big 12 title. Notre Dame also had a top four bye after closing the regular season with a 52-17 win at Syracuse. They have met once, a 28-3 Notre Dame win in 2010.",
+    "blurb_claims": [
+      {
+        "claim": "Utah had a first-round bye as a top-four (No. 2) seed.",
+        "sources": [
+          "https://kutv.com/sports/college/utah-earns-first-round-bye-byu-secures-home-game-in-college-football-playoff",
+          "https://www.eastidahonews.com/2026/12/no-2-seed-utah-is-headed-to-the-fiesta-bowl-for-college-football-playoff-quarterfinal/"
+        ]
+      },
+      {
+        "claim": "Utah beat Texas Tech 34-33 in the Big 12 Championship Game, the program's first Big 12 title.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/254/schedule?season=2026&seasontype=2",
+          "https://www.eastidahonews.com/2026/12/no-2-seed-utah-is-headed-to-the-fiesta-bowl-for-college-football-playoff-quarterfinal/",
+          "https://kutv.com/sports/college/utah-comes-from-behind-to-win-first-big-12-championship"
+        ]
+      },
+      {
+        "claim": "Notre Dame had a first-round bye as a top-four (No. 3) seed.",
+        "sources": [
+          "https://www.fox32chicago.com/sports/notre-dame-football-gets-no-3-seed-first-round-bye-college-football-playoff",
+          "https://kutv.com/sports/college/utah-earns-first-round-bye-byu-secures-home-game-in-college-football-playoff"
+        ]
+      },
+      {
+        "claim": "Notre Dame closed its regular season with a 52-17 win at Syracuse.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/87/schedule?season=2026&seasontype=2",
+          "https://chicago.suntimes.com/college-sports/2026/11/28/nd-dismantles-syracuse-to-close-out-regular-season",
+          "https://www.yourvalley.net/stories/notre-dame-solidifies-playoff-position-in-dominating-52-17-victory-over-syracuse,744902"
+        ]
+      },
+      {
+        "claim": "Utah and Notre Dame have met once, Notre Dame winning 28-3 at Notre Dame Stadium on Nov. 13, 2010.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/254/schedule?season=2010&seasontype=2",
+          "https://en.wikipedia.org/wiki/2010_Utah_Utes_football_team"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 1,
+      "a_wins": 0,
+      "b_wins": 1,
+      "ties": 0,
+      "last": {
+        "season": 2010,
+        "winner": "Notre Dame",
+        "score": "28-3",
+        "bowl": null
+      },
+      "sources": [
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/254/schedule?season=2010&seasontype=2",
+        "https://en.wikipedia.org/wiki/2010_Utah_Utes_football_team"
+      ]
+    },
+    "facts": [
+      {
+        "text": "This is Utah's first College Football Playoff appearance.",
+        "sources": [
+          "https://kutv.com/sports/college/utah-earns-first-round-bye-byu-secures-home-game-in-college-football-playoff",
+          "https://www.eastidahonews.com/2026/12/no-2-seed-utah-is-headed-to-the-fiesta-bowl-for-college-football-playoff-quarterfinal/"
+        ]
+      },
+      {
+        "text": "Notre Dame reached the CFP National Championship after the 2024 season, losing 34-23 to Ohio State.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/2025_College_Football_Playoff_National_Championship",
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/87/schedule?season=2024&seasontype=3"
+        ]
+      }
+    ],
+    "notes": "ESPN's API shows the 2010 game as the only Utah vs Notre Dame meeting 2001-2026, and the 2010 Utah season page calls it the first ever meeting. Blurb avoids quarterfinal results, per brief."
+  },
+  {
+    "teams": [
+      "MIA",
+      "IOWA"
+    ],
+    "blurb": "Miami opened its Playoff run with a 35-33 win over Texas Tech in double overtime. Iowa won in its Playoff debut, edging Tennessee 25-24 on the road. Miami has won all four meetings in the series, most recently 24-7 at Iowa in 1992.",
+    "blurb_claims": [
+      {
+        "claim": "Miami beat Texas Tech 35-33 in double overtime in the first round.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2390/schedule?season=2026&seasontype=3",
+          "https://www.cbsnews.com/miami/news/texas-tech-miami-college-football-playoff-double-overtime-december-2026/",
+          "https://www.fiestasportsfoundation.org/news/2026/12/19/no-7-miami-advances-to-cfp-quarterfinal-at-the-vrbo-fiesta-bowl-to-face-no-2-utah.aspx"
+        ]
+      },
+      {
+        "claim": "Iowa's first-round game was its first College Football Playoff appearance.",
+        "sources": [
+          "https://www.espn.com/college-football/story/_/id/50830042/iowa-moves-cfp-thriller-vs-tennessee",
+          "https://sports.yahoo.com/college-football/articles/iowa-upsets-tennessee-25-24-204928598.html"
+        ]
+      },
+      {
+        "claim": "Iowa beat Tennessee 25-24 at Tennessee in the first round.",
+        "sources": [
+          "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2294/schedule?season=2026&seasontype=3",
+          "https://www.espn.com/college-football/story/_/id/50830042/iowa-moves-cfp-thriller-vs-tennessee",
+          "https://www.washingtontimes.com/news/2026/dec/19/iowa-upsets-tennessee-25-24-first-round-college-football-playoff/"
+        ]
+      },
+      {
+        "claim": "Miami (FL) is 4-0 against Iowa, the last meeting a 24-7 Miami win at Kinnick Stadium on Sept. 5, 1992.",
+        "sources": [
+          "https://ahsfhs.org/college/teams2/opponenttotals.asp?Team=Iowa",
+          "https://www.winsipedia.com/miami-fl/vs/iowa",
+          "https://en.wikipedia.org/wiki/1992_Iowa_Hawkeyes_football_team",
+          "https://en.wikipedia.org/wiki/1992_Miami_Hurricanes_football_team"
+        ]
+      }
+    ],
+    "series": {
+      "meetings": 4,
+      "a_wins": 4,
+      "b_wins": 0,
+      "ties": 0,
+      "last": {
+        "season": 1992,
+        "winner": "Miami",
+        "score": "24-7",
+        "bowl": null
+      },
+      "sources": [
+        "https://ahsfhs.org/college/teams2/opponenttotals.asp?Team=Iowa",
+        "https://www.winsipedia.com/miami-fl/vs/iowa",
+        "https://en.wikipedia.org/wiki/1992_Iowa_Hawkeyes_football_team",
+        "https://en.wikipedia.org/wiki/1992_Miami_Hurricanes_football_team"
+      ]
+    },
+    "facts": [
+      {
+        "text": "Their last meeting, a 24-7 Miami win in 1992, was the first night game ever played at Kinnick Stadium.",
+        "sources": [
+          "https://hawkeyesports.com/news/2007/09/03/iowa-to-play-under-the-lights",
+          "https://hawkeyerecap.com/game.asp?id=335"
+        ]
+      }
+    ],
+    "notes": "Series 4-0 from ahsfhs.org (Iowa 0-4 vs 'Miami', points 34-130, which matches the 1950 14-6, 1966 44-0, 1990 48-21 and 1992 24-7 games listed by hawkeyerecap.com) and Winsipedia's series page (seen in search results only; the page itself blocked fetching). The 1992 score is confirmed by both schools' 1992 Wikipedia season pages. ESPN's API shows no Miami vs Iowa game 2001-2026."
+  }
+]
