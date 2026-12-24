@@ -6308,12 +6308,8 @@ button.mu__card:focus-visible {
 /* Option 1's hero with option B's bracket (Grant, 2026-12-12). */
 .br-hero {
   position: relative;
-  /* The first screen is the bracket's, down to the tab bar (Grant, 2026-12-19); the round
-     pager and the games start below it. 179px is the header, the gap above this card and
-     the tab bar, measured at 390 x 844. The bracket centres in whatever is left. */
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100svh - var(--safe-top) - var(--safe-bottom) - 179px);
+  /* The bracket keeps its own proportions: stretched tall to fill the first screen it
+     looked "way off" (Grant, 2026-12-19). A little less side padding lets it run wider. */
   margin-top: 4px;
   padding: 14px 6px 12px;
   border-radius: 18px;
@@ -6366,8 +6362,7 @@ button.mu__card:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  margin: auto 0;
-  padding-top: 12px;
+  margin-top: 12px;
 }
 .brt-round {
   font-family: 'Big Shoulders Display', var(--display);
