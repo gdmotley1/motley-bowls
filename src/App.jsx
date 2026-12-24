@@ -9,6 +9,7 @@ import ProfileCard from './components/ProfileCard.jsx'
 import SignIn from './screens/SignIn.jsx'
 import Picks from './screens/Picks.jsx'
 import Board from './screens/Board.jsx'
+import Mark from './components/Mark.jsx'
 import Playoff from './screens/Playoff.jsx'
 import Standings from './screens/Standings.jsx'
 import Entries from './screens/Entries.jsx'
@@ -177,41 +178,31 @@ export default function App() {
       <Sheet open={menu} onClose={() => setMenu(false)} label="Account">
         {menu && <ProfileCard me={me} />}
         <div className="prow-list">
+          {/* Your team and a gold Change (Grant, 2026-12-23, option 15 of four). The row it
+              replaced had a shield icon: "AI slop". No icons on these rows. */}
           <button
-            className="prow"
+            className="pteam"
+            aria-label={me.team_id ? `Change your logo, now ${myTeam?.school || 'set'}` : 'Pick your logo'}
             onClick={() => {
               setMenu(false)
               setPicker(true)
             }}
           >
-            <span className="prow__ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z" /></svg>
-            </span>
-            <span className="prow__txt">
-              {me.team_id ? 'Change your logo' : 'Pick your logo'}
-              {myTeam && <small>{myTeam.school}</small>}
-            </span>
-            <span className="prow__chev" aria-hidden="true">›</span>
+            {me.team_id && <Mark id={me.team_id} abbr={myTeam?.abbr} size={48} />}
+            <b className={(myTeam?.school || '').length > 11 ? 'is-long' : ''}>
+              {me.team_id ? myTeam?.school : 'No logo yet'}
+            </b>
+            <span className="pteam__go">{me.team_id ? 'Change' : 'Pick one'}</span>
           </button>
           {me.is_admin && (
             <button
-              className="prow"
+              className="pteam pteam--plain"
               onClick={() => {
                 setMenu(false)
                 setEntries(true)
               }}
             >
-              <span className="prow__ic" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="9" cy="8" r="3.2" />
-                  <path d="M3 19c.6-3.5 3-5 6-5s5.4 1.5 6 5M16 5.5a3 3 0 010 5.6M18 14.5c1.6.6 2.6 2 3 4.5" />
-                </svg>
-              </span>
-              <span className="prow__txt">
-                Manage entries
-                <small>Everyone in the pool, reset a PIN</small>
-              </span>
-              <span className="prow__chev" aria-hidden="true">›</span>
+              Manage entries
             </button>
           )}
         </div>

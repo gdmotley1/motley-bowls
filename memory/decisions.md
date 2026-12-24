@@ -140,3 +140,11 @@ plain grey in the quarter's lettering (option 8 of five; he passed on glowing go
 at halftime HALFTIME takes the whole bar. The down comes from ESPN's
 `situation`, which is blank between plays; leave that side empty, never the TV channel
 ("no idea what CW is").
+
+## The profile sheet's rows carry no icons
+
+Grant, 2026-12-23, option 15 of four: under the gold card, your team's real logo and school
+name with a gold Change button. The row it replaced had a shield icon ("That looks like AI
+slop"). Manage entries (admins only) is a plain button.
+
+**How to apply:** `.pteam` in `App.jsx`; `tests/test_smoke.py` fails on any svg in the sheet.

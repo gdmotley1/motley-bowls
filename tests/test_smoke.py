@@ -661,7 +661,9 @@ def test_series_is_a_tug_of_war_and_the_profile_is_a_trading_card():
     assert not any(re.search(r"\d+-\d+", l) for l in lines)  # nothing that reads as a score
     app = read("src", "App.jsx")
     sheet = app[app.index('label="Account"'):app.index('label="Manage entries"')]
-    assert "<ProfileCard" in sheet and "prow" in sheet and "prow-out" in sheet
+    assert "<ProfileCard" in sheet and "pteam" in sheet and "prow-out" in sheet
+    # Grant, 2026-12-23, option 15: your team's real logo and a gold Change, no icons.
+    assert "<svg" not in sheet and "<Mark id={me.team_id}" in sheet and "pteam__go" in sheet
     assert ">\n          Done" not in sheet and "btn btn--led" not in sheet  # the X closes it
     card = read("src", "components", "ProfileCard.jsx")
     assert all(k in card for k in ("'Place'", "'Points'", "'Record'", "overallStandings"))
