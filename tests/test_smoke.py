@@ -667,15 +667,6 @@ def test_series_is_a_tug_of_war_and_the_profile_is_a_trading_card():
     assert all(k in card for k in ("'Place'", "'Points'", "'Record'", "overallStandings"))
 
 
-def test_board_keeps_finished_bowls_in_kickoff_order():
-    # Grant, 2026-12-16: finals sank to the bottom and "most people will assume theyre gone".
-    src = read("src", "screens", "Board.jsx")
-    assert "new Date(a.kickoff) - new Date(b.kickoff)" in src
-    assert ".reverse()" not in src
-    assert "!g.winner_abbr), ...games" not in src
-
-
-
 def test_bowls_grade_themselves_on_pg_cron():
     # Grant, 2026-12-17: standings sat stale because nothing wrote results on a schedule.
     sql = read("migrations", "008_bowl_scores_on_cron.sql")

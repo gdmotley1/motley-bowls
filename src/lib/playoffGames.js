@@ -1,3 +1,4 @@
+import { liveDown } from './espn.js'
 import { useEffect, useState } from 'react'
 import { TEAMS } from './bracket.js'
 
@@ -55,6 +56,7 @@ export function toGame(ev, a, b) {
     // just the check mark"). Null until kickoff.
     state: comp.status?.type?.state || ev.status?.type?.state || 'pre',
     status_detail: comp.status?.type?.shortDetail || ev.status?.type?.shortDetail || null,
+    down: liveDown(comp),
     home_score: score(home),
     away_score: score(away),
   }

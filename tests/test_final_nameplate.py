@@ -35,7 +35,6 @@ def test_a_final_has_one_nameplate_row():
     plate = final[final.index('<header className="jb-plate">'): final.index("</header>")]
     assert 'className="jb-bowl"' in plate and 'className="jb-pill is-final"' in plate
     assert "jb-game__hd" not in final  # not the stacked header
-    assert 'data-game={game.game_id}' in final  # the strip's Next game button still finds it
     assert "justify-content: space-between" in rule(".jb-plate")
     assert "flex: none" in rule(".jb-plate .jb-pill")
 

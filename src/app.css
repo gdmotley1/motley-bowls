@@ -2007,59 +2007,72 @@
   color: var(--jb-dim);
 }
 
-/* Next game, in the strip once a bowl is final (option 2B, 2026-12-16). Gold is the
-   selection colour and always carries dark lettering. 36px tall inside the strip's own
-   padding, so the tap area is the full 44+. */
-.jb-next {
-  display: inline-flex;
+/* Games | Results at the top of the Board (option 2, 2026-12-23). Gold is the selection
+   colour and always carries dark lettering. */
+.jb-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--jb-black);
+  box-shadow: inset 0 0 0 1px #1c212a;
+}
+
+.jb-switch button {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 6px;
   border: 0;
   border-radius: 4px;
-  background: #ffc83d;
-  color: #1a1300;
-  font: inherit;
-  font-size: 18px;
+  background: none;
+  color: var(--jb-dim);
+  font-family: 'Big Shoulders Display', var(--display);
+  font-size: 22px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.jb-next:active {
-  transform: scale(0.97);
+.jb-switch button[aria-pressed='true'] {
+  background: #ffc83d;
+  color: #1a1300;
 }
 
-.jb-next svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.jb-onair {
+.jb-switch__live {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 2px 12px;
+  gap: 6px;
+  padding: 3px 8px;
   border-radius: 3px;
   background: var(--jb-red);
   color: #ffffff;
-  box-shadow: 0 0 18px rgba(255, 59, 48, 0.7);
+  font-size: 16px;
+  line-height: 1.1;
 }
 
-.jb-onair i,
-.jb-pill.is-live i {
+.jb-switch__live i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.jb-switch__n {
+  font-size: 19px;
+}
+
+.jb-live i {
   display: block;
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--jb-red);
   animation: jb-blink 1.2s steps(1) infinite;
 }
 
@@ -2237,8 +2250,93 @@
   box-shadow: inset 0 0 0 1px #1c212a;
 }
 
+/* The live scorebug (option 5, 2026-12-23): the two rows locked into one block over a dark
+   bar. The clock is plain grey lettering; nothing on it is a light surface. */
 .jb-game.is-live {
-  box-shadow: inset 0 0 0 1px rgba(255, 59, 48, 0.6), 0 0 18px rgba(255, 59, 48, 0.18);
+  box-shadow: inset 0 0 0 1px #343c49;
+}
+
+.jb-live {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #ff5147;
+}
+
+.jb-bug {
+  overflow: hidden;
+  border-radius: 5px;
+  background: #06080b;
+  box-shadow: 0 0 0 1px #3a4250;
+}
+
+.jb-bug .jb-team {
+  margin-top: 0;
+  border-radius: 0;
+}
+
+.jb-bug .jb-team + .jb-team {
+  border-top: 1px solid #06080b;
+}
+
+.jb-bug__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-top: 1px solid #2a323e;
+  background: linear-gradient(180deg, #161b23, #0c0f14);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.jb-bug__clock,
+.jb-bug__down {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jb-bug__clock {
+  color: var(--jb-white);
+}
+
+.jb-bug__clock b {
+  font-weight: 900;
+  color: var(--jb-dim);
+}
+
+/* Halftime: the word centered between two rules, nothing else on the bar. */
+.jb-bug__bar.is-half {
+  gap: 14px;
+  font-size: 24px;
+  letter-spacing: 0.16em;
+}
+
+.jb-bug__bar.is-half::before,
+.jb-bug__bar.is-half::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: #3a4250;
+}
+
+.jb-bug__down em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--jb-dim);
 }
 
 .jb-game__hd {
@@ -2271,12 +2369,6 @@
   background: #10141b;
   color: #8b95a4;
   box-shadow: inset 0 0 0 1px #2a323e;
-}
-
-.jb-pill.is-live {
-  background: var(--jb-red);
-  color: #ffffff;
-  box-shadow: 0 0 16px rgba(255, 59, 48, 0.65);
 }
 
 .jb-pill.is-soon {
@@ -7694,14 +7786,6 @@ button.mu__card:focus-visible {
   background: transparent;
   color: #ff6b6b;
   font: 800 15px/1 var(--ui, Inter, sans-serif);
-}
-
-/* A live Playoff game: the clock and the Matchup button share one row, where the Board
-   stacks the clock over the line (Grant, 2026-12-19). */
-.br-live .jb-game__hd {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
 }
 
 /* --- the bracket: gold broadcast look, logos only (Grant, 2026-12-19) ------------------

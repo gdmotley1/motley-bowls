@@ -30,9 +30,9 @@ const TABS = [
 
 export default function App() {
   const [me, setMe] = useState(undefined) // undefined = still checking
-  // The app opens on Standings, every time (Grant, 2026-12-19, asked again after the
-  // revert in ad946de). No jump to the Board once the card loads.
-  const [tab, setTab] = useState('standings')
+  // The app opens on the Board, every time (Grant, 2026-12-23, reversing Standings from
+  // 2026-12-19). It starts there; nothing jumps once the card loads.
+  const [tab, setTab] = useState('board')
   const [menu, setMenu] = useState(false)
   const [picker, setPicker] = useState(false)
   const [welcome, setWelcome] = useState(false)
@@ -51,7 +51,7 @@ export default function App() {
     if (me !== undefined) document.getElementById('splash')?.remove()
   }, [me])
 
-  /* The header's game count. Where to land is not decided here: always Standings. */
+  /* The header's game count. Where to land is not decided here: always the Board. */
   useEffect(() => {
     if (!me) return
     api
@@ -106,7 +106,7 @@ export default function App() {
     await api.signOut()
     setMenu(false)
     setMe(null)
-    setTab('standings')
+    setTab('board')
   }, [])
 
   if (me === undefined) return null

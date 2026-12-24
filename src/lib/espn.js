@@ -88,6 +88,7 @@ export async function fetchLiveScores(games, previous) {
       home_score: scoreFor('home'),
       // "11:34 - 4th" rather than "11:34 - 4th Quarter": the chip is a phone wide.
       status_detail: status.shortDetail || status.detail || null,
+      down: liveDown(comp),
       completed: !!status.completed,
     })
   }
@@ -112,6 +113,16 @@ export function liveWinner(game, live) {
   return l.home_score > l.away_score ? game.home_abbr : game.away_abbr
 }
 
+/**
+ * The down and where the ball is, for the live scorebug: { down: '2nd & 8', spot: 'UNM 47' }.
+ * ESPN drops it between plays, on kickoffs and at the half, so null is normal.
+ */
+export function liveDown(comp) {
+  const s = comp?.situation
+  if (!(s?.down > 0) || !s.shortDownDistanceText) return null
+  return { down: s.shortDownDistanceText, spot: s.possessionText || null }
+}
+
 /** A game row with the live score, status and winner laid over the database values. */
 export function withLive(game, live) {
   const l = live?.get(String(game.game_id))
@@ -121,6 +132,7 @@ export function withLive(game, live) {
     away_score: l.away_score ?? game.away_score,
     home_score: l.home_score ?? game.home_score,
     status_detail: l.status_detail || game.status_detail,
+    down: l.down ?? null,
     winner_abbr: liveWinner(game, live),
   }
 }

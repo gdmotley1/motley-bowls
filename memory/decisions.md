@@ -111,3 +111,32 @@ bracket lines on 2026-12-19 (logo to logo, flowing curves, a rigid broadcast bra
 `tests/test_bracket_flow.py` holds all three. Mock options by dropping markup into the
 demo page (`?demo=1&at=2027-01-10`) at 390 wide, not in a standalone page: the real fonts
 and colors are what he judges.
+
+## The Board opens the app, with Games and Results behind a switch
+
+Grant, 2026-12-23, option 2 of three ("build 2"): a gold two-way switch at the top of the
+Board, where Next game was. Games is live first, then upcoming, soonest first. Results is
+the finals only, newest first, with its count always showing. The app opens on the Board,
+reversing the 2026-12-19 call to open on Standings.
+
+**Why:** 12 finals sat above the live game. Finals sank to the bottom until 2026-12-16 and
+"most people will assume theyre gone"; a visible Results button keeps them in sight.
+
+**How to apply:** `boardLists` in `src/lib/boardOrder.js` decides both lists, checked by
+`tests/board_order_check.mjs`. With every bowl final it opens on Results. The opening tab is
+the starting state in `App.jsx`, never a jump after load (iPhone scrolling trouble followed
+the 2026-12-19 change, cause never found).
+
+## A live game is a dark scorebug
+
+Grant, 2026-12-23, option 5 of four (numbered 4 to 7): both team rows locked into one block
+with the quarter, clock, down and ball spot in a bar underneath, "Live" in plain red text on
+the nameplate and the spread at the foot. He disliked the red pill round the clock, and the
+mockup's white clock box: "that does not go with the app at all".
+
+**How to apply:** `LiveBug` and `LivePlate` in `Board.jsx`, used by the Board and the Playoff
+tab. No light surfaces on it. The clock is
+plain grey in the quarter's lettering (option 8 of five; he passed on glowing gold digits), and
+at halftime HALFTIME takes the whole bar. The down comes from ESPN's
+`situation`, which is blank between plays; leave that side empty, never the TV channel
+("no idea what CW is").

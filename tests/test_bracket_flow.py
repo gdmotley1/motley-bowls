@@ -103,11 +103,11 @@ def test_playoff_cards_show_the_score_from_kickoff():
     assert 'home_score: score(home)' in games and 'setTick' in games  # refreshes while live
 
 
-def test_the_app_opens_on_standings():
-    # Grant, 2026-12-19, asked again after the ad946de revert: "make the app load onto the
-    # standings page". No jump to the Board after the card loads, no opening animation.
+def test_the_app_opens_on_the_board():
+    # Grant, 2026-12-23: "instead of going to standings, it should go to board like it was
+    # before". It starts there: no jump after the card loads, no opening animation.
     app = read('src', 'App.jsx')
-    assert "useState('standings')" in app and "setTab('board')" not in app
+    assert "useState('board')" in app and "'standings')" not in app and app.count("setTab('board')") == 1
     assert 'is-opening' not in app and 'is-leaving' not in app
 
 

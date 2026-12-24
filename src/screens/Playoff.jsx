@@ -5,7 +5,7 @@ import { Portal, Rank, Sheet, Spinner } from '../components/ui.jsx'
 import Matchup from '../components/Matchup.jsx'
 import BracketTree from '../components/BracketTree.jsx'
 import Mark from '../components/Mark.jsx'
-import { ScoreRow } from './Board.jsx'
+import { LiveBug, LivePlate, Odds, ScoreRow } from './Board.jsx'
 import { kickoffLabel } from '../lib/format.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
@@ -294,19 +294,22 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
     )
   }
   /* A game being played reads as the Board shows one live (Grant, 2026-12-19: "make that
-     the style for the game when it looks live"): the round over a red pill with the clock,
-     each school's lit row and LED score, an arrow at the leader. The Matchup button stays
-     where the Board has the line, because it holds the live win probability. Who picked
+     the style for the game when it looks live"): the round and Live
+     over the scorebug. The Preview button sits beside the line at the foot, because it holds
+     the live win probability. Who picked
      whom below is unchanged. */
   if (played && !final && a && b) {
     return (
       <article className="jb-game is-live br-live" data-slot={slot.slot}>
-        <h4 className="jb-bowl">{slotTitle(slot)}</h4>
-        <header className="jb-game__hd">
-          <span className="jb-pill is-live">
-            <i />
-            {game.status_detail || 'Live'}
-          </span>
+        <LivePlate name={slotTitle(slot)} />
+        <LiveBug game={game}>
+          {['away', 'home'].map((side) => (
+            <ScoreRow key={side} game={game} side={side} teamOf={teamOf} ranks={SEEDS} leader={lead} showScore />
+          ))}
+        </LiveBug>
+        <Sides slot={slot} teams={[a, b]} won={world.winner[slot.slot]} entries={entries} me={me} teamOf={teamOf} />
+        <footer className="jb-foot">
+          <Odds game={game} />
           <button
             className="grow__preview"
             onClick={onPreview}
@@ -316,11 +319,7 @@ function SlotCard({ slot, slots, picks, world, open, mark, locked, teamOf, onPic
             Preview
             <b aria-hidden="true">&rsaquo;</b>
           </button>
-        </header>
-        {['away', 'home'].map((side) => (
-          <ScoreRow key={side} game={game} side={side} teamOf={teamOf} ranks={SEEDS} leader={lead} showScore />
-        ))}
-        <Sides slot={slot} teams={[a, b]} won={world.winner[slot.slot]} entries={entries} me={me} teamOf={teamOf} />
+        </footer>
       </article>
     )
   }

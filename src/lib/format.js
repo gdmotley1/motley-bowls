@@ -159,3 +159,13 @@ export function bowlName(game) {
   const lead = SPONSORS.find((x) => b.startsWith(`${x} `))
   return lead ? b.slice(lead.length + 1) : b
 }
+
+/**
+ * ESPN's live status as the scorebug's two parts: "1:30 - 2nd" is { quarter: '2nd',
+ * clock: '1:30' }. Anything with no clock running ("Halftime", "End of 3rd", "Delayed")
+ * comes back whole, as the quarter.
+ */
+export function clockParts(detail) {
+  const m = /^(\d*:\d\d(?:\.\d)?) - (.+)$/.exec((detail || '').trim())
+  return m ? { quarter: m[2], clock: m[1] } : { quarter: (detail || '').trim() || 'Live', clock: null }
+}

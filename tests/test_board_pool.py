@@ -24,7 +24,7 @@ def test_board_has_no_pool_section():
 
 def test_strip_leads_into_the_games():
     games = BOARD.index('<section className="jb-games"')
-    strip = BOARD.rindex('className="jb-strip"', 0, games)
+    strip = BOARD.rindex('className="jb-switch"', 0, games)
     assert "<section" not in BOARD[strip:games]
 
 
@@ -37,7 +37,7 @@ CSS = (ROOT / "src/app.css").read_text(encoding="utf-8")
 def test_pick_bar_sits_inside_the_wall():
     games = BOARD.index('<section className="jb-games"')
     wall = BOARD.rindex('<div className="jb-wall">', 0, games)
-    strip = BOARD.rindex('className="jb-strip"', 0, games)
+    strip = BOARD.rindex('className="jb-switch"', 0, games)
     assert BOARD.count("<PickNudge") == 1
     assert wall < BOARD.index("<PickNudge") < strip
 
@@ -85,19 +85,25 @@ def test_team_bars_keep_their_color_until_a_score_shows():
     assert "#07080b" not in pre and "70%, #000)" in pre
 
 
-# Option 2B (Grant, 2026-12-16): once a bowl is final, the strip carries the count on the
-# left and a gold Next game button on the right that scrolls to the first unfinished bowl.
-def test_strip_has_a_next_game_button_once_a_bowl_is_final():
+# Option 2 of 3 (Grant, 2026-12-23): Games and Results, a switch where Next game was. Live
+# first, then upcoming; finals only under Results, newest first.
+def test_board_lists_put_live_first_and_newest_result_first():
+    import shutil, subprocess
+    node = shutil.which("node")
+    assert node, "node is needed for this check"
+    r = subprocess.run([node, str(ROOT / "tests/board_order_check.mjs")], capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "boardLists(games)" in BOARD and "lists[view].map" in BOARD
+
+
+def test_results_are_always_one_tap_away():
+    # Finals that left the list were once taken for gone (2026-12-16), so the Results
+    # button and its count show whatever is selected.
     games = BOARD.index('<section className="jb-games"')
-    strip = BOARD[BOARD.rindex('className="jb-strip"', 0, games):games]
-    assert 'className="jb-next"' in strip and "Next game" in strip
-    assert strip.index("{next ? (") < strip.index("{score.graded}/{score.slateSize} final") < strip.index("jb-next")
-    assert "finals.length > 0 ? ordered.find((g) => !g.winner_abbr) : null" in BOARD
-    assert "data-game={game.game_id}" in BOARD          # the tile it scrolls to
-    assert "querySelector('.apphdr')" in BOARD          # lands under the sticky header
-    rule = CSS[CSS.index(".jb-next {"):]
-    rule = rule[: rule.index("}")]
-    assert "font-size: 18px" in rule and "#1a1300" in rule
+    switch = BOARD[BOARD.rindex('className="jb-switch"', 0, games):games]
+    assert switch.count("aria-pressed=") == 2 and "{lists.results.length}" in switch
+    assert "Next game" not in BOARD and "jb-next" not in CSS
+    assert "lists.games.length ? 'games' : 'results'" in BOARD
 
 
 # 2026-12-16: ESPN 400s a date range and the Board and Standings froze silently.

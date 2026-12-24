@@ -6,10 +6,11 @@ import Led from '../components/Led.jsx'
 import Mark from '../components/Mark.jsx'
 import { IconLock, Rank, Spinner } from '../components/ui.jsx'
 import { withLive } from '../lib/espn.js'
+import { boardLists } from '../lib/boardOrder.js'
 import { weekScore } from '../lib/weekScore.js'
 import { useLiveScores } from '../lib/useLiveScores.js'
 import { rankOf, useRanks } from '../lib/useRanks.js'
-import { bowlName, dateRangeLabel, kickoffLabel } from '../lib/format.js'
+import { bowlName, clockParts, kickoffLabel } from '../lib/format.js'
 import { useTeams } from '../lib/teams.js'
 import { pairPanels, schoolPanel } from '../lib/schoolField.js'
 
@@ -37,6 +38,7 @@ export default function Board({ me, onNavigate }) {
   const [rows, setRows] = useState(() => api.peek('board') ?? null)
   const [roster, setRoster] = useState(() => api.peek('entries') ?? null)
   const [error, setError] = useState(null)
+  const [picked, setPicked] = useState(null) // which list was tapped, null until one is
   const teams = useTeams()
 
   useEffect(() => {
@@ -98,53 +100,35 @@ export default function Board({ me, onNavigate }) {
     )
 
   const finals = games.filter((g) => g.winner_abbr)
-  const dates = dateRangeLabel(games.map((g) => g.kickoff))
-  /* Every bowl stays where it was, in kickoff order, finals included. They used to sink to
-     the bottom and the family took them for gone (Grant, 2026-12-16: "most people will
-     assume theyre gone, even i did"). */
-  const ordered = [...games].sort((a, b) => new Date(a.kickoff) - new Date(b.kickoff) || a.game_id - b.game_id)
-  /* The first bowl not yet final, live ones included: where Next game scrolls to. Shown
-     only once something is final, since before that the first tile already is the next. */
-  const next = finals.length > 0 ? ordered.find((g) => !g.winner_abbr) : null
+  /* Games and Results, a switch at the top (Grant, 2026-12-23, option 2 of 3).
+     Finals sank to the bottom until 2026-12-16 and the family took them for gone; here
+     they leave the list but the Results button, with its count, is always on screen.
+     Before anyone taps, it opens on Games, or on Results once every bowl is final. */
+  const lists = boardLists(games)
+  const view = picked ?? (lists.games.length ? 'games' : 'results')
 
   return (
     <div className="jb">
       <div className="jb-wall">
         <PickNudge games={games} onGo={() => onNavigate?.('picks')} />
-        <div className="jb-strip">
-          {/* Option 2B (Grant, 2026-12-16): once a game is final the count moves left and a
-              Next game button takes the right, because finals stay at the top and people
-              scrolled past them thinking the rest were gone. Before the first final and
-              after the last, the dates are back. */}
-          {next ? (
-            <span className="num">
-              {score.graded}/{score.slateSize} final
-            </span>
-          ) : (
-            <span>{dates || 'Bowl season'}</span>
-          )}
-          {score.playing > 0 && (
-            <span className="jb-onair">
-              <i />
-              {score.playing} live
-            </span>
-          )}
-          {next ? (
-            <button type="button" className="jb-next" onClick={() => jumpTo(next.game_id)}>
-              Next game
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 5v14M5 12l7 7 7-7" />
-              </svg>
-            </button>
-          ) : (
-            <span className="num">
-              {score.graded}/{score.slateSize} final
-            </span>
-          )}
+        <div className="jb-switch" role="group" aria-label="Show">
+          <button type="button" aria-pressed={view === 'games'} onClick={() => setPicked('games')}>
+            Games
+            {score.playing > 0 && (
+              <span className="jb-switch__live">
+                <i />
+                {score.playing} live
+              </span>
+            )}
+          </button>
+          <button type="button" aria-pressed={view === 'results'} onClick={() => setPicked('results')}>
+            Results
+            <span className="num jb-switch__n">{lists.results.length}</span>
+          </button>
         </div>
 
-        <section className="jb-games" aria-label="Games">
-          {ordered.map((g) => (
+        <section className="jb-games" aria-label={view === 'games' ? 'Games' : 'Results'}>
+          {lists[view].map((g) => (
             <GameTile
               key={g.game_id}
               game={g}
@@ -156,21 +140,17 @@ export default function Board({ me, onNavigate }) {
             />
           ))}
         </section>
+        {lists[view].length === 0 && (
+          <section className="jb-empty">
+            <h2>{view === 'games' ? 'All done' : 'No results yet'}</h2>
+            <p>{view === 'games' ? 'Every bowl is final. Tap Results to see them.' : 'Finished bowls show up here.'}</p>
+          </section>
+        )}
       </div>
 
       {finals.length > 0 && <Crawl games={finals} />}
     </div>
   )
-}
-
-/** Scroll a game's tile to just under the sticky header, which the page scrolls beneath. */
-function jumpTo(gameId) {
-  const tile = document.querySelector(`[data-game="${gameId}"]`)
-  if (!tile) return
-  const header = document.querySelector('.apphdr')?.getBoundingClientRect().height ?? 0
-  const top = tile.getBoundingClientRect().top + window.scrollY - header - 10
-  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' })
 }
 
 /**
@@ -190,7 +170,7 @@ function graded(pick, winner) {
 /** The side a pick is on, by abbreviation, so its chip can carry that school's mark. */
 const idFor = (game, abbr) => (abbr === game.home_abbr ? game.home_id : abbr === game.away_abbr ? game.away_id : null)
 
-function Odds({ game }) {
+export function Odds({ game }) {
   const spread = game.spread_line == null ? null : api.spreadLabel(game)
   const total = api.totalLabel(game)
   if (!spread && !total) return <span className="jb-line" />
@@ -207,7 +187,6 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
   const done = !!game.winner_abbr
   const started = !!game.locked
   const scored = game.home_score != null && game.away_score != null
-  const state = done ? 'final' : started ? 'live' : 'soon'
   /* Who is ahead right now: the winner once it is final, the team in front while it is on,
      nobody at a tie or before kickoff. */
   const leader = done
@@ -228,29 +207,85 @@ function GameTile({ game, picks, roster, me, ranks, teamOf }) {
 
   if (done) return <FinalTile game={game} team={team} crowd={crowd} />
 
+  if (started)
+    return (
+      <article className="jb-game is-live">
+        <LivePlate name={bowlName(game)} />
+        <LiveBug game={game}>
+          {team('away')}
+          {team('home')}
+        </LiveBug>
+        {crowd}
+        <footer className="jb-foot">
+          <Odds game={game} />
+        </footer>
+      </article>
+    )
+
   return (
-    <article className={`jb-game is-${state}`} data-game={game.game_id}>
+    <article className="jb-game is-soon">
       <h4 className="jb-bowl">{bowlName(game)}</h4>
       <header className="jb-game__hd">
-        {state === 'final' && <span className="jb-pill is-final">Final</span>}
-        {state === 'live' && (
-          <span className="jb-pill is-live">
-            <i />
-            {game.status_detail || 'Live'}
-          </span>
-        )}
-        {state === 'soon' && (
-          <span className="jb-pill is-soon">
-            <IconLock />
-            {kickoffLabel(game.kickoff)}
-          </span>
-        )}
+        <span className="jb-pill is-soon">
+          <IconLock />
+          {kickoffLabel(game.kickoff)}
+        </span>
         <Odds game={game} />
       </header>
       {team('away')}
       {team('home')}
       {crowd}
     </article>
+  )
+}
+
+/** A live game's top row: its name, and Live where a finished one says Final. */
+export function LivePlate({ name }) {
+  return (
+    <header className="jb-plate">
+      <h4 className="jb-bowl">{name}</h4>
+      <span className="jb-live">
+        <i />
+        Live
+      </span>
+    </header>
+  )
+}
+
+/**
+ * A game being played, as a TV scorebug: both schools' rows locked into one block, with the
+ * quarter, the clock, the down and the ball along the bottom. Option 5 (Grant, 2026-12-23),
+ * in place of a red pill round the clock, and dark all over: the white clock box in the
+ * mockup "does not go with the app at all". The clock is
+ * the quarter's own lettering in grey (option 8 of five), and at the half the word takes the
+ * whole bar. With no down to show that side is empty:
+ * the TV channel sat there and read as a mystery ("no idea what CW is"). The Playoff tab's
+ * live games use it too.
+ */
+export function LiveBug({ game, children }) {
+  const { quarter, clock } = clockParts(game.status_detail)
+  return (
+    <div className="jb-bug">
+      {children}
+      {/half/i.test(quarter) ? (
+        <div className="jb-bug__bar is-half">
+          <span>Halftime</span>
+        </div>
+      ) : (
+        <div className="jb-bug__bar">
+          <span className="jb-bug__clock">
+            {quarter}
+            {clock && <b className="num">{clock}</b>}
+          </span>
+          {game.down && (
+            <span className="jb-bug__down num">
+              {game.down.down}
+              {game.down.spot && <em>{game.down.spot}</em>}
+            </span>
+          )}
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -302,7 +337,7 @@ function FinalTile({ game, team, crowd }) {
   const total = api.totalLabel(game)
   const line = [spread, total].filter(Boolean).join(' · ')
   return (
-    <article className="jb-game is-final" data-game={game.game_id}>
+    <article className="jb-game is-final">
       <header className="jb-plate">
         <h4 className="jb-bowl">{bowlName(game)}</h4>
         <span className="jb-pill is-final">Final</span>
