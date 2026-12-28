@@ -416,7 +416,7 @@ console.log(JSON.stringify(rows.map(r => [r.id, r.rank, r.points, r.bowl, r.brac
     # record once decided (Grant, 2026-12-11: "count it towards their record too").
     assert got == [[3, 1, 120, 50, 70, 13, 19], [1, 2, 100, 100, 0, 10, 15], [2, 2, 100, 60, 40, 12, 18]]
     st = read("src", "screens", "Standings.jsx")
-    assert "overallStandings(score.players, br)" in st and "usePlayoffResults" in st
+    assert "overallStandings(score.players, br, " in st and "usePlayoffResults" in st
     assert "usePlayoffResults" in read("src", "screens", "Playoff.jsx")
 
 

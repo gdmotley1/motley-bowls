@@ -8,7 +8,7 @@ import { useLiveScores } from '../lib/useLiveScores.js'
 import { weekScore } from '../lib/weekScore.js'
 import { schoolPanel } from '../lib/schoolField.js'
 import { useTeams } from '../lib/teams.js'
-import { bracketStandings, overallStandings } from '../lib/bracket.js'
+import { bracketLeft, bracketStandings, overallStandings } from '../lib/bracket.js'
 import { usePlayoffResults } from '../lib/usePlayoffResults.js'
 
 /**
@@ -58,7 +58,7 @@ export default function Standings({ me }) {
   const players = useMemo(() => {
     if (!score) return null
     const br = bracket?.locked ? bracketStandings(bracket.slots, bracket.entries, playoff) : []
-    return overallStandings(score.players, br)
+    return overallStandings(score.players, br, bracket ? bracketLeft(bracket.slots, playoff) : 0)
   }, [score, bracket, playoff])
 
   // Where everyone stood before today's finals, for the "up 2 today" on each name: the same
@@ -85,6 +85,9 @@ export default function Standings({ me }) {
   const podium = started ? players.slice(0, 3) : []
   const list = started ? players.slice(3) : players
   const panel = (p) => schoolPanel(teamOf(p.team_id), p.color)
+  // The most each person can still finish with (Grant, 2026-12-28, option 1 of four: a quiet
+  // line). For everyone or no one, and gone once there is nothing left to win.
+  const showMax = started && players.some((p) => p.max > p.points)
   const record = (p) => `${p.correct}-${p.played - p.correct}`
 
   return (
@@ -147,6 +150,7 @@ export default function Standings({ me }) {
                 {record(p)}
                 <Moved n={moved(p)} />
               </span>
+              {showMax && <span className="st-pod__max num">{p.max} max</span>}
               <div className="st-pod__step num">{p.rank}</div>
             </div>
           ))}
@@ -166,14 +170,15 @@ export default function Standings({ me }) {
               <Avatar name={p.name} color={p.color} teamId={p.team_id} size={46} />
               <span className="jb-who">
                 <b>
-                  {p.name}
+                  <span className="st-name">{p.name}</span>
                   {p.id === me?.id && <i className="jb-you">You</i>}
+                  <Moved n={moved(p)} />
                 </b>
                 <span className="num">
                   {/* The record counts Playoff picks and the points include them, so no
                       "+20 bracket" note (Grant, 2026-12-19: "we don't need that"). */}
                   {record(p)}
-                  <Moved n={moved(p)} />
+                  {showMax && ` · ${p.max} max`}
                 </span>
               </span>
               <Led className="jb-pts">{p.points}</Led>

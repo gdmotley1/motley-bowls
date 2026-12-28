@@ -50,7 +50,7 @@ def test_standings_rows_carry_no_bracket_note():
     """Grant, 2026-12-19: drop "+20 bracket"; the record and the points already include it."""
     st = (ROOT / "src/screens/Standings.jsx").read_text(encoding="utf-8")
     assert "} bracket`" not in st and "p.bracket" not in st
-    assert "overallStandings(score.players, br)" in st  # bracket still in points and record
+    assert "overallStandings(score.players, br, " in st  # bracket still in points and record
 
 
 def test_a_live_game_uses_the_boards_live_tile():

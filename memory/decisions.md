@@ -148,3 +148,16 @@ name with a gold Change button. The row it replaced had a shield icon ("That loo
 slop"). Manage entries (admins only) is a plain button.
 
 **How to apply:** `.pteam` in `App.jsx`; `tests/test_smoke.py` fails on any svg in the sheet.
+
+## Max points are a quiet line on the Standings
+
+Grant, 2026-12-28, option 1 of four (https://claude.ai/artifact/4zsNPGfe87Ju7iVsvwZwVq): the
+most each person can still finish with. In the list it follows the record ("16-11 · 795 max")
+and the up or down arrow moved beside the name; on the podium it is a gold line under the record.
+
+**Why:** he passed on the max under the big number, on bars, and on a switch that re-ranks.
+
+**How to apply:** `max` in `overallStandings` is bowl max, bracket points, and `bracketLeft`,
+which counts every undecided Playoff game for everyone. Never use `scoreBracket`'s max: it skips
+games with no visible pick and comes out too low. The line shows for everyone or no one, and goes
+away once nothing is left to win. `tests/standings_max_check.mjs` holds the math.

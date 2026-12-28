@@ -7468,6 +7468,19 @@ button.mu__card:focus-visible {
   color: #c9d1dc;
   white-space: nowrap;
 }
+.st-pod__max {
+  margin: -6px 0 6px;
+  font-family: var(--ui);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffd25e;
+  white-space: nowrap;
+}
+/* A long name gives way with an ellipsis; the arrow beside it is never cut. */
+.st-row .jb-who b { display: flex; align-items: baseline; }
+.st-row .st-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.st-row .jb-you,
+.st-row .st-move { flex: none; }
 /* 26px of LED dots read dim over the podium (Grant, 2026-12-13); 36px lights up. */
 .st-pod__pts > span { font-size: 36px; }
 .st-pod__pts.is-gold { color: #ffd25e; --jb-glow: rgba(255, 196, 60, 0.85); --jb-glow2: rgba(255, 160, 40, 0.45); }
@@ -7498,6 +7511,14 @@ button.mu__card:focus-visible {
 }
 .st-list .st-row .jb-rank { width: 34px; height: 36px; font-size: 24px; border-radius: 6px; }
 .jb-panel--crowd.st-list .jb-who b { font-size: 24px; line-height: 1.05; }
+.jb-panel--crowd.st-list .st-row .st-move { margin-left: 6px; font-size: 18px; }
+/* The smallest phones: room for the record, the max and a whole name, from the gaps. */
+@media (max-width: 379px) {
+  .jb-panel--crowd.st-list .st-row { grid-template-columns: 28px 40px minmax(0, 1fr) auto; column-gap: 7px; padding: 0 8px 0 9px; }
+  .st-list .st-row .jb-rank { width: 28px; height: 32px; font-size: 21px; }
+  .st-list .st-row .avatar { width: 40px !important; height: 40px !important; }
+  .jb-panel--crowd.st-list .jb-who b { font-size: 22px; }
+}
 .jb-panel--crowd.st-list .jb-who .num { font-size: 14px; }
 .jb-panel--crowd.st-list .jb-pts > span { font-size: 42px; }
 .st-list { display: flex; flex-direction: column; gap: 8px; }

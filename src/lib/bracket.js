@@ -99,6 +99,17 @@ export function scoreBracket(slots, picks, results) {
   return { points, max, correct, decided, marks }
 }
 
+/**
+ * Playoff points still to be won, the same for everyone: every slot without a winner. Not
+ * scoreBracket's max, which only counts picks it can see. Rounds are picked one at a time
+ * and other people's picks are hidden until kickoff, so an open slot with no visible pick
+ * is still points that person can get.
+ */
+export function bracketLeft(slots, results) {
+  const { winner } = bracketWorld(slots, results)
+  return slots.reduce((t, s) => (winner[s.slot] ? t : t + s.points), 0)
+}
+
 /** Everyone's brackets ranked by points, ties sharing a rank (the pool has no tiebreaker). */
 export function bracketStandings(slots, entries, results) {
   const rows = entries
@@ -116,8 +127,11 @@ export function bracketStandings(slots, entries, results) {
  * count in the record too, once their game is decided. players is weekScore's list;
  * bracketRows is bracketStandings' (empty before the lock, when nobody's bracket can have
  * earned anything yet). Ties share a rank: the pool has no tiebreaker.
+ *
+ * max is the most each person can still finish with: their bowl max from weekScore, their
+ * bracket points, and left (bracketLeft).
  */
-export function overallStandings(players, bracketRows) {
+export function overallStandings(players, bracketRows, left = 0) {
   const br = new Map((bracketRows || []).map((r) => [r.id, r]))
   const rows = players
     .map((p) => {
@@ -127,6 +141,7 @@ export function overallStandings(players, bracketRows) {
         bowl: p.points,
         bracket: b?.points || 0,
         points: p.points + (b?.points || 0),
+        max: p.max + (b?.points || 0) + left,
         correct: p.correct + (b?.correct || 0),
         played: p.played + (b?.decided || 0),
       }
